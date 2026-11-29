@@ -309,6 +309,12 @@ app.get('/article/:slug', (req, res) => {
     html(res, pages.article(article, articles));
 });
 
+app.get('/auteur/:slug', (req, res) => {
+    const au = pages.AUTEURS.find(x => x.slug === req.params.slug);
+    if (!au) return html(res, pages.notFound(), 404);
+    html(res, pages.auteur(au, readJSON('articles.json')));
+});
+
 app.get('/garanties', (req, res) => html(res, pages.garanties()));
 app.get('/chiffres-cles-vente-voiture-occasion', (req, res) => html(res, pages.chiffres()));
 app.get('/contact', (req, res) => html(res, pages.contact()));
@@ -1200,6 +1206,7 @@ function indexablePages() {
     add('/articles', '0.6');
     add('/chiffres-cles-vente-voiture-occasion', '0.8', require('./lib/faits').derniereVerif() || T);
     articles.forEach(a => add(`/article/${a.slug}`, '0.6', a.dateModified || a.dateISO || T));
+    pages.AUTEURS.forEach(au => add(`/auteur/${au.slug}`, '0.4', articles.filter(a => a.auteur === au.nom).reduce((m, a) => ((a.dateModified || a.dateISO) > m ? (a.dateModified || a.dateISO) : m), au.updated || T)));
     add('/contact', '0.3');
     add('/mentions-legales', '0.1');
     add('/politique-confidentialite', '0.1');
