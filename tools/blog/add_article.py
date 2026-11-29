@@ -6,7 +6,7 @@ Contrôles bloquants (règles éditoriales LUNICAR) :
 - champs obligatoires, slug propre et unique, meta title <= 65 car., meta description <= 160 car. ;
 - au moins 8 liens internes distincts (href="/...") qui pointent vers des pages existantes ;
 - au moins 3 sources, toutes en https ;
-- image présente dans public/images (blog-<slug>.webp) ;
+- image présente dans data/ (blog-<slug>.webp, servie en /images/blog-<slug>.webp) ;
 - pas de doublon : titre ou slug trop proche d'un article existant ;
 - aucune formule interdite (promesses non documentées sur le site).
 Auteur forcé : Kevin Durand.
@@ -64,7 +64,8 @@ def main():
     for f in INTERDITS:
         if norm(f) in txt: fail(f'formule interdite : « {f} »')
 
-    img = ROOT / 'public' / a['image'].lstrip('/')
+    img = ROOT / 'data' / Path(a['image']).name
+    if not img.exists(): img = ROOT / 'public' / a['image'].lstrip('/')
     if not img.exists(): fail(f'image absente : {img}')
 
     mots = len(re.sub(r'<[^>]+>', ' ', a['contenu']).split())

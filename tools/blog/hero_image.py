@@ -3,7 +3,7 @@
     python3 tools/blog/hero_image.py <slug> "<catégorie>" "<chiffre ou mot clé>" "<légende courte>" [pictogramme]
 
 pictogramme : voiture (défaut), carburant, document, prise, panneau, cle, outil
-Sortie : public/images/blog-<slug>.webp (même dossier que les autres images : un seul envoi)
+Sortie : data/blog-<slug>.webp, servie en /images/blog-<slug>.webp (même dossier que articles.json : un seul commit, un seul déploiement)
 Illustration graphique propre au sujet (chiffre clé + pictogramme), aux couleurs LUNICAR.
 """
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'public' / 'images'
+OUT = ROOT / 'data'  # servi en /images/blog-<slug>.webp (server.js)
 W, H = 1200, 675
 MARINE, MARINE2, GOLD, WHITE = (12, 34, 59), (24, 58, 94), (201, 154, 62), (255, 255, 255)
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf'
