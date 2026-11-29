@@ -101,6 +101,17 @@
         }
     } catch (e) { /* navigateur ancien */ }
 
+    // Articles : bloc « saisissez votre plaque » (envoi classique vers /reprise?immat=…).
+    document.querySelectorAll('.plate-cta-form').forEach(f => {
+        const fp = f.querySelector('input');
+        fp.addEventListener('input', () => {
+            let v = fp.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (/^[A-Z]{2}\d{0,3}[A-Z]{0,2}$/.test(v)) v = [v.slice(0, 2), v.slice(2, 5), v.slice(5, 7)].filter(Boolean).join('-');
+            fp.value = v;
+        });
+        f.addEventListener('submit', () => track('plaque_saisie_article', { page: location.pathname, renseignee: fp.value ? 'oui' : 'non' }));
+    });
+
     // Accueil : la saisie de plaque du bandeau alimente le formulaire complet.
     const quick = document.getElementById('quickStart');
     if (quick && form) {
