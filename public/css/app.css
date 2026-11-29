@@ -637,3 +637,13 @@ select.q-input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://
 .social-links svg { width: 20px; height: 20px; color: var(--gold-400); flex: none; }
 .social-links-light a { color: var(--marine-900); }
 .social-links-light svg { color: var(--gold-600); }
+
+/* Avis clients Google + Trustpilot (hero et pied de page, fonds sombres) */
+.avis-clients { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0; }
+.avis-lien { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 99px; color: var(--white); text-decoration: none; font-size: .86rem; font-weight: 600; background: rgba(255, 255, 255, .06); transition: background .15s, border-color .15s; }
+.avis-lien:hover, .avis-lien:focus-visible { background: rgba(255, 255, 255, .14); border-color: var(--gold-400); }
+.avis-etoiles { display: inline-flex; gap: 1px; color: var(--gold-400); }
+.avis-etoiles svg { display: block; }
+.showcase .avis-clients { margin: 14px 0 22px; }
+.avis-footer { margin-top: 14px; }
+.avis-footer .avis-lien { font-size: .8rem; padding: 6px 10px; }
