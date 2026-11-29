@@ -647,3 +647,26 @@ select.q-input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://
 .showcase .avis-clients { margin: 14px 0 22px; }
 .avis-footer { margin-top: 14px; }
 .avis-footer .avis-lien { font-size: .8rem; padding: 6px 10px; }
+
+/* Avis clients défilants (accueil) */
+.avis-section { padding: 48px 0 40px; background: var(--cream-100); overflow: hidden; }
+.avis-section h2 { margin-bottom: .3em; }
+.avis-moyenne { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; color: var(--ink-600); }
+.avis-moyenne strong { color: var(--marine-900); font-size: 1.1rem; }
+.avis-moyenne .avis-etoiles, .avis-carte .avis-etoiles { color: var(--gold-600); }
+.avis-piste { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.avis-rail { display: flex; gap: 16px; width: max-content; animation: avis-defile 55s linear infinite; padding: 4px 0 8px; }
+.avis-piste:hover .avis-rail, .avis-piste:focus-within .avis-rail, .avis-piste:focus .avis-rail { animation-play-state: paused; }
+@keyframes avis-defile { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.avis-carte { flex: 0 0 320px; margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.avis-carte-haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.avis-source { font-size: .76rem; font-weight: 650; letter-spacing: .03em; color: var(--ink-400); text-transform: uppercase; }
+.avis-titre { margin: 0; font-weight: 650; color: var(--marine-900); }
+.avis-carte blockquote { margin: 0; color: var(--ink-900); font-size: .96rem; line-height: 1.5; flex: 1; }
+.avis-carte figcaption { font-size: .84rem; color: var(--ink-400); }
+@media (max-width: 640px) { .avis-carte { flex-basis: 270px; } .avis-rail { animation-duration: 45s; } }
+@media (prefers-reduced-motion: reduce) {
+    .avis-rail { animation: none; }
+    .avis-piste { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .avis-carte[aria-hidden="true"] { display: none; }
+}
