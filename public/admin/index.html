@@ -846,6 +846,17 @@ ul.plain li { margin: 3px 0; }
 .lbc-conseil { margin: 8px 0 0; font-size: .82rem; line-height: 1.4; }
 .lbc-a { margin: 6px 0 0; padding-left: 18px; font-size: .8rem; line-height: 1.4; }
 #vhSegs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.vh-outils { display: flex; gap: 8px; margin: 0 0 12px; }
+.vh-outils #vhCherche { flex: 1 1 auto; min-width: 0; }
+.vh-outils #vhTri { flex: 0 0 auto; width: auto; }
+.vh-marque { font-size: .75rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-5); margin: 10px 2px 0; }
+.vh-strat { margin: 0 0 14px; }
+.vh-strat > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.vh-strat > summary::-webkit-details-marker { display: none; }
+.vh-strat > summary::after { content: '▾'; margin-left: 8px; }
+.vh-strat[open] > summary::after { content: '▴'; }
+.vh-strat[open] > summary { margin-bottom: 12px; }
+#vStratD > div:not(:empty) { margin-bottom: 16px; }
 #vhSegs::-webkit-scrollbar { display: none; }
 .pill.vh-pret { background: var(--green-1, #E6F2EA); color: var(--green, #2F6B45); }
 .pill.vh-vendu { background: var(--green-1); color: var(--green); }
@@ -1689,7 +1700,8 @@ a.lbc-badge { text-decoration: none; }
             <div class="page-h"><h1>Nos véhicules</h1><span id="vhSous"></span></div>
             <div class="kpis" id="vhKpis"></div>
             <div class="toolbar"><div class="segs" id="vhSegs" style="margin:0;flex:1;min-width:0"></div><button class="btn btn-p" id="vhAjout" type="button">+ Ajouter un véhicule</button></div>
-            <div id="vhPlan"></div>
+            <div class="vh-outils"><input class="in" id="vhCherche" type="search" placeholder="Rechercher (modèle, plaque…)" autocomplete="off"><select class="in" id="vhTri"><option value="recent">Plus récents</option><option value="marque">Par marque</option><option value="marge">Marge prévue</option></select></div>
+            <details class="vh-strat" id="vhStrat" hidden><summary class="btn">Stratégie de vente</summary><div id="vhPlan"></div></details>
             <div class="vh-list" id="vhList"></div>
         </section>
 
@@ -3202,12 +3214,20 @@ a.lbc-badge { text-decoration: none; }
             [signe(marge + prevueStock), 'marge globale', `<span class="delta">réalisée + prévue</span>`, marge + prevueStock < 0 ? 'alerte' : '']
         ].map(([v, l, d, c]) => `<div class="kpi ${c || ''}"><b class="num">${v}</b><span>${l}</span>${d}</div>`).join('');
         $('#vhSous').textContent = `voitures effectivement achetées`;
-        { const z = $('#vhPlan'); if (z) z.innerHTML = vhSeg === 'en_vente' ? blocAnalyseLbc(parSection.en_vente) + blocPlan(actifs) : ''; }
+        // Analyse Leboncoin + plan du jour : repliés derrière le bouton « Stratégie de vente » (la liste reste lisible).
+        { const z = $('#vhPlan'); if (z) z.innerHTML = vhSeg === 'en_vente' ? blocAnalyseLbc(parSection.en_vente) + blocPlan(actifs) : ''; $('#vhStrat').hidden = vhSeg !== 'en_vente'; }
         $('#vhSegs').innerHTML = [...SECTIONS_VH.map(([k, l]) => [k, l, parSection[k].length]), ['tous', 'Tous', actifs.length + vendus.length]]
             .map(([k, l, n]) => `<button class="seg${vhSeg === k ? ' on' : ''}" data-vhseg="${k}">${l}<b class="num">${n}</b></button>`).join('');
-        const liste = (vhSeg === 'tous' ? [...actifs, ...vendus] : parSection[vhSeg] || []).slice();
+        // Recherche (modèle, plaque, notes) dans TOUS les véhicules achetés quand un texte est saisi ; tri récent / marque / marge.
+        const cherche = sansAccent(($('#vhCherche').value || '').trim().toLowerCase());
+        let liste = cherche ? [...actifs, ...vendus].filter(v => sansAccent([v.libelle, v.plaque, String(v.plaque || '').replace(/-/g, ''), v.annee, v.notes].join(' ').toLowerCase()).includes(cherche))
+            : (vhSeg === 'tous' ? [...actifs, ...vendus] : parSection[vhSeg] || []).slice();
+        const tri = $('#vhTri').value;
+        if (tri === 'marque') liste.sort((a, b) => marqueVh(a).localeCompare(marqueVh(b), 'fr') || String(a.libelle).localeCompare(String(b.libelle), 'fr'));
+        else if (tri === 'marge') liste.sort((a, b) => (b.bilan.marge_prevue ?? b.bilan.marge ?? -1e9) - (a.bilan.marge_prevue ?? a.bilan.marge ?? -1e9));
+        else liste.sort((a, b) => String(b.date_achat || b.cree_le || '').localeCompare(String(a.date_achat || a.cree_le || '')));
         { const on = $('#vhSegs .seg.on'); if (on) $('#vhSegs').scrollLeft = Math.max(0, on.offsetLeft - 40); }
-        $('#vhList').innerHTML = liste.length ? liste.map(v => {
+        $('#vhList').innerHTML = liste.length ? liste.map((v, i) => (tri === 'marque' && marqueVh(v) !== (i ? marqueVh(liste[i - 1]) : '') ? `<div class="vh-marque">${esc(marqueVh(v))}</div>` : '') + (v => {
             const b = v.bilan, vendu = v.statut === 'vendu', pros = v.statut === 'prospect', r = v.rdv || {};
             if (pros) return `<button class="vh vh-pros" data-vh="${esc(v.id)}">
                 <div class="vh-t"><b>${badgeUtilRef(v.ref)}${esc(v.libelle || 'Véhicule')}</b>${v.plaque ? `<span class="mono">${esc(v.plaque)}</span>` : ''}</div>
@@ -3220,11 +3240,22 @@ a.lbc-badge { text-decoration: none; }
                 ${statsLbcCarte(v)}
                 ${vendu ? `<div class="vh-c"><span>Coût de revient<b class="num">${euro(b.cout)}</b></span><span>Vendu<b class="num">${euro(v.prix_vente)}</b></span><span>Marge<b class="num ${b.marge < 0 ? 'neg' : 'pos'}">${signe(b.marge)}</b></span></div>` : `<div class="vh-c"><span>Coût de revient<b class="num">${euro(b.cout)}</b></span>${champPrixVise(v)}</div>`}
             </div>`;
-        }).join('') : `<div class="empty">${{ prospects: 'Aucun rendez-vous pris. Fixez-en un depuis la fiche d\'une demande : le véhicule arrive ici.', vendus: 'Aucun véhicule vendu pour l\'instant.', perdus: 'Aucun rendez-vous sans suite.', actifs: 'Aucun véhicule en stock.' }[vhSeg] || ({ achetes: 'Aucune voiture achetée en attente de récupération.', preparation: 'Aucune voiture en préparation.', prets: 'Aucune voiture prête à publier.', en_vente: 'Aucune annonce Leboncoin en ligne (selon le dernier relevé).' }[vhSeg]) || 'Aucun véhicule.'}</div>`;
+        })(v)).join('') : cherche ? `<div class="empty">Aucun véhicule ne correspond à « ${esc($('#vhCherche').value)} ».</div>` : `<div class="empty">${{ prospects: 'Aucun rendez-vous pris. Fixez-en un depuis la fiche d\'une demande : le véhicule arrive ici.', vendus: 'Aucun véhicule vendu pour l\'instant.', perdus: 'Aucun rendez-vous sans suite.', actifs: 'Aucun véhicule en stock.' }[vhSeg] || ({ achetes: 'Aucune voiture achetée en attente de récupération.', preparation: 'Aucune voiture en préparation.', prets: 'Aucune voiture prête à publier.', en_vente: 'Aucune annonce Leboncoin en ligne (selon le dernier relevé).' }[vhSeg]) || 'Aucun véhicule.'}</div>`;
     }
     // Sections de l'onglet Véhicules. « En vente » = une annonce Leboncoin ACTIVE (dernier relevé), quel que soit le statut saisi ;
     // un véhicule « En vente » dont l'annonce a été retirée revient dans « Prêts ».
     const SECTIONS_VH = [['preparation', 'En préparation'], ['prets', 'Prêts'], ['en_vente', 'En vente'], ['vendus', 'Vendus']];
+    // Marque = premier mot du libellé (« Citroën C3 », « CITROEN C3 HDI » → Citroën) ; quelques libellés courts sans marque (« C3 HDI 2015 »).
+    const MARQUES_VH = { citroen: 'Citroën', peugeot: 'Peugeot', renault: 'Renault', ford: 'Ford', toyota: 'Toyota', honda: 'Honda', fiat: 'Fiat', opel: 'Opel', audi: 'Audi', volkswagen: 'Volkswagen', vw: 'Volkswagen', dacia: 'Dacia', nissan: 'Nissan', kia: 'Kia', hyundai: 'Hyundai', seat: 'Seat', skoda: 'Skoda', bmw: 'BMW', mercedes: 'Mercedes', mini: 'Mini', suzuki: 'Suzuki', mazda: 'Mazda', ds: 'DS', smart: 'Smart', jeep: 'Jeep', volvo: 'Volvo' };
+    const MODELES_VH = { c1: 'citroen', c2: 'citroen', c3: 'citroen', c4: 'citroen', c5: 'citroen', berlingo: 'citroen', clio: 'renault', megane: 'renault', scenic: 'renault', kangoo: 'renault', twingo: 'renault', espace: 'renault', corsa: 'opel', yaris: 'toyota', corolla: 'toyota', jazz: 'honda', golf: 'volkswagen', polo: 'volkswagen', sandero: 'dacia', ka: 'ford', fiesta: 'ford', focus: 'ford' };
+    function marqueVh(v) {
+        const mots = sansAccent(v.libelle).split(/[\s-]+/).filter(Boolean);
+        const k = mots.find(m => MARQUES_VH[m]) || MODELES_VH[mots.find(m => MODELES_VH[m])] || (/^\d{3,4}$/.test(mots[0] || '') ? 'peugeot' : '');
+        return MARQUES_VH[k] || 'Autres';
+    }
+    { let tri = 'recent'; try { tri = localStorage.getItem('lunicarVhTri') || tri; } catch (e) {} $('#vhTri').value = tri; }
+    $('#vhTri').addEventListener('change', () => { try { localStorage.setItem('lunicarVhTri', $('#vhTri').value); } catch (e) {} vueVehicules(); });
+    { let t; $('#vhCherche').addEventListener('input', () => { clearTimeout(t); t = setTimeout(vueVehicules, 200); }); }
     const annonceEnLigne = vid => { const an = annonceParc(vid); return an && an[1].en_ligne ? an : null; };
     function sectionVh(v) {
         if (v.statut === 'vendu') return 'vendus';
@@ -3327,9 +3358,6 @@ a.lbc-badge { text-decoration: none; }
             <select class="in" id="vStatut"${v.statut === 'vendu' ? ' disabled title="Véhicule vendu : statut définitif"' : ''}>${Object.entries(compta.statuts).filter(([k]) => statutPossible(v.statut, k)).map(([k, l]) => `<option value="${k}"${k === v.statut ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
         </div>
         <div class="sh-body">
-            <div id="vStrategie"></div>
-            <div id="vAnalyse"></div>
-            <div id="vSonar"></div>
             ${pros || (v.statut === 'perdu' && r.date) ? `<section class="sec rdv-bloc"><h3>${pros ? 'Rendez-vous pris' : 'Rendez-vous sans suite'}</h3>
                 <div class="rdv-quand"><b>${r.date ? libJour(r.date) : ''}</b><span>${r.heure || ''} · ${esc(AVEC[r.avec] || '')}</span></div>
                 <div class="rdv-info">${r.lieu ? `<a href="https://maps.apple.com/?daddr=${encodeURIComponent(r.lieu)}" target="_blank" rel="noopener">📍 ${esc(r.lieu)}</a>` : ''}${fourchetteRdv(v.rdv) ? `<span>Fourchette annoncée <b class="num">${fourchetteRdv(v.rdv)}</b></span>` : v.prix_convenu ? `<span>Fourchette annoncée <b class="num">${euro(v.prix_convenu)}</b></span>` : ''}</div>
@@ -3337,14 +3365,19 @@ a.lbc-badge { text-decoration: none; }
                 ${pros && v.ref ? `<div class="rdv-act"><button class="btn btn-g" data-vrdv="achetee">Voiture achetée</button><button class="btn" data-vrdv="fait">Fait, pas d'achat</button><button class="btn btn-d" data-vrdv="annule">RDV annulé</button><button class="btn btn-d" id="vPasInt">Pas intéressé (e-mail de refus)</button></div>` : ''}
             </section>` : ''}
             <div class="prices vh-prix" id="vPrix">${chiffresVehicule(v)}</div>
-            ${v.statut !== 'perdu' ? blocEmplacement(v) : ''}
-            ${ORDRE_ACHETE.includes(v.statut) ? blocTravaux(v) : ''}
             <section class="sec">
                 <h3>Dépenses du véhicule <small>${Object.entries(b.par_payeur).filter(([, m]) => m).map(([k, m]) => `${PAYCOURT[k]} ${euro(m)}`).join(' · ') || 'aucune'}</small></h3>
                 <div id="vNf"></div>
                 ${deps.length ? `<div class="dep-list">${deps.map(ligneDepense).join('')}</div>` : '<p class="vide">Aucune dépense pour l\'instant : train, carburant, péages, réparations, contrôle technique…</p>'}
                 ${Object.keys(b.par_categorie).length > 1 ? `<div class="hbars" style="margin-top:14px">${hbars(Object.entries(b.par_categorie).sort((x, y) => y[1] - x[1]).map(([c, m]) => [c, Math.round(m)]), Math.max(...Object.values(b.par_categorie)))}</div>` : ''}
             </section>
+            <details class="vh-strat" id="vStratD"><summary class="btn">Stratégie de vente</summary>
+                <div id="vStrategie"></div>
+                <div id="vAnalyse"></div>
+                <div id="vSonar"></div>
+            </details>
+            ${v.statut !== 'perdu' ? blocEmplacement(v) : ''}
+            ${ORDRE_ACHETE.includes(v.statut) ? blocTravaux(v) : ''}
             ${v.statut === 'perdu' ? '' : blocDocuments(v)}
             ${ORDRE_ACHETE.includes(v.statut) && v.statut !== 'vendu' ? blocDossier(v) : ''}
             <section class="sec">
