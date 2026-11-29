@@ -109,6 +109,12 @@ app.get('/:name.html', (req, res, next) => {
 // Compression à l'origine (gzip/brotli selon le client) : utile hors Cloudflare et pour les robots qui parlent directement à Render.
 app.use(require('compression')());
 app.use(express.static(path.join(__dirname, 'public'), { index: false, maxAge: '30d' }));
+// Images d'articles du blog publiées avec l'article dans data/ (un seul envoi, un seul déploiement).
+app.get(/^\/images\/(blog-[a-z0-9-]+\.webp)$/, (req, res, next) => {
+    const f = path.join(__dirname, 'data', req.params[0]);
+    if (!fs.existsSync(f)) return next();
+    res.set('Cache-Control', 'public, max-age=2592000').type('image/webp').sendFile(f);
+});
 // Les photos des vendeurs ne sont plus publiques : elles se consultent dans l'admin.
 
 // Helpers pour fichiers JSON
