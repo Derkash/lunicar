@@ -49,3 +49,6 @@ data/marche-sonar.*
 
 # Analyses du Mac mini (production : disque Render)
 data/analyses-vehicules.json
+
+# Contexte Claude privé (iCloud uniquement, jamais dans le dépôt public)
+CLAUDE.local.md
