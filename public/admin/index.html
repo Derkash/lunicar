@@ -5323,20 +5323,20 @@ a.lbc-badge { text-decoration: none; }
             } catch (e) { $('#eeOk').disabled = false; $('#eeOk').textContent = 'Envoyer l\'estimation'; toast(e.message); }
         };
     }
-    // Demande d'avis Google après l'achat (30/11/2026) : texte du dirigeant, signé Kevin, lien direct vers le
-    // formulaire d'avis de la fiche Google. Civilité choisie à la main (jamais devinée, règle du 22/11), modifiable.
-    const LIEN_AVIS_GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJr1NXtFRQfmgRwEgF4-3jUoY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2';
+    // Demande d'avis Google après l'achat (30/11/2026) : le dirigeant demande l'avis de vive voix ou au téléphone,
+    // le SMS ne sert qu'à envoyer le lien, en UN seul SMS (lien court de la fiche Google, mêmes placeid).
+    // Civilité choisie à la main (jamais devinée, règle du 22/11) ; variantes de plus en plus courtes si le nom est long.
+    const LIEN_AVIS_GOOGLE = 'https://g.page/r/CcBIBePt41KGEBM/review';
     const avisDemandes = d => ((d.suivi || {}).sms || []).filter(s => s.type === 'avis_google');
     function smsAvisGoogle(d) {
         const x = d.data || {};
         const nom = String(x.nom || '').trim().split(/\s+/).filter(Boolean).map(w => w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-')).join(' ');
         const prenom = String(x.prenom || '').trim().split(/\s+/)[0] || '';
-        // Modèle seul (« C-Max ») : nom du véhicule sans la marque ni l'année.
-        const nv = nomVeh(x), marque = Object.keys(catalogue || {}).sort((a, b) => b.length - a.length).find(m => nv.toLowerCase().startsWith(m.toLowerCase() + ' '));
-        const modele = (x.modele || (marque ? nv.slice(marque.length + 1) : nv).replace(/\b(19|20)\d\d\b/g, '').trim().split(' ')[0] || '').trim();
-        const salut = civ => civ === 'm' ? `Bonjour Monsieur ${nom},` : civ === 'mme' ? `Bonjour Madame ${nom},` : civ === 'prenom' && prenom ? `Bonjour ${prenom},` : 'Bonjour,';
-        // Lignes vides gardées (mise en page du dirigeant) : pas de propreSMS, qui les supprime.
-        const texteDe = civ => (`${salut(civ)}\nj'espère que vous allez bien.\n\nJe reviens vers vous suite à la vente de votre ${modele || 'voiture'}.\n\nDans un souci d'amélioration de la qualité de nos services, mais aussi afin de rassurer nos futurs clients, nous aimerions recueillir votre avis sur Google.\n\nSi vous avez quelques instants et que cela ne vous dérange pas, ce serait également un vrai coup de pouce pour moi personnellement.\n\nVoici le lien : ${LIEN_AVIS_GOOGLE}\n\nMerci encore pour votre confiance et bonne journée à vous !\n\nKevin de Lunicar`).replace(/[\u202F\u00A0]/g, ' ');
+        const saluts = civ => civ === 'm' ? [`Bonjour Monsieur ${nom},`, `Bonjour M. ${nom},`, 'Bonjour,'] : civ === 'mme' ? [`Bonjour Madame ${nom},`, `Bonjour Mme ${nom},`, 'Bonjour,'] : civ === 'prenom' && prenom ? [`Bonjour ${prenom},`, 'Bonjour,'] : ['Bonjour,'];
+        const texteDe = civ => unSeulSMS(saluts(civ).flatMap(sal => [
+            `${sal}\ncomme convenu, voici le lien pour votre avis Google :\n${LIEN_AVIS_GOOGLE}\nMerci beaucoup !\nKevin de Lunicar`,
+            `${sal}\ncomme convenu, le lien pour votre avis Google :\n${LIEN_AVIS_GOOGLE}\nMerci !\nKevin de Lunicar`
+        ]));
         const deja = avisDemandes(d);
         const smsOk = etat.sms && etat.sms.actif && !etat.sms.erreur;
         const tel = x.telephone_intl || (x.telephone || '').replace(/\D/g, '').replace(/^0/, '33');
@@ -5344,7 +5344,7 @@ a.lbc-badge { text-decoration: none; }
             <p class="sub">SMS à ${esc(x.telephone)} · via OVH${smsOk ? (etat.sms.sender_valide ? '' : '. ⚠️ Tant que l\'expéditeur LUNICAR n\'est pas validé, OVH refuse les SMS contenant un lien : utilisez « Envoyer depuis l\'iPhone »') : ' — clés OVH absentes sur Render : l\'envoi échouera'}.</p>
             ${deja.length ? `<p class="notice">Déjà demandé le ${deja.map(s => date(s.date, false)).join(', ')} : évitez de relancer plus d'une fois.</p>` : ''}
             <label class="f">Formule d'appel<select class="in" id="agCiv"><option value="">— choisir —</option>${nom ? `<option value="m">Bonjour Monsieur ${esc(nom)}</option><option value="mme">Bonjour Madame ${esc(nom)}</option>` : ''}${prenom ? `<option value="prenom">Bonjour ${esc(prenom)}</option>` : ''}<option value="neutre">Bonjour (sans nom)</option></select></label>
-            <textarea class="in" id="agTxt" rows="12">${esc(texteDe(''))}</textarea><p class="sub mc-cpt" id="agCpt"></p>
+            <textarea class="in" id="agTxt" rows="6">${esc(texteDe(''))}</textarea><p class="sub mc-cpt" id="agCpt"></p>
             <div class="cr-btns">${smsOk && etat.sms.sender_valide ? '' : '<button type="button" class="btn" id="agIphone">Envoyer depuis l\'iPhone</button>'}<button type="button" class="btn btn-g" id="agOk" disabled>Envoyer le SMS</button></div>`;
         const fermer = () => { $('#crModal').hidden = true; document.body.classList.remove('modal-ouvert'); };
         $('#crModal').hidden = false; document.body.classList.add('modal-ouvert');
