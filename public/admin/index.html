@@ -806,6 +806,9 @@ ul.plain li { margin: 3px 0; }
 .vh-t .mono { color: var(--ink-5); font-size: .8rem; }
 .vh-st { display: flex; gap: 8px; align-items: center; }
 .vh-st small { color: var(--ink-4); font-size: .76rem; }
+.vh-vendeur { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: .82rem; color: var(--ink-5); border-top: 1px solid var(--line-2); padding-top: 8px; }
+.vh-vendeur b { color: var(--ink); font-weight: 600; }
+.vh-vendeur .btn { padding: 6px 12px; min-height: 0; font-size: .8rem; }
 .vh-c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--line-2); padding-top: 8px; }
 .vh-c span { font-size: .72rem; color: var(--ink-5); }
 .vh-pros { border-color: #DCD3F2; }
@@ -3237,10 +3240,18 @@ a.lbc-badge { text-decoration: none; }
             return `<div class="vh" role="button" tabindex="0" data-vh="${esc(v.id)}">
                 <div class="vh-t"><b>${badgeUtilRef(v.ref)}${esc(v.libelle || 'Véhicule')}</b>${v.plaque ? `<span class="mono">${esc(v.plaque)}</span>` : ''}</div>
                 <div class="vh-st">${pilleVh(v)}${b.jours != null ? `<small>${vendu ? `revendu en ${b.jours} j` : `J+${b.jours}`}</small>` : ''}</div>
+                ${vendeurVh(v)}
                 ${statsLbcCarte(v)}
                 ${vendu ? `<div class="vh-c"><span>Coût de revient<b class="num">${euro(b.cout)}</b></span><span>Vendu<b class="num">${euro(v.prix_vente)}</b></span><span>Marge<b class="num ${b.marge < 0 ? 'neg' : 'pos'}">${signe(b.marge)}</b></span></div>` : `<div class="vh-c"><span>Coût de revient<b class="num">${euro(b.cout)}</b></span>${champPrixVise(v)}</div>`}
             </div>`;
         })(v)).join('') : cherche ? `<div class="empty">Aucun véhicule ne correspond à « ${esc($('#vhCherche').value)} ».</div>` : `<div class="empty">${{ prospects: 'Aucun rendez-vous pris. Fixez-en un depuis la fiche d\'une demande : le véhicule arrive ici.', vendus: 'Aucun véhicule vendu pour l\'instant.', perdus: 'Aucun rendez-vous sans suite.', actifs: 'Aucun véhicule en stock.' }[vhSeg] || ({ achetes: 'Aucune voiture achetée en attente de récupération.', preparation: 'Aucune voiture en préparation.', prets: 'Aucune voiture prête à publier.', en_vente: 'Aucune annonce Leboncoin en ligne (selon le dernier relevé).' }[vhSeg]) || 'Aucun véhicule.'}</div>`;
+    }
+    // Vendeur de la voiture (demande d'origine) sur la carte : nom, téléphone et bouton Appeler (30/11/2026).
+    function vendeurVh(v) {
+        const d = v.ref && demandes.find(x => x.ref === v.ref), x = (d && d.data) || {};
+        if (!d || !(x.prenom || x.nom || x.telephone)) return '';
+        const tel = x.telephone_intl || String(x.telephone || '').replace(/\D/g, '').replace(/^0/, '33');
+        return `<div class="vh-vendeur"><span>Vendeur <b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || '—')}</b>${x.telephone ? ' · ' + esc(x.telephone) : ''}</span>${x.telephone ? `<a class="btn btn-g" href="tel:+${esc(tel)}" data-appel-vh><svg><use href="#i-tel"/></svg>Appeler</a>` : ''}</div>`;
     }
     // Sections de l'onglet Véhicules. « En vente » = une annonce Leboncoin ACTIVE (dernier relevé), quel que soit le statut saisi ;
     // un véhicule « En vente » dont l'annonce a été retirée revient dans « Prêts ».
@@ -3319,7 +3330,7 @@ a.lbc-badge { text-decoration: none; }
         const b = v.bilan, pv = b.vente_prevue || '';
         return `<label class="pv" data-pv-cout="${b.cout}">${b.vente_source === 'tba' ? 'Prix visé <small>(Très bonne affaire)</small>' : 'Prix de vente visé'}<input class="in num" data-prixvise="${esc(v.id)}" inputmode="numeric" value="${pv}" placeholder="${b.tba || ''}"></label><span>Marge prévue<b class="num ${b.marge_prevue < 0 ? 'neg' : 'pos'}" data-pv-marge>${b.marge_prevue != null ? signe(b.marge_prevue) : '—'}</b></span>`;
     }
-    const ouvrirCarteVh = e => { if (e.target.closest('.pv')) return; const b = e.target.closest('[data-vh]'); if (b) ouvrirVehicule(b.dataset.vh); };
+    const ouvrirCarteVh = e => { if (e.target.closest('.pv') || e.target.closest('[data-appel-vh]')) return; const b = e.target.closest('[data-vh]'); if (b) ouvrirVehicule(b.dataset.vh); };
     ['#vhList', '#vhPlan'].forEach(sel => { const z = $(sel); if (!z) return;
         z.addEventListener('click', ouvrirCarteVh);
         z.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-vh]')) ouvrirCarteVh(e); });
@@ -5871,7 +5882,7 @@ a.lbc-badge { text-decoration: none; }
                 <button class="btn" type="button" data-vers-mail>E-mail</button>
                 ${x.telephone || x.email ? `<button class="btn btn-p" type="button" data-sms-piece="estimation">Estimation</button>` : ''}
                 ${x.telephone ? `<button class="btn" type="button" data-sms-piece="carte_grise">SMS carte grise</button><button class="btn" type="button" data-sms-piece="photos">SMS photos</button><button class="btn" type="button" data-sms-piece="injoignable">SMS injoignable</button>` : ''}
-                ${x.telephone && d.statut === 'achetee' ? `<button class="btn btn-p" type="button" data-sms-piece="avis">Avis Google${avisDemandes(d).length ? ' ✓' : ''}</button>` : ''}
+                ${x.telephone ? `<button class="btn" type="button" data-sms-piece="avis">Avis Google${avisDemandes(d).length ? ' ✓' : ''}</button>` : ''}
                 <button class="btn" type="button" data-meca>État mécanique</button>
                 <button class="btn" type="button" data-partager="${esc(BASE + '/demande/' + d.ref)}" data-partager-texte="${esc([nomVeh(x), x.kilometrage && Number(x.kilometrage).toLocaleString('fr-FR') + ' km', x.ville].filter(Boolean).join(' · '))}">Partager</button>
             </div>
@@ -5883,7 +5894,7 @@ a.lbc-badge { text-decoration: none; }
             <div class="bas-plus"><button class="btn" type="button" id="basPlus" aria-haspopup="true" aria-expanded="false">Demander<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button>
                 <div class="bas-menu" id="basMenu" hidden>
                     ${x.telephone ? `<button type="button" data-bas="photos">Demande de photos<small>SMS avec le lien d'envoi</small></button><button type="button" data-bas="carte_grise">Demande de carte grise<small>SMS avec le lien d'envoi</small></button><button type="button" data-bas="injoignable">Client injoignable<small>SMS : rappeler le conseiller au 06 16 13 37 30</small></button>` : ''}
-                    ${x.telephone && d.statut === 'achetee' ? `<button type="button" data-bas="avis">Demander un avis Google${avisDemandes(d).length ? ' ✓' : ''}<small>SMS avec le lien vers notre fiche Google</small></button>` : ''}
+                    ${x.telephone ? `<button type="button" data-bas="avis">Demander un avis Google${avisDemandes(d).length ? ' ✓' : ''}<small>SMS avec le lien vers notre fiche Google</small></button>` : ''}
                     ${x.telephone || x.email ? `<button type="button" data-bas="estimation">Envoyer l'estimation<small>tranche de prix par SMS et e-mail, avec votre numéro pour un rappel</small></button>` : ''}
                     <button type="button" data-bas="meca">État mécanique de la voiture<small>les questions à poser pendant l'appel</small></button>
                 </div></div>
