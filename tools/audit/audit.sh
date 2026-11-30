@@ -7,6 +7,7 @@
 #
 # Sections (chacune lançable seule : python3 tools/audit/<script>.py) :
 #   gsc_marque     Search Console : marque / hors marque / mobile FR, positions, familles, têtes de requête
+#   gsc_performance Search Console 90 j : part anonymisée, anomalies de CTR, pages gagnantes / impressions sans clic
 #   indexation     sitemaps + inspection d'un échantillon stratifié (API URL Inspection)
 #   duplication    part gabarit, quasi-doublons MinHash, poids HTML/formulaire, anomalies on-page
 #   bots_ia        robots.txt par robot IA, joignabilité par user-agent, llms.txt (spec), /md, fraîcheur
@@ -36,6 +37,7 @@ section() { echo; echo "→ $1"; echo >> "$R"; python3 "$ICI/$1.py" >> "$R" 2>"$
 } > "$R"
 
 section gsc_marque
+section gsc_performance
 section indexation
 section duplication
 section bots_ia
