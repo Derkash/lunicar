@@ -5324,7 +5324,7 @@ a.lbc-badge { text-decoration: none; }
         };
     }
     // Demande d'avis Google après l'achat (30/11/2026) : le dirigeant demande l'avis de vive voix ou au téléphone,
-    // le SMS ne sert qu'à envoyer le lien, en UN seul SMS (lien court de la fiche Google, mêmes placeid).
+    // le SMS envoie le lien (lien court de la fiche Google, même placeid), en 2 SMS maximum.
     // Civilité choisie à la main (jamais devinée, règle du 22/11) ; variantes de plus en plus courtes si le nom est long.
     const LIEN_AVIS_GOOGLE = 'https://g.page/r/CcBIBePt41KGEBM/review';
     const avisDemandes = d => ((d.suivi || {}).sms || []).filter(s => s.type === 'avis_google');
@@ -5333,9 +5333,14 @@ a.lbc-badge { text-decoration: none; }
         const nom = String(x.nom || '').trim().split(/\s+/).filter(Boolean).map(w => w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-')).join(' ');
         const prenom = String(x.prenom || '').trim().split(/\s+/)[0] || '';
         const saluts = civ => civ === 'm' ? [`Bonjour Monsieur ${nom},`, `Bonjour M. ${nom},`, 'Bonjour,'] : civ === 'mme' ? [`Bonjour Madame ${nom},`, `Bonjour Mme ${nom},`, 'Bonjour,'] : civ === 'prenom' && prenom ? [`Bonjour ${prenom},`, 'Bonjour,'] : ['Bonjour,'];
-        const texteDe = civ => unSeulSMS(saluts(civ).flatMap(sal => [
-            `${sal}\ncomme convenu, voici le lien pour votre avis Google :\n${LIEN_AVIS_GOOGLE}\nMerci beaucoup !\nKevin de Lunicar`,
-            `${sal}\ncomme convenu, le lien pour votre avis Google :\n${LIEN_AVIS_GOOGLE}\nMerci !\nKevin de Lunicar`
+        // Modèle seul (« C-Max ») : nom du véhicule sans la marque ni l'année.
+        const nv = nomVeh(x), marque = Object.keys(catalogue || {}).sort((a, b) => b.length - a.length).find(m => nv.toLowerCase().startsWith(m.toLowerCase() + ' '));
+        const modele = (x.modele || (marque ? nv.slice(marque.length + 1) : nv).replace(/\b(19|20)\d\d\b/g, '').trim().split(' ')[0] || '').trim();
+        // Texte choisi par le dirigeant (30/11) : 2 SMS maximum ; formulations plus courtes si le nom est long.
+        const deuxSMS = variantes => { for (const v of variantes) { const t = propreSMS(v); if (segmentsSMS(t).seg <= 2) return t; } return propreSMS(variantes[variantes.length - 1]); };
+        const texteDe = civ => deuxSMS(saluts(civ).flatMap(sal => [
+            `${sal}\nj'espère que vous allez bien. Suite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour moi.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`,
+            `${sal}\nsuite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour moi.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`
         ]));
         const deja = avisDemandes(d);
         const smsOk = etat.sms && etat.sms.actif && !etat.sms.erreur;
