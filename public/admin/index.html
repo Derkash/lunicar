@@ -3354,6 +3354,7 @@ a.lbc-badge { text-decoration: none; }
         <div class="sh-top">
             <button class="retour" id="vRetour" aria-label="Retour aux véhicules"><svg><use href="#i-retour"/></svg><span>Véhicules</span></button>
             <div class="sh-titre"><h2>${esc(v.libelle || 'Véhicule')}</h2><small>${[v.plaque && `<span class="mono">${esc(v.plaque)}</span>`, v.annee && esc(v.annee), v.kilometrage && Number(v.kilometrage).toLocaleString('fr-FR') + ' km', v.date_achat && 'acheté le ' + dateCourte(v.date_achat)].filter(Boolean).join(' · ')}</small></div>
+            ${v.ref && ORDRE_ACHETE.includes(v.statut) ? '<button class="btn btn-p" type="button" id="vAvis">Avis Google</button>' : ''}
             <button class="btn" type="button" data-partager="${esc(BASE + '/vehicule/' + vid)}" data-partager-texte="${esc([v.libelle, v.plaque].filter(Boolean).join(' · '))}">Partager</button>
             <select class="in" id="vStatut"${v.statut === 'vendu' ? ' disabled title="Véhicule vendu : statut définitif"' : ''}>${Object.entries(compta.statuts).filter(([k]) => statutPossible(v.statut, k)).map(([k, l]) => `<option value="${k}"${k === v.statut ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
         </div>
@@ -3439,6 +3440,12 @@ a.lbc-badge { text-decoration: none; }
             autoV({ statut: e.target.value }, e.target);
         };
         if ($('#vPasInt')) $('#vPasInt').onclick = refusVehicule;
+        if ($('#vAvis')) $('#vAvis').onclick = async () => {
+            const d = demandes.find(x => x.ref === v.ref) || await api('/api/admin/demandes/' + v.ref).catch(() => null);
+            if (!d) return toast('Demande ' + v.ref + ' introuvable');
+            if (!(d.data || {}).telephone) return toast('Pas de numéro de téléphone sur la demande ' + v.ref);
+            smsAvisGoogle(d);
+        };
         if ($('#vConfirm')) $('#vConfirm').onclick = async () => { const d = demandes.find(x => x.ref === v.ref) || await api('/api/admin/demandes/' + v.ref).catch(() => null); if (d) messageConfirmation(d); };
         // Issue du rendez-vous depuis la page véhicule : même effet que depuis la fiche de la demande.
         $('#vpageIn').querySelectorAll('[data-vrdv]').forEach(btn => btn.onclick = async () => {
@@ -5316,8 +5323,50 @@ a.lbc-badge { text-decoration: none; }
             } catch (e) { $('#eeOk').disabled = false; $('#eeOk').textContent = 'Envoyer l\'estimation'; toast(e.message); }
         };
     }
+    // Demande d'avis Google après l'achat (30/11/2026) : texte du dirigeant, signé Kevin, lien direct vers le
+    // formulaire d'avis de la fiche Google. Civilité choisie à la main (jamais devinée, règle du 22/11), modifiable.
+    const LIEN_AVIS_GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJr1NXtFRQfmgRwEgF4-3jUoY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2';
+    const avisDemandes = d => ((d.suivi || {}).sms || []).filter(s => s.type === 'avis_google');
+    function smsAvisGoogle(d) {
+        const x = d.data || {};
+        const nom = String(x.nom || '').trim().split(/\s+/).filter(Boolean).map(w => w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-')).join(' ');
+        const prenom = String(x.prenom || '').trim().split(/\s+/)[0] || '';
+        // Modèle seul (« C-Max ») : nom du véhicule sans la marque ni l'année.
+        const nv = nomVeh(x), marque = Object.keys(catalogue || {}).sort((a, b) => b.length - a.length).find(m => nv.toLowerCase().startsWith(m.toLowerCase() + ' '));
+        const modele = (x.modele || (marque ? nv.slice(marque.length + 1) : nv).replace(/\b(19|20)\d\d\b/g, '').trim().split(' ')[0] || '').trim();
+        const salut = civ => civ === 'm' ? `Bonjour Monsieur ${nom},` : civ === 'mme' ? `Bonjour Madame ${nom},` : civ === 'prenom' && prenom ? `Bonjour ${prenom},` : 'Bonjour,';
+        // Lignes vides gardées (mise en page du dirigeant) : pas de propreSMS, qui les supprime.
+        const texteDe = civ => (`${salut(civ)}\nj'espère que vous allez bien.\n\nJe reviens vers vous suite à la vente de votre ${modele || 'voiture'}.\n\nDans un souci d'amélioration de la qualité de nos services, mais aussi afin de rassurer nos futurs clients, nous aimerions recueillir votre avis sur Google.\n\nSi vous avez quelques instants et que cela ne vous dérange pas, ce serait également un vrai coup de pouce pour moi personnellement.\n\nVoici le lien : ${LIEN_AVIS_GOOGLE}\n\nMerci encore pour votre confiance et bonne journée à vous !\n\nKevin de Lunicar`).replace(/[\u202F\u00A0]/g, ' ');
+        const deja = avisDemandes(d);
+        const smsOk = etat.sms && etat.sms.actif && !etat.sms.erreur;
+        const tel = x.telephone_intl || (x.telephone || '').replace(/\D/g, '').replace(/^0/, '33');
+        $('#crIn').innerHTML = `<div class="cr-tete"><h3>Demander un avis Google</h3><button class="close" type="button" id="agX" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
+            <p class="sub">SMS à ${esc(x.telephone)} · via OVH${smsOk ? (etat.sms.sender_valide ? '' : '. ⚠️ Tant que l\'expéditeur LUNICAR n\'est pas validé, OVH refuse les SMS contenant un lien : utilisez « Envoyer depuis l\'iPhone »') : ' — clés OVH absentes sur Render : l\'envoi échouera'}.</p>
+            ${deja.length ? `<p class="notice">Déjà demandé le ${deja.map(s => date(s.date, false)).join(', ')} : évitez de relancer plus d'une fois.</p>` : ''}
+            <label class="f">Formule d'appel<select class="in" id="agCiv"><option value="">— choisir —</option>${nom ? `<option value="m">Bonjour Monsieur ${esc(nom)}</option><option value="mme">Bonjour Madame ${esc(nom)}</option>` : ''}${prenom ? `<option value="prenom">Bonjour ${esc(prenom)}</option>` : ''}<option value="neutre">Bonjour (sans nom)</option></select></label>
+            <textarea class="in" id="agTxt" rows="12">${esc(texteDe(''))}</textarea><p class="sub mc-cpt" id="agCpt"></p>
+            <div class="cr-btns">${smsOk && etat.sms.sender_valide ? '' : '<button type="button" class="btn" id="agIphone">Envoyer depuis l\'iPhone</button>'}<button type="button" class="btn btn-g" id="agOk" disabled>Envoyer le SMS</button></div>`;
+        const fermer = () => { $('#crModal').hidden = true; document.body.classList.remove('modal-ouvert'); };
+        $('#crModal').hidden = false; document.body.classList.add('modal-ouvert');
+        $('#agX').onclick = fermer; $('#crModal').onclick = e => { if (e.target.id === 'crModal') fermer(); };
+        const compter = () => { const c = segmentsSMS($('#agTxt').value.trim()); $('#agCpt').textContent = `${c.n} caractères · ${c.seg} SMS`; };
+        const pret = () => { $('#agOk').disabled = !$('#agCiv').value; };
+        $('#agCiv').onchange = () => { $('#agTxt').value = texteDe($('#agCiv').value); compter(); pret(); };
+        $('#agTxt').addEventListener('input', compter); compter();
+        if ($('#agIphone')) $('#agIphone').onclick = () => { location.href = `sms:+${tel}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent($('#agTxt').value.trim())}`; };
+        $('#agOk').onclick = async () => {
+            const t = $('#agTxt').value.trim(); if (!t || !$('#agCiv').value) return;
+            $('#agOk').disabled = true; $('#agOk').innerHTML = '<span class="spin"></span> Envoi…';
+            try {
+                const m = await api('/api/admin/demandes/' + d.ref + '/sms', { method: 'POST', body: JSON.stringify({ texte: t, type: 'avis_google' }) });
+                maj(m); if (courant && courant.ref === d.ref) { courant = m; fiche(); }
+                suiviSms(d.ref, m, fermer);
+            } catch (e) { $('#agOk').disabled = false; $('#agOk').textContent = 'Envoyer le SMS'; erreurSms(e); }
+        };
+    }
     async function smsPiece(d, type) {
         if (type === 'injoignable') return smsInjoignable(d);
+        if (type === 'avis') return smsAvisGoogle(d);
         if (type === 'estimation') return envoiEstimation(d);
         const x = d.data || {}, veh = String(x.vehicule || '').trim();
         let L; try { L = await api('/api/admin/demandes/' + d.ref + '/liens'); } catch (e) { return toast(e.message); }
@@ -5817,6 +5866,7 @@ a.lbc-badge { text-decoration: none; }
                 <button class="btn" type="button" data-vers-mail>E-mail</button>
                 ${x.telephone || x.email ? `<button class="btn btn-p" type="button" data-sms-piece="estimation">Estimation</button>` : ''}
                 ${x.telephone ? `<button class="btn" type="button" data-sms-piece="carte_grise">SMS carte grise</button><button class="btn" type="button" data-sms-piece="photos">SMS photos</button><button class="btn" type="button" data-sms-piece="injoignable">SMS injoignable</button>` : ''}
+                ${x.telephone && d.statut === 'achetee' ? `<button class="btn btn-p" type="button" data-sms-piece="avis">Avis Google${avisDemandes(d).length ? ' ✓' : ''}</button>` : ''}
                 <button class="btn" type="button" data-meca>État mécanique</button>
                 <button class="btn" type="button" data-partager="${esc(BASE + '/demande/' + d.ref)}" data-partager-texte="${esc([nomVeh(x), x.kilometrage && Number(x.kilometrage).toLocaleString('fr-FR') + ' km', x.ville].filter(Boolean).join(' · '))}">Partager</button>
             </div>
@@ -5828,6 +5878,7 @@ a.lbc-badge { text-decoration: none; }
             <div class="bas-plus"><button class="btn" type="button" id="basPlus" aria-haspopup="true" aria-expanded="false">Demander<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button>
                 <div class="bas-menu" id="basMenu" hidden>
                     ${x.telephone ? `<button type="button" data-bas="photos">Demande de photos<small>SMS avec le lien d'envoi</small></button><button type="button" data-bas="carte_grise">Demande de carte grise<small>SMS avec le lien d'envoi</small></button><button type="button" data-bas="injoignable">Client injoignable<small>SMS : rappeler le conseiller au 06 16 13 37 30</small></button>` : ''}
+                    ${x.telephone && d.statut === 'achetee' ? `<button type="button" data-bas="avis">Demander un avis Google${avisDemandes(d).length ? ' ✓' : ''}<small>SMS avec le lien vers notre fiche Google</small></button>` : ''}
                     ${x.telephone || x.email ? `<button type="button" data-bas="estimation">Envoyer l'estimation<small>tranche de prix par SMS et e-mail, avec votre numéro pour un rappel</small></button>` : ''}
                     <button type="button" data-bas="meca">État mécanique de la voiture<small>les questions à poser pendant l'appel</small></button>
                 </div></div>
