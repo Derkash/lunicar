@@ -78,7 +78,8 @@
       "controle-technique-vente-voiture",
       "comment-bien-preparer-son-vehicule-pour-la-revente",
       "documents-necessaires-vente-voiture"
-    ]
+    ],
+    "rubrique": "controle-technique-etat"
   },
   {
     "slug": "attestation-heritiers-vente-voiture-succession",
@@ -155,7 +156,8 @@
       "vendre-voiture-defunt-sans-notaire",
       "certificat-cession-voiture-personne-decedee",
       "heritier-garder-voiture-defunt"
-    ]
+    ],
+    "rubrique": "succession-famille"
   },
   {
     "slug": "vendre-voiture-divorce-separation",
@@ -236,7 +238,8 @@
       "vendre-voiture-deux-titulaires-carte-grise",
       "vendre-voiture-succession-desaccord-heritiers",
       "declaration-de-cession-ants-etapes"
-    ]
+    ],
+    "rubrique": "succession-famille"
   },
   {
     "slug": "voiture-succession-conjoint-survivant-usufruit",
@@ -317,7 +320,8 @@
       "voiture-conjoint-decede",
       "vendre-voiture-succession-desaccord-heritiers",
       "heritier-garder-voiture-defunt"
-    ]
+    ],
+    "rubrique": "succession-famille"
   },
   {
     "slug": "vendre-voiture-sauvegarde-de-justice",
@@ -394,7 +398,8 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "mandat-protection-future-vente-voiture",
       "vendre-voiture-parent-troubles-memoire"
-    ]
+    ],
+    "rubrique": "succession-famille"
   },
   {
     "slug": "habilitation-familiale-vente-voiture",
@@ -471,7 +476,8 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "mandat-protection-future-vente-voiture",
       "vendre-voiture-parent-troubles-memoire"
-    ]
+    ],
+    "rubrique": "succession-famille"
   },
   {
     "slug": "vendre-voiture-procuration",
@@ -552,7 +558,8 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "mandat-protection-future-vente-voiture",
       "vendre-voiture-succession-heritier-mineur-ou-eloigne"
-    ]
+    ],
+    "rubrique": "papiers-demarches"
   },
   {
     "slug": "norme-euro-7-ce-qui-change-voiture-occasion",
@@ -617,7 +624,8 @@
       "malus-2027-ce-qui-change-neuf-occasion",
       "vendre-voiture-crit-air-ile-de-france",
       "combien-vaut-une-voiture-ancienne"
-    ]
+    ],
+    "rubrique": "reglementation-actualite"
   },
   {
     "slug": "malus-2027-ce-qui-change-neuf-occasion",
@@ -683,7 +691,8 @@
       "impots-vente-voiture-particulier",
       "documents-necessaires-vente-voiture",
       "vendre-sa-voiture-particulier-ou-professionnel"
-    ]
+    ],
+    "rubrique": "reglementation-actualite"
   },
   {
     "slug": "vendre-voiture-defunt-delai-3-mois",
@@ -761,7 +770,10 @@
       "certificat-cession-voiture-personne-decedee",
       "assurance-voiture-apres-deces",
       "valeur-voiture-declaration-succession"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-defunt-delai-3-mois.webp",
+    "imageAlt": "Illustration : voiture d'un défunt : quel délai pour la vendre"
   },
   {
     "slug": "certificat-cession-voiture-personne-decedee",
@@ -835,7 +847,10 @@
       "vendre-voiture-defunt-delai-3-mois",
       "declaration-de-cession-ants-etapes",
       "vendre-voiture-succession-desaccord-heritiers"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-certificat-cession-voiture-personne-decedee.webp",
+    "imageAlt": "Illustration : remplir le certificat de cession après un décès"
   },
   {
     "slug": "carte-grise-perdue-voiture-personne-decedee",
@@ -901,7 +916,10 @@
       "heritier-garder-voiture-defunt",
       "certificat-cession-voiture-personne-decedee",
       "documents-necessaires-vente-voiture"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-carte-grise-perdue-voiture-personne-decedee.webp",
+    "imageAlt": "Illustration : carte grise introuvable après un décès"
   },
   {
     "slug": "conduire-voiture-parent-decede",
@@ -971,7 +989,10 @@
       "heritier-garder-voiture-defunt",
       "assurance-voiture-apres-deces",
       "vendre-voiture-defunt-delai-3-mois"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-conduire-voiture-parent-decede.webp",
+    "imageAlt": "Illustration : la voiture d'un parent décédé : qui peut la conduire"
   },
   {
     "slug": "vendre-voiture-succession-desaccord-heritiers",
@@ -1049,7 +1070,10 @@
       "heritier-garder-voiture-defunt",
       "vendre-voiture-defunt-delai-3-mois",
       "assurance-voiture-apres-deces"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-succession-desaccord-heritiers.webp",
+    "imageAlt": "Illustration : un héritier refuse ou ne répond pas : comment vendre"
   },
   {
     "slug": "heritier-garder-voiture-defunt",
@@ -1123,7 +1147,10 @@
       "voiture-conjoint-decede",
       "assurance-voiture-apres-deces",
       "valeur-voiture-declaration-succession"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-heritier-garder-voiture-defunt.webp",
+    "imageAlt": "Illustration : un héritier veut garder la voiture du défunt"
   },
   {
     "slug": "vendre-voiture-succession-heritier-mineur-ou-eloigne",
@@ -1201,7 +1228,10 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "certificat-cession-voiture-personne-decedee",
       "vendre-voiture-defunt-accepter-succession"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-succession-heritier-mineur-ou-eloigne.webp",
+    "imageAlt": "Illustration : succession avec un héritier mineur ou éloigné"
   },
   {
     "slug": "voiture-conjoint-decede",
@@ -1279,7 +1309,10 @@
       "heritier-garder-voiture-defunt",
       "vendre-voiture-deux-titulaires-carte-grise",
       "vendre-voiture-defunt-delai-3-mois"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-voiture-conjoint-decede.webp",
+    "imageAlt": "Illustration : voiture au nom du conjoint décédé : à qui est-elle"
   },
   {
     "slug": "vendre-voiture-defunt-accepter-succession",
@@ -1353,7 +1386,10 @@
       "voiture-succession-renonciation-heritiers",
       "vendre-voiture-defunt-delai-3-mois",
       "certificat-cession-voiture-personne-decedee"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-defunt-accepter-succession.webp",
+    "imageAlt": "Illustration : vendre la voiture, est-ce accepter la succession"
   },
   {
     "slug": "voiture-succession-renonciation-heritiers",
@@ -1431,7 +1467,10 @@
       "vendre-voiture-defunt-accepter-succession",
       "voiture-defunt-garee-dans-la-rue",
       "vendre-voiture-succession-desaccord-heritiers"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-voiture-succession-renonciation-heritiers.webp",
+    "imageAlt": "Illustration : tous les héritiers renoncent : que devient la voiture"
   },
   {
     "slug": "valeur-voiture-declaration-succession",
@@ -1501,7 +1540,10 @@
       "vendre-voiture-defunt-accepter-succession",
       "vendre-voiture-defunt-sans-notaire",
       "impots-vente-voiture-particulier"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-valeur-voiture-declaration-succession.webp",
+    "imageAlt": "Illustration : quelle valeur déclarer dans la succession"
   },
   {
     "slug": "vendre-voiture-defunt-sans-notaire",
@@ -1571,7 +1613,10 @@
       "vendre-voiture-defunt-accepter-succession",
       "certificat-cession-voiture-personne-decedee",
       "carte-grise-perdue-voiture-personne-decedee"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-defunt-sans-notaire.webp",
+    "imageAlt": "Illustration : vendre la voiture d'un défunt sans notaire"
   },
   {
     "slug": "voiture-defunt-credit-loa-lld",
@@ -1646,7 +1691,10 @@
     "date": "22 novembre 2026",
     "dateISO": "2026-11-22",
     "dateModified": "2026-11-22",
-    "auteur": "Kevin Durand"
+    "auteur": "Kevin Durand",
+    "rubrique": "succession-famille",
+    "image": "/images/blog-voiture-defunt-credit-loa-lld.webp",
+    "imageAlt": "Illustration : voiture du défunt en crédit, LOA ou LLD"
   },
   {
     "slug": "amendes-pv-voiture-apres-deces",
@@ -1724,7 +1772,10 @@
     "date": "22 novembre 2026",
     "dateISO": "2026-11-22",
     "dateModified": "2026-11-22",
-    "auteur": "Kevin Durand"
+    "auteur": "Kevin Durand",
+    "rubrique": "succession-famille",
+    "image": "/images/blog-amendes-pv-voiture-apres-deces.webp",
+    "imageAlt": "Illustration : amende ou radar reçu après le décès du titulaire"
   },
   {
     "slug": "assurance-voiture-apres-deces",
@@ -1798,7 +1849,10 @@
     "date": "22 novembre 2026",
     "dateISO": "2026-11-22",
     "dateModified": "2026-11-22",
-    "auteur": "Kevin Durand"
+    "auteur": "Kevin Durand",
+    "rubrique": "succession-famille",
+    "image": "/images/blog-assurance-voiture-apres-deces.webp",
+    "imageAlt": "Illustration : assurance auto après le décès du titulaire"
   },
   {
     "slug": "voiture-defunt-garee-dans-la-rue",
@@ -1872,7 +1926,10 @@
     "date": "22 novembre 2026",
     "dateISO": "2026-11-22",
     "dateModified": "2026-11-22",
-    "auteur": "Kevin Durand"
+    "auteur": "Kevin Durand",
+    "rubrique": "succession-famille",
+    "image": "/images/blog-voiture-defunt-garee-dans-la-rue.webp",
+    "imageAlt": "Illustration : la voiture du défunt est garée dans la rue"
   },
   {
     "slug": "parent-age-arreter-de-conduire",
@@ -1942,7 +1999,10 @@
       "vendre-voiture-parent-age",
       "vendre-voiture-parent-troubles-memoire",
       "mandat-protection-future-vente-voiture"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-parent-age-arreter-de-conduire.webp",
+    "imageAlt": "Illustration : parent âgé : quand arrêter de conduire"
   },
   {
     "slug": "mandat-protection-future-vente-voiture",
@@ -2020,7 +2080,10 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "vendre-voiture-parent-troubles-memoire",
       "documents-necessaires-vente-voiture"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-mandat-protection-future-vente-voiture.webp",
+    "imageAlt": "Illustration : vendre avec un mandat de protection future"
   },
   {
     "slug": "vendre-voiture-parent-troubles-memoire",
@@ -2094,7 +2157,10 @@
       "mandat-protection-future-vente-voiture",
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "parent-age-arreter-de-conduire"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-parent-troubles-memoire.webp",
+    "imageAlt": "Illustration : parent avec des troubles de la mémoire : la vente"
   },
   {
     "slug": "donner-sa-voiture-a-son-enfant",
@@ -2177,7 +2243,10 @@
       "declaration-de-cession-ants-etapes",
       "controle-technique-vente-voiture",
       "assurance-voiture-apres-vente"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-donner-sa-voiture-a-son-enfant.webp",
+    "imageAlt": "Illustration : céder sa voiture à son fils ou à sa fille"
   },
   {
     "slug": "assurance-voiture-apres-vente",
@@ -2263,7 +2332,10 @@
       "declaration-de-cession-ants-etapes",
       "documents-necessaires-vente-voiture",
       "impots-vente-voiture-particulier"
-    ]
+    ],
+    "rubrique": "bien-vendre",
+    "image": "/images/blog-assurance-voiture-apres-vente.webp",
+    "imageAlt": "Illustration : que faire de son assurance après la vente"
   },
   {
     "slug": "impots-vente-voiture-particulier",
@@ -2357,7 +2429,10 @@
       "assurance-voiture-apres-vente",
       "declaration-de-cession-ants-etapes",
       "vendre-sa-voiture-particulier-ou-professionnel"
-    ]
+    ],
+    "rubrique": "reglementation-actualite",
+    "image": "/images/blog-impots-vente-voiture-particulier.webp",
+    "imageAlt": "Illustration : vendre sa voiture : faut-il déclarer la vente"
   },
   {
     "slug": "prime-a-la-conversion-que-faire-vieille-voiture",
@@ -2427,7 +2502,10 @@
       "combien-vaut-une-voiture-ancienne",
       "vendre-sa-voiture-particulier-ou-professionnel",
       "vendre-voiture-crit-air-ile-de-france"
-    ]
+    ],
+    "rubrique": "prix-estimation",
+    "image": "/images/blog-prime-a-la-conversion-que-faire-vieille-voiture.webp",
+    "imageAlt": "Illustration : prime à la casse supprimée : que faire de sa voiture"
   },
   {
     "slug": "vendre-voiture-deux-titulaires-carte-grise",
@@ -2509,7 +2587,10 @@
       "documents-necessaires-vente-voiture",
       "declaration-de-cession-ants-etapes",
       "vendre-voiture-parent-age"
-    ]
+    ],
+    "rubrique": "papiers-demarches",
+    "image": "/images/blog-vendre-voiture-deux-titulaires-carte-grise.webp",
+    "imageAlt": "Illustration : vendre une voiture au nom de deux personnes"
   },
   {
     "slug": "vendre-voiture-personne-sous-tutelle-curatelle",
@@ -2575,7 +2656,10 @@
       "vendre-voiture-parent-age",
       "documents-necessaires-vente-voiture",
       "vendre-voiture-deux-titulaires-carte-grise"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-personne-sous-tutelle-curatelle.webp",
+    "imageAlt": "Illustration : vendre la voiture d'un proche sous tutelle ou curatelle"
   },
   {
     "slug": "vendre-voiture-opposition-amendes-impayees",
@@ -2685,7 +2769,10 @@
       "documents-necessaires-vente-voiture",
       "declaration-de-cession-ants-etapes",
       "vendre-voiture-deux-titulaires-carte-grise"
-    ]
+    ],
+    "rubrique": "papiers-demarches",
+    "image": "/images/blog-vendre-voiture-opposition-amendes-impayees.webp",
+    "imageAlt": "Illustration : vendre avec une opposition ou des amendes impayées"
   },
   {
     "slug": "preparer-voiture-immobilisee-avant-vente",
@@ -2734,7 +2821,10 @@
         "label": "Histovec, historique officiel d'un véhicule",
         "url": "https://histovec.interieur.gouv.fr/"
       }
-    ]
+    ],
+    "rubrique": "controle-technique-etat",
+    "image": "/images/blog-preparer-voiture-immobilisee-avant-vente.webp",
+    "imageAlt": "Illustration : préparer une voiture restée longtemps à l'arrêt"
   },
   {
     "slug": "combien-vaut-une-voiture-ancienne",
@@ -2804,7 +2894,10 @@
       "prime-a-la-conversion-que-faire-vieille-voiture",
       "vendre-sa-voiture-particulier-ou-professionnel",
       "preparer-voiture-immobilisee-avant-vente"
-    ]
+    ],
+    "rubrique": "prix-estimation",
+    "image": "/images/blog-combien-vaut-une-voiture-ancienne.webp",
+    "imageAlt": "Illustration : combien vaut une voiture ancienne"
   },
   {
     "slug": "vendre-voiture-parent-age",
@@ -2914,7 +3007,10 @@
       "vendre-voiture-personne-sous-tutelle-curatelle",
       "assurance-voiture-apres-vente",
       "preparer-voiture-immobilisee-avant-vente"
-    ]
+    ],
+    "rubrique": "succession-famille",
+    "image": "/images/blog-vendre-voiture-parent-age.webp",
+    "imageAlt": "Illustration : vendre la voiture d'un parent qui ne conduit plus"
   },
   {
     "slug": "comment-bien-preparer-son-vehicule-pour-la-revente",
@@ -2967,7 +3063,10 @@
         "label": "Histovec, historique du véhicule (ministère de l'Intérieur)",
         "url": "https://histovec.interieur.gouv.fr/histovec/accueil"
       }
-    ]
+    ],
+    "rubrique": "bien-vendre",
+    "image": "/images/blog-comment-bien-preparer-son-vehicule-pour-la-revente.webp",
+    "imageAlt": "Illustration : bien préparer sa voiture avant de la vendre"
   },
   {
     "slug": "documents-necessaires-vente-voiture",
@@ -3061,7 +3160,10 @@
       "vendre-voiture-deux-titulaires-carte-grise",
       "vendre-voiture-opposition-amendes-impayees",
       "assurance-voiture-apres-vente"
-    ]
+    ],
+    "rubrique": "papiers-demarches",
+    "image": "/images/blog-documents-necessaires-vente-voiture.webp",
+    "imageAlt": "Illustration : les papiers à fournir pour vendre sa voiture"
   },
   {
     "slug": "vendre-sa-voiture-particulier-ou-professionnel",
@@ -3114,7 +3216,10 @@
         "label": "Garantie légale des vices cachés (Service-public.gouv.fr)",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11007"
       }
-    ]
+    ],
+    "rubrique": "bien-vendre",
+    "image": "/images/blog-vendre-sa-voiture-particulier-ou-professionnel.webp",
+    "imageAlt": "Illustration : à qui vendre sa voiture"
   },
   {
     "slug": "combien-vaut-une-voiture-en-panne",
@@ -3167,7 +3272,10 @@
         "label": "Contrôle technique d'une voiture (Service-public.gouv.fr)",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2878"
       }
-    ]
+    ],
+    "rubrique": "prix-estimation",
+    "image": "/images/blog-combien-vaut-une-voiture-en-panne.webp",
+    "imageAlt": "Illustration : ce que vaut une voiture en panne"
   },
   {
     "slug": "controle-technique-vente-voiture",
@@ -3220,7 +3328,10 @@
         "label": "Contrôle technique d'une voiture (Service-public.gouv.fr)",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2878"
       }
-    ]
+    ],
+    "rubrique": "controle-technique-etat",
+    "image": "/images/blog-controle-technique-vente-voiture.webp",
+    "imageAlt": "Illustration : contrôle technique et vente : les règles"
   },
   {
     "slug": "declaration-de-cession-ants-etapes",
@@ -3278,7 +3389,10 @@
       "assurance-voiture-apres-vente",
       "documents-necessaires-vente-voiture",
       "impots-vente-voiture-particulier"
-    ]
+    ],
+    "rubrique": "papiers-demarches",
+    "image": "/images/blog-declaration-de-cession-ants-etapes.webp",
+    "imageAlt": "Illustration : déclarer la cession de sa voiture en ligne"
   },
   {
     "slug": "vendre-voiture-crit-air-ile-de-france",
@@ -3339,6 +3453,9 @@
         "label": "Vendre ou donner son véhicule (Service-public.gouv.fr)",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1707"
       }
-    ]
+    ],
+    "rubrique": "reglementation-actualite",
+    "image": "/images/blog-vendre-voiture-crit-air-ile-de-france.webp",
+    "imageAlt": "Illustration : vendre une voiture Crit'Air 3, 4, 5 en Île-de-France"
   }
 ]
