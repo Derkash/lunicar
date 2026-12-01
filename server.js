@@ -307,6 +307,11 @@ app.get('/reprise-auto-:slug', (req, res) => {
 });
 
 app.get('/articles', (req, res) => html(res, pages.articles(readJSON('articles.json'))));
+app.get('/articles/:rubrique', (req, res) => {
+    const out = pages.articles(readJSON('articles.json'), req.params.rubrique);
+    if (!out) return html(res, pages.notFound(), 404);
+    html(res, out);
+});
 
 app.get('/article/:slug', (req, res) => {
     const articles = readJSON('articles.json');
@@ -1209,7 +1214,8 @@ function indexablePages() {
     zones.FRANCE_CITIES.forEach(s => add(`/reprise-auto-${s}`, '0.7', ((LOCAL.villes || {})[s] || {}).updated || T));
     if (LOCAL.aPropos) add('/a-propos', '0.5', LOCAL.aPropos.updated || T);
     add('/garanties', '0.5');
-    add('/articles', '0.6');
+    add('/articles', '0.6', articles.reduce((m, a) => ((a.dateModified || a.dateISO) > m ? (a.dateModified || a.dateISO) : m), T));
+    pages.RUBRIQUES.forEach(r => { const l = articles.filter(a => a.rubrique === r.slug); if (l.length) add(`/articles/${r.slug}`, '0.5', l.reduce((m, a) => ((a.dateModified || a.dateISO) > m ? (a.dateModified || a.dateISO) : m), T)); });
     add('/chiffres-cles-vente-voiture-occasion', '0.8', require('./lib/faits').derniereVerif() || T);
     articles.forEach(a => add(`/article/${a.slug}`, '0.6', a.dateModified || a.dateISO || T));
     pages.AUTEURS.forEach(au => add(`/auteur/${au.slug}`, '0.4', articles.filter(a => a.auteur === au.nom).reduce((m, a) => ((a.dateModified || a.dateISO) > m ? (a.dateModified || a.dateISO) : m), au.updated || T)));
