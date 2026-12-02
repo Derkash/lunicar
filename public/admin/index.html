@@ -5350,8 +5350,8 @@ a.lbc-badge { text-decoration: none; }
         // Texte choisi par le dirigeant (30/11) : 2 SMS maximum ; formulations plus courtes si le nom est long.
         const deuxSMS = variantes => { for (const v of variantes) { const t = propreSMS(v); if (segmentsSMS(t).seg <= 2) return t; } return propreSMS(variantes[variantes.length - 1]); };
         const texteDe = civ => deuxSMS(saluts(civ).flatMap(sal => [
-            `${sal}\nj'espère que vous allez bien. Suite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour moi.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`,
-            `${sal}\nsuite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour moi.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`
+            `${sal}\nj'espère que vous allez bien. Suite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour nous.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`,
+            `${sal}\nsuite à la vente de votre ${modele || 'voiture'}, accepteriez-vous de laisser un avis sur Google ? Cela rassure nos futurs clients et ce serait un vrai coup de pouce pour nous.\n${LIEN_AVIS_GOOGLE}\nMerci et bonne journée !\nKevin de Lunicar`
         ]));
         const deja = avisDemandes(d);
         const smsOk = etat.sms && etat.sms.actif && !etat.sms.erreur;
