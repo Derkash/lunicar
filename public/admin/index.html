@@ -3365,7 +3365,7 @@ a.lbc-badge { text-decoration: none; }
         <div class="sh-top">
             <button class="retour" id="vRetour" aria-label="Retour aux véhicules"><svg><use href="#i-retour"/></svg><span>Véhicules</span></button>
             <div class="sh-titre"><h2>${esc(v.libelle || 'Véhicule')}</h2><small>${[v.plaque && `<span class="mono">${esc(v.plaque)}</span>`, v.annee && esc(v.annee), v.kilometrage && Number(v.kilometrage).toLocaleString('fr-FR') + ' km', v.date_achat && 'acheté le ' + dateCourte(v.date_achat)].filter(Boolean).join(' · ')}</small></div>
-            ${v.ref && ORDRE_ACHETE.includes(v.statut) ? '<button class="btn btn-p" type="button" id="vAvis">Avis Google</button>' : ''}
+            ${v.ref && ORDRE_ACHETE.includes(v.statut) ? '<button class="btn btn-p" type="button" id="vAvisSms">Avis Google (SMS)</button>' : ''}
             <button class="btn" type="button" data-partager="${esc(BASE + '/vehicule/' + vid)}" data-partager-texte="${esc([v.libelle, v.plaque].filter(Boolean).join(' · '))}">Partager</button>
             <select class="in" id="vStatut"${v.statut === 'vendu' ? ' disabled title="Véhicule vendu : statut définitif"' : ''}>${Object.entries(compta.statuts).filter(([k]) => statutPossible(v.statut, k)).map(([k, l]) => `<option value="${k}"${k === v.statut ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
         </div>
@@ -3451,7 +3451,7 @@ a.lbc-badge { text-decoration: none; }
             autoV({ statut: e.target.value }, e.target);
         };
         if ($('#vPasInt')) $('#vPasInt').onclick = refusVehicule;
-        if ($('#vAvis')) $('#vAvis').onclick = async () => {
+        if ($('#vAvisSms')) $('#vAvisSms').onclick = async () => {
             const d = demandes.find(x => x.ref === v.ref) || await api('/api/admin/demandes/' + v.ref).catch(() => null);
             if (!d) return toast('Demande ' + v.ref + ' introuvable');
             if (!(d.data || {}).telephone) return toast('Pas de numéro de téléphone sur la demande ' + v.ref);
