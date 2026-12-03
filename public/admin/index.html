@@ -4492,6 +4492,7 @@ a.lbc-badge { text-decoration: none; }
             <div class="doc-check">${[...DOCS_ACHAT, ...(v.statut === 'vendu' ? ['cession_vente'] : [])].map(t => `<span class="${docs.some(d => d.type === t) ? 'ok' : ''}">${docs.some(d => d.type === t) ? '✓' : '○'} ${esc(T[t] || t)}</span>`).join('')}</div>
             <div class="doc-act">
                 <button class="btn btn-g" id="vCession" type="button">Générer le certificat de cession</button>
+                <button class="btn btn-p" id="vCessionVente" type="button">Cession vente (sans acheteur)</button>
                 <button class="btn btn-p" id="vVente" type="button">Espace vente : bon de commande, cession, facture</button>
                 <button class="btn btn-p" id="vAvis" type="button">${v.remerciement_le ? 'Demander un avis · envoyé le ' + date(v.remerciement_le, false) : 'Demander un avis'}</button>
                 <button class="btn" id="vMerci" type="button">Mail avec les documents</button>
@@ -4581,6 +4582,17 @@ a.lbc-badge { text-decoration: none; }
         });
         $('#vCession').onclick = () => ecranCession(v);
         $('#vVente').onclick = () => ecranVente(v);
+        // Certificat de cession de la vente tout de suite : YAK SERVICES en vendeur, le véhicule rempli, l'acheteur, la date et le lieu à la main.
+        $('#vCessionVente').onclick = async () => {
+            const bt = $('#vCessionVente'), lib = bt.textContent;
+            bt.disabled = true; bt.innerHTML = '<span class="spin"></span> Génération…';
+            try {
+                const c = await api('/api/admin/compta/vehicules/' + v.id + '/vente');
+                const r = await api('/api/admin/compta/vehicules/' + v.id + '/vente', { method: 'POST', body: JSON.stringify({ sans_acheteur: true, generer: ['cession_vente'], vehicule: c.vehicule || {}, acheteur: { type: 'particulier' }, vente: {} }) });
+                await chargerCompta(); afficherVehicule(v.id);
+                pdfPret('Certificat de cession prêt', Object.values(r.documents || {}).map(d => ['Ouvrir le certificat de cession', d.path]));
+            } catch (err) { toast(err.message); } finally { bt.disabled = false; bt.textContent = lib; }
+        };
     }
 
     // ---------------- Dossier de vente (fiche remarkauto) : photos floutées, vidéo moteur, documents, essai, dommages…
@@ -4940,7 +4952,7 @@ a.lbc-badge { text-decoration: none; }
         $('#crIn').innerHTML = `<div class="cr-tete"><h3>Espace vente</h3><button class="close" type="button" id="veX" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
             <p class="sub">${esc(v.libelle || '')}${v.plaque ? ' · ' + esc(v.plaque) : ''}. Une saisie pour les trois documents de la vente : ils sont rangés dans les documents du véhicule et remplacés à chaque nouvelle génération${c.numero_facture ? ` (la facture garde son numéro ${esc(c.numero_facture)})` : ''}.</p>
             ${deja ? `<p class="notice">Déjà générés : ${Object.keys(D).map(t => `<a href="${photoUrl(D[t])}" target="_blank" rel="noopener">${esc((compta.types_document || {})[t] || t)}</a>`).join(' · ')}</p>` : ''}
-            <form id="veF" class="ces-form" autocomplete="off">
+            <form id="veF" class="ces-form" autocomplete="off" novalidate>
                 <fieldset><legend>L'acheteur</legend>
                     ${sel('acheteur', 'type', 'Acheteur', [['particulier', 'Particulier'], ['societe', 'Société (professionnel)']])}
                     <div class="ve-part">${sel('acheteur', 'sexe', 'Sexe (cession)', [['', '—'], ['M', 'M'], ['F', 'F']])}${ch('acheteur', 'nom', 'Nom')}${ch('acheteur', 'prenom', 'Prénom')}
