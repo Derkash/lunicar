@@ -3271,14 +3271,14 @@ a.lbc-badge { text-decoration: none; }
     function sectionVh(v) {
         if (v.statut === 'vendu') return 'vendus';
         if (!['stock', 'preparation', 'pret', 'en_vente'].includes(v.statut)) return null;
-        if (annonceEnLigne(v.id)) return 'en_vente';
-        if (v.statut === 'en_vente' || v.statut === 'pret') return 'prets';
+        // Le statut choisi dans la fiche décide de la rubrique (l'annonce Leboncoin détectée n'est qu'une indication).
+        if (v.statut === 'en_vente') return 'en_vente';
+        if (v.statut === 'pret') return 'prets';
         return 'preparation';
     }
     function pilleVh(v) {
         const k = sectionVh(v);
-        if (k === 'en_vente') return `<span class="pill vh-en_vente">En ligne sur Leboncoin</span>`;
-        if (k === 'prets' && v.statut === 'en_vente') return `<span class="pill vh-pret">Annonce retirée</span>`;
+        if (k === 'en_vente') return `<span class="pill vh-en_vente">${annonceEnLigne(v.id) ? 'En ligne sur Leboncoin' : 'En vente'}</span>`;
         return `<span class="pill vh-${esc(v.statut)}">${esc(compta.statuts[v.statut] || v.statut)}</span>`;
     }
     const derLbc = an => { const s = (an && an[1].serie) || []; return s[s.length - 1] || null; };
@@ -3367,7 +3367,7 @@ a.lbc-badge { text-decoration: none; }
             <div class="sh-titre"><h2>${esc(v.libelle || 'Véhicule')}</h2><small>${[v.plaque && `<span class="mono">${esc(v.plaque)}</span>`, v.annee && esc(v.annee), v.kilometrage && Number(v.kilometrage).toLocaleString('fr-FR') + ' km', v.date_achat && 'acheté le ' + dateCourte(v.date_achat)].filter(Boolean).join(' · ')}</small></div>
             ${v.ref && ORDRE_ACHETE.includes(v.statut) ? '<button class="btn btn-p" type="button" id="vAvisSms">Avis Google (SMS)</button>' : ''}
             <button class="btn" type="button" data-partager="${esc(BASE + '/vehicule/' + vid)}" data-partager-texte="${esc([v.libelle, v.plaque].filter(Boolean).join(' · '))}">Partager</button>
-            <select class="in" id="vStatut"${v.statut === 'vendu' ? ' disabled title="Véhicule vendu : statut définitif"' : ''}>${Object.entries(compta.statuts).filter(([k]) => statutPossible(v.statut, k)).map(([k, l]) => `<option value="${k}"${k === v.statut ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
+            <select class="in" id="vStatut">${Object.entries(compta.statuts).filter(([k]) => statutPossible(v.statut, k)).map(([k, l]) => `<option value="${k}"${k === v.statut ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
         </div>
         <div class="sh-body">
             ${pros || (v.statut === 'perdu' && r.date) ? `<section class="sec rdv-bloc"><h3>${pros ? 'Rendez-vous pris' : 'Rendez-vous sans suite'}</h3>
@@ -3448,6 +3448,7 @@ a.lbc-badge { text-decoration: none; }
         $('#vStatut').onchange = e => {
             // Prospect (RDV pris, pas encore acheté) passé « Sans suite » : on prévient le vendeur avec l'e-mail de refus.
             if (e.target.value === 'perdu' && v.ref && v.statut === 'prospect') { e.target.value = v.statut; return refusVehicule(); }
+            if (v.statut === 'vendu' && e.target.value !== 'vendu' && !confirm('Ce véhicule est marqué vendu. Le repasser en « ' + (compta.statuts[e.target.value] || e.target.value) + ' » ?')) { e.target.value = v.statut; return; }
             autoV({ statut: e.target.value }, e.target);
         };
         if ($('#vPasInt')) $('#vPasInt').onclick = refusVehicule;
@@ -3493,13 +3494,12 @@ a.lbc-badge { text-decoration: none; }
         };
         window.scrollTo(0, 0);
     }
-    // Acheté → en préparation → en vente → vendu : jamais de retour en arrière (ni vers « RDV pris » / « Sans suite »).
+    // Acheté : libre entre préparation, prêt, en vente et vendu (dans les deux sens, pour corriger une erreur).
+    // « RDV pris » / « Sans suite » : seulement par « Annuler l'achat (erreur) ».
     const ORDRE_ACHETE = ['stock', 'preparation', 'pret', 'en_vente', 'vendu'];
     function statutPossible(avant, k) {
-        if (avant === 'pret' && k === 'preparation') return true;
-        const i = ORDRE_ACHETE.indexOf(avant);
-        if (i < 0) return true;
-        return ORDRE_ACHETE.indexOf(k) >= i;
+        if (!ORDRE_ACHETE.includes(avant)) return true;
+        return ORDRE_ACHETE.includes(k) && (k !== 'stock' || avant === 'stock');
     }
     // Annuler un achat / une vente saisis par erreur : confirmation + motif (seul retour en arrière possible).
     async function annulerAchatVehicule(v) {
