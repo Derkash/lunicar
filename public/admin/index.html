@@ -157,12 +157,19 @@ button.kpi:hover { border-color: #CFCAC0; }
 .tag.rappel { color: var(--blue); background: var(--marine-1); }
 .row .car .tag { display: inline-block; margin-left: 2px; }
 /* À appeler (drapeau, ambre) et rappel arrivé (rouge) : teinte de fond + bordure, remontés en tête */
-.row.drapeau, .swipe > .row.drapeau { background: var(--gold-1); }
+.row.drapeau, .swipe > .row.drapeau { background: #FDF3F4; }
 .row.du, .swipe > .row.du { background: var(--red-1); }
 .flag { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-5); font-size: .74rem; font-weight: 600; white-space: nowrap; }
 .flag svg { width: 13px; height: 13px; }
 .flag:hover { border-color: #CFCAC0; color: var(--ink-7); }
 .flag.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+/* Favori (cœur) : gris contour, rouge plein quand actif */
+.fav { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: #C9C3B8; padding: 0; cursor: pointer; }
+.fav svg { width: 17px; height: 17px; }
+.fav:hover { color: #E0475B; border-color: #EBC3C9; }
+.fav.on { color: #E0475B; border-color: #F2C9CF; background: #FDECEE; }
+.flag.fav-btn.on { background: #E0475B; border-color: #E0475B; color: #fff; }
+.seg.fav-seg .num { color: #E0475B; }
 .diag textarea { width: 100%; min-height: 96px; resize: vertical; }
 .diag-caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 10px 0 0; }
 .diag-caps figure { position: relative; margin: 0; aspect-ratio: 3 / 4; border-radius: var(--r-s); overflow: hidden; border: 1px solid var(--line); background: #FAF9F6; }
@@ -1576,6 +1583,7 @@ a.lbc-badge { text-decoration: none; }
     <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4.5 10.5h9M4.5 13.5h9"/></symbol>
     <symbol id="i-avis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.8l2.4 5 5.4.7-4 3.8 1 5.4L12 16.1l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></symbol>
+    <symbol id="i-coeur" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.3l-1.3-1.2C5.9 14.7 3 12.1 3 8.8 3 6.2 5 4.2 7.6 4.2c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2 2.6 0 4.6 2 4.6 4.6 0 3.3-2.9 5.9-7.7 10.3z"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4.5c3.5-1.8 6.5 1.8 12 0v8c-5.5 1.8-8.5-1.8-12 0"/></symbol>
     <symbol id="i-forum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5A1.5 1.5 0 0 1 5 4h9a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 14 13H8.5L5 16v-3a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M18.5 8.5h.5A1.5 1.5 0 0 1 20.5 10v6a1.5 1.5 0 0 1-1.5 1.5v3l-3.5-3H11a1.5 1.5 0 0 1-1.5-1.5v-.5"/><path d="M7 7.5h5M7 10h3"/></symbol>
     <symbol id="i-annonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15l1.3-3.7A1.8 1.8 0 0 1 6.5 10h6.2"/><path d="M3.5 15v2.5h11"/><circle cx="7" cy="17.5" r="1.4"/><path d="M14.5 4.5h5.5v5.5l-5 5-5.5-5.5z"/><circle cx="17.5" cy="7" r=".9" fill="currentColor"/></symbol>
@@ -1650,7 +1658,7 @@ a.lbc-badge { text-decoration: none; }
                 <div class="filtres-grille">
                     <label class="f">Trier par<select class="in" id="fTri"><option value="interet">Les plus intéressantes d'abord</option><option value="recent">Plus récentes d'abord</option><option value="ancien">Plus anciennes d'abord</option><option value="distance">Plus proches de Paris</option><option value="prix">Prix max d'achat décroissant</option><option value="score">Meilleur score d'abord</option></select></label>
                     <label class="f">Statut<select class="in" id="fStatut"><option value="">Tous les statuts</option></select></label>
-                    <label class="f">Relance<select class="in" id="fRelance"><option value="">Toutes les relances</option><option value="appeler">À appeler (drapeau + rappels arrivés)</option><option value="drapeau">Marquées « À appeler »</option><option value="dues">Rappels arrivés (aujourd'hui et retard)</option><option value="semaine">À rappeler sous 7 jours</option><option value="jamais">Jamais appelées</option><option value="sans">Actives sans relance prévue</option></select></label>
+                    <label class="f">Relance<select class="in" id="fRelance"><option value="">Toutes les relances</option><option value="favoris">♥ Favoris</option><option value="appeler">Rappels arrivés + anciennes « À appeler »</option><option value="dues">Rappels arrivés (aujourd'hui et retard)</option><option value="semaine">À rappeler sous 7 jours</option><option value="jamais">Jamais appelées</option><option value="sans">Actives sans relance prévue</option></select></label>
                     <label class="f">Période<select class="in" id="fPeriode"><option value="">Toute la période</option><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">3 derniers mois</option><option value="365">12 derniers mois</option></select></label>
                     <label class="f">Région<select class="in" id="fRegion"><option value="">Toutes les régions</option></select></label>
                     <label class="f">Distance de Paris<select class="in" id="fDist"><option value="">Toute distance</option><option value="30">≤ 30 km de Paris</option><option value="60">≤ 60 km</option><option value="120">≤ 120 km</option><option value="250">≤ 250 km (couloir)</option><option value="500">≤ 500 km</option></select></label>
@@ -1676,8 +1684,8 @@ a.lbc-badge { text-decoration: none; }
                 <div class="lot-actions">
                     <select class="in" id="lotStatut"><option value="">Statut…</option></select>
                     <label class="f">Relance <input class="in" type="date" id="lotRappel"></label>
-                    <button class="btn btn-s" data-lot="appeler">À appeler</button>
-                    <button class="btn btn-s" data-lot="pas_appeler">Retirer « À appeler »</button>
+                    <button class="btn btn-s" data-lot="favori">♥ Favori</button>
+                    <button class="btn btn-s" data-lot="pas_favori">Retirer des favoris</button>
                     <button class="btn btn-s" data-lot="estimer">Estimer</button>
                     <button class="btn btn-s" data-lot="archiver">Archiver</button>
                     <button class="btn btn-s" data-lot="desarchiver">Désarchiver</button>
@@ -2416,6 +2424,8 @@ a.lbc-badge { text-decoration: none; }
     const du = d => { const r = rappel(d); return !!r && r <= jourIso(); };
     const drapeau = d => !!(d.suivi || {}).a_appeler && !(d.suivi || {}).archivee;
     const aAppeler = d => du(d) || drapeau(d);
+    // Favori (cœur) : enregistré sur la demande, donc commun à tous les appareils (remplace le drapeau « À appeler »).
+    const favori = d => !!(d.suivi || {}).favori;
     function etatMeca(x) {
         const t = [x.mecanique, ...(Array.isArray(x.etat) ? x.etat : [])].filter(Boolean).join(' ').toLowerCase();
         if (!t) return null;
@@ -2567,17 +2577,17 @@ a.lbc-badge { text-decoration: none; }
         liste();
     });
     // Segments rapides : statut ou relance, un clic.
-    const SEGS = [['', 'Toutes'], ['r:appeler', 'À appeler'], ['nouvelle', 'Nouvelles'], ['contactee', 'Contactées'], ['offre', 'Offre faite'], ['a:archivees', 'Archivées'], ['u:util', 'Utilitaires'], ['v:nos', 'Rendez-vous →']];
+    const SEGS = [['', 'Toutes'], ['r:favoris', '♥ Favoris'], ['nouvelle', 'Nouvelles'], ['contactee', 'Contactées'], ['offre', 'Offre faite'], ['a:archivees', 'Archivées'], ['u:util', 'Utilitaires'], ['v:nos', 'Rendez-vous →']];
     // Une demande avec un rendez-vous pris (ou achetée) quitte la liste : elle vit dans « Nos véhicules ».
     const versVehicules = d => d.statut === 'achetee' || (d.statut === 'rdv' && rdvPrevu(d));
     function segments() {
         const vivantes = demandes.filter(d => !(d.suivi || {}).archivee), auj = jourIso();
-        const n = k => !k ? vivantes.filter(d => !versVehicules(d)).length : k === 'v:nos' ? vivantes.filter(d => rdvPrevu(d)).length : k === 'a:archivees' ? demandes.length - vivantes.length : k === 'r:appeler' ? vivantes.filter(aAppeler).length : k === 'u:util' ? vivantes.filter(d => !versVehicules(d) && utilDe(d.data, d.suivi)).length : vivantes.filter(d => d.statut === k).length;
+        const n = k => !k ? vivantes.filter(d => !versVehicules(d)).length : k === 'v:nos' ? vivantes.filter(d => rdvPrevu(d)).length : k === 'a:archivees' ? demandes.length - vivantes.length : k === 'r:favoris' ? vivantes.filter(favori).length : k === 'u:util' ? vivantes.filter(d => !versVehicules(d) && utilDe(d.data, d.suivi)).length : vivantes.filter(d => d.statut === k).length;
         const actif = $('#fVeh').value ? ($('#fVeh').value === 'util' && !$('#fStatut').value && !$('#fRelance').value && !$('#fArchive').value ? 'u:util' : null)
             : $('#fArchive').value === 'oui' ? (!$('#fStatut').value && !$('#fRelance').value ? 'a:archivees' : null)
             : $('#fArchive').value ? null
-            : $('#fRelance').value === 'appeler' && !$('#fStatut').value ? 'r:appeler' : !$('#fRelance').value ? $('#fStatut').value : null;
-        $('#segs').innerHTML = SEGS.map(([k, l]) => `<button class="seg${actif === k ? ' on' : ''}${k === 'r:appeler' && n(k) ? ' urgent' : ''}" data-seg="${k}">${l}<b class="num">${n(k)}</b></button>`).join('');
+            : $('#fRelance').value === 'favoris' && !$('#fStatut').value ? 'r:favoris' : !$('#fRelance').value ? $('#fStatut').value : null;
+        $('#segs').innerHTML = SEGS.map(([k, l]) => `<button class="seg${actif === k ? ' on' : ''}${k === 'r:favoris' && n(k) ? ' fav-seg' : ''}" data-seg="${k}">${l}<b class="num">${n(k)}</b></button>`).join('');
         const nb = FILTRES.filter(f => $(f).value).length + $('#fPhotos').checked + $('#fSansEst').checked + (!['interet', 'recent'].includes($('#fTri').value));
         $('#nbFiltres').textContent = nb || '';
         document.querySelectorAll('[data-kpi]').forEach(b => b.classList.toggle('on',
@@ -2588,7 +2598,7 @@ a.lbc-badge { text-decoration: none; }
         const k = b.dataset.seg;
         if (k === 'v:nos') { plVue = 'avenir'; plJour = null; return allerOnglet('planning'); }
         $('#fVeh').value = k === 'u:util' ? 'util' : '';
-        $('#fStatut').value = /^[rau]:/.test(k) ? '' : k; $('#fRelance').value = k === 'r:appeler' ? 'appeler' : '';
+        $('#fStatut').value = /^[rau]:/.test(k) ? '' : k; $('#fRelance').value = k === 'r:favoris' ? 'favoris' : '';
         $('#fArchive').value = k === 'a:archivees' ? 'oui' : '';
         liste();
     });
@@ -2619,6 +2629,7 @@ a.lbc-badge { text-decoration: none; }
             if (rl === 'dues' && !(r && r <= auj)) return false;
             if (rl === 'appeler' && !aAppeler(d)) return false;
             if (rl === 'drapeau' && !drapeau(d)) return false;
+            if (rl === 'favoris' && !favori(d)) return false;
             if (rl === 'semaine' && !(r && r <= new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10))) return false;
             if (rl === 'jamais' && !(d.statut === 'nouvelle' && !(d.suivi || {}).nb_appels)) return false;
             if (rl === 'sans' && !(ACTIFS.includes(d.statut) && !r)) return false;
@@ -2666,7 +2677,7 @@ a.lbc-badge { text-decoration: none; }
             const tag = d.origine === 'abandon' ? '<span class="tag">Abandon</span>' : d.type === 'rappel' ? '<span class="tag rappel">Rappel</span>' : '';
             const g = geo(x.code_postal), r = rappel(d), auj = jourIso();
             const lieu = [x.ville || x.code_postal, g && g.km ? g.km + ' km' : ''].filter(Boolean).join(' · ');
-            const archivee = !!(d.suivi || {}).archivee, estDu = du(d), estDrap = drapeau(d);
+            const archivee = !!(d.suivi || {}).archivee, estDu = du(d), estDrap = favori(d);
             const clos = CLOS.includes(d.statut), em = etatMeca(x);
             // Photos envoyées par le vendeur (les PDF — carte grise, documents — ne comptent pas).
             const nPh = (d.photos || []).filter(p => !/\.pdf$/i.test(p.name || p.path || '')).length;
@@ -2677,7 +2688,7 @@ a.lbc-badge { text-decoration: none; }
                 <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
                 <div class="price num">${badgeInteret(d)}${est}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}</div>
-                <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}${!archivee ? `<button class="flag${estDrap ? ' on' : ''}" data-flag="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer « À appeler »' : 'Marquer « À appeler »'}"><svg><use href="#i-flag"/></svg>À appeler</button>` : ''}</div>
+                <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
                 <div class="ph num">${nPh || ''}</div>
                 <div class="quand-m">${date(d.created_at, false)} · ${heure(d.created_at)}</div>
             </div></div>`;
@@ -2707,6 +2718,7 @@ a.lbc-badge { text-decoration: none; }
         if (e.target.closest('.row.head')) return;
         if (e.target.closest('.swipe[data-glisse]')) return;
         const f = e.target.closest('[data-flag]'); if (f) { basculerDrapeau(f.dataset.flag); return; }
+        const fv = e.target.closest('[data-fav]'); if (fv) { basculerFavori(fv.dataset.fav); return; }
         const r = e.target.closest('.row[data-ref]'); if (r) ouvrir(r.dataset.ref);
     });
     function barreLot() {
@@ -2752,7 +2764,19 @@ a.lbc-badge { text-decoration: none; }
         } catch (e) { d.suivi.utilitaire = avant; if (courant && courant.ref === ref) { courant.suivi.utilitaire = avant; fiche(); } liste(); toast(e.message); }
     }
 
-    // ---------------- Drapeau « À appeler »
+    // ---------------- Favori (cœur), commun à tous les appareils
+    async function basculerFavori(ref) {
+        const d = demandes.find(x => x.ref === ref); if (!d) return;
+        const v = !favori(d);
+        d.suivi = { ...(d.suivi || {}), favori: v }; liste(); // affichage immédiat
+        if (courant && courant.ref === ref) { courant.suivi = { ...(courant.suivi || {}), favori: v }; fiche(); }
+        try {
+            const r = await api('/api/admin/demandes/' + ref, { method: 'PATCH', body: JSON.stringify({ favori: v }) });
+            maj(r); if (courant && courant.ref === ref) { courant = r; fiche(); }
+            toast(v ? 'Ajoutée aux favoris' : 'Retirée des favoris');
+        } catch (e) { d.suivi.favori = !v; liste(); toast(e.message); }
+    }
+    // ---------------- Drapeau « À appeler » (ancien, remplacé par le favori)
     async function basculerDrapeau(ref) {
         const d = demandes.find(x => x.ref === ref); if (!d) return;
         const v = !drapeau(d);
@@ -5097,7 +5121,7 @@ a.lbc-badge { text-decoration: none; }
             ${ev.length ? `<ol class="dit-liste">${ev.map(h => `<li class="dit-${h.type}"><span>${date(h.date)} · ${h.type === 'appel' ? 'Appel' : h.type === 'email' ? 'E-mail' : h.type === 'sms' ? 'SMS' : 'Note'}</span><p>${h.type === 'appel' ? `<b>${esc(String(h.quoi || '').replace(/^Appel : /, ''))}</b>${h.texte ? '<br>' + esc(h.texte) : ''}` : esc(h.quoi)}</p></li>`).join('')}</ol>`
                 : '<p class="vide">Rien pour l\'instant : appuyez sur « Appeler », le panneau d\'appel s\'ouvre pour noter ce qui est dit.</p>'}
             <form class="dit-note" id="ditNote"><input class="in" id="ditTxt" placeholder="Ajouter une note rapide…" autocomplete="off"><button class="btn btn-p">Ajouter</button></form>
-            <div class="dit-act"><button class="btn btn-s" type="button" id="ditPanneau"><svg><use href="#i-tel"/></svg>Panneau d'appel</button><button class="flag${drapeau(d) ? ' on' : ''}" data-flag="${esc(d.ref)}" aria-pressed="${drapeau(d)}"><svg><use href="#i-flag"/></svg>${drapeau(d) ? 'À appeler · retirer' : 'Marquer « À appeler »'}</button><a href="#secSuivi" class="btn btn-s btn-ghost" id="ditTout">Tout l'historique</a></div>
+            <div class="dit-act"><button class="btn btn-s" type="button" id="ditPanneau"><svg><use href="#i-tel"/></svg>Panneau d'appel</button><button class="flag fav-btn${favori(d) ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${favori(d)}"><svg><use href="#i-coeur"/></svg>${favori(d) ? 'Favori · retirer' : 'Ajouter aux favoris'}</button><a href="#secSuivi" class="btn btn-s btn-ghost" id="ditTout">Tout l'historique</a></div>
         </section>`;
     }
 
@@ -6162,6 +6186,7 @@ a.lbc-badge { text-decoration: none; }
             try { await api('/api/admin/demandes/' + d.ref + '/estimer', { method: 'POST' }); courant.suivi = { ...courant.suivi, estimation_statut: 'en_cours' }; fiche(); surveiller(true); } catch (err) { toast(err.message); }
         };
         $('#sheetIn').querySelectorAll('[data-flag]').forEach(b => b.onclick = () => basculerDrapeau(b.dataset.flag));
+        $('#sheetIn').querySelectorAll('[data-fav]').forEach(b => b.onclick = () => basculerFavori(b.dataset.fav));
         if ($('#versVehicule')) $('#versVehicule').onclick = () => vehiculeDeDemande(d.ref);
         lierRdv(d);
 
