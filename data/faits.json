@@ -118,7 +118,7 @@
     "source_titre": "Vendre ou donner son véhicule (Service-Public.fr, vérifié le 13 octobre 2026)",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1707",
     "citation_exacte": "Vous devez obligatoirement faire votre déclaration de cession (même dans le cas d'un don) dans les 15 jours suivant la signature du certificat de cession.",
-    "verifie_le": "2026-10-21"
+    "verifie_le": "2026-12-06"
   },
   {
     "id": "cession-code-15-jours",
@@ -140,7 +140,7 @@
     "source_titre": "Vendre ou donner son véhicule (Service-Public.fr, vérifié le 13 octobre 2026)",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1707",
     "citation_exacte": "Vous devez obligatoirement fournir à l'acheteur un certificat de situation administrative . Il doit dater de moins de 15 jours .",
-    "verifie_le": "2026-10-21"
+    "verifie_le": "2026-12-06"
   },
   {
     "id": "ct-moins-6-mois",
@@ -173,7 +173,7 @@
     "source_titre": "Vendre ou donner son véhicule (Service-Public.fr, vérifié le 13 octobre 2026)",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1707",
     "citation_exacte": "Une VP, une camionnette, un camping-car de 3,5 tonnes maximum de moins de 4 ans [...] peut être vendu sans contrôle technique à un particulier. Un véhicule peut être vendu sans contrôle technique à un professionnel de l'automobile",
-    "verifie_le": "2026-10-21"
+    "verifie_le": "2026-12-06"
   },
   {
     "id": "ct-taux-contre-visite-2025",
@@ -195,7 +195,7 @@
     "source_titre": "Paiement en espèces (Service-Public.fr, vérifié le 26 juin 2026)",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10999",
     "citation_exacte": "Le paiement en espèces d'un particulier à un professionnel ou entre professionnels est limité à 1 000 € . Exemple : L'achat à un professionnel d'un véhicule à usage privé.",
-    "verifie_le": "2026-10-21"
+    "verifie_le": "2026-12-06"
   },
   {
     "id": "paiement-especes-particuliers",
@@ -338,7 +338,7 @@
     "source_titre": "Vendre ou donner son véhicule (Service-Public.fr)",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1707",
     "citation_exacte": "S'il y a plusieurs cotitulaires, il faut obligatoirement la signature de toutes les personnes mentionnées sur le certificat d'immatriculation.",
-    "verifie_le": "2026-10-22"
+    "verifie_le": "2026-12-06"
   },
   {
     "id": "divorce-retrait-nom-carte-grise",
@@ -394,5 +394,71 @@
     "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006427797",
     "citation_exacte": "La personne en curatelle ne peut, sans l'assistance du curateur, faire aucun acte qui, en cas de tutelle, requerrait une autorisation du juge ou du conseil de famille.",
     "verifie_le": "2026-10-22"
+  },
+  {
+    "id": "heritage-vente-3-mois",
+    "theme": "Vendre, donner, hériter",
+    "fait": "Si le titulaire de la carte grise est décédé depuis moins de 3 mois, les héritiers n'ont pas à faire modifier la carte grise avant de vendre ou de donner le véhicule (Service-Public.fr).",
+    "chiffre": "3 mois",
+    "annee": "2026",
+    "source_titre": "Carte grise : hériter d'un véhicule immatriculé en France (Service-Public.fr)",
+    "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1480",
+    "citation_exacte": "Vous n'avez pas à faire modifier la carte grise avant de vendre ou donner le véhicule.",
+    "verifie_le": "2026-12-06"
+  },
+  {
+    "id": "zfe-lyon-2025",
+    "theme": "Zones à faibles émissions",
+    "fait": "Depuis le 1er janvier 2025, les voitures Crit'Air 5, 4, 3 et non classées sont interdites dans la zone à faibles émissions de la Métropole de Lyon (Lyon, Villeurbanne, Caluire-et-Cuire, et Bron et Vénissieux à l'intérieur du boulevard Laurent-Bonnevay), tous les jours et à toute heure, en circulation comme en stationnement.",
+    "chiffre": "Crit'Air 3, 4, 5 et non classées",
+    "annee": "2025",
+    "source_titre": "Tout savoir sur la ZFE (Métropole de Lyon)",
+    "source_url": "https://zfe.grandlyon.com/zfe-grand-lyon/",
+    "citation_exacte": "Depuis le 1er janvier 2025, sont interdits les véhicules Crit’Air 5, 4, 3 et non-classés",
+    "verifie_le": "2026-12-06"
+  },
+  {
+    "id": "zfe-lyon-amende-derogation",
+    "theme": "Zones à faibles émissions",
+    "fait": "Dans la ZFE de Lyon, circuler avec une voiture interdite expose à une amende de 68 € (contravention de 3e classe) ; la dérogation « petit rouleur », demandée sur la plateforme Toodego, permet d'utiliser le véhicule 52 jours par an.",
+    "chiffre": "68 € ; 52 jours par an",
+    "annee": "2026",
+    "source_titre": "FAQ ZFE : dérogations et amendes (Métropole de Lyon)",
+    "source_url": "https://zfe.grandlyon.com/faq/",
+    "citation_exacte": "permet d’utiliser votre véhicule de manière occasionnelle sur le territoire à hauteur de 52 jours par an",
+    "verifie_le": "2026-12-06"
+  },
+  {
+    "id": "zfe-renforce-paris-lyon",
+    "theme": "Zones à faibles émissions",
+    "fait": "En France, seules les agglomérations de Paris et de Lyon restent soumises au dispositif de ZFE renforcé ; les autres zones à faibles émissions appliquent les règles fixées localement (Service-Public.fr).",
+    "chiffre": "2 agglomérations",
+    "annee": "2026",
+    "source_titre": "Circuler en zone à faibles émissions mobilité (Service-Public.fr)",
+    "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F38025",
+    "citation_exacte": "2 agglomérations (Paris et Lyon) restent soumises au dispositif de ZFE renforcé",
+    "verifie_le": "2026-12-06"
+  },
+  {
+    "id": "zfe-montpellier-phase-2",
+    "theme": "Zones à faibles émissions",
+    "fait": "La ZFE de Montpellier Méditerranée Métropole a couvert 11 communes du 1er juillet 2022 au 30 juin 2026 (phase 1) ; depuis le 1er juillet 2026 (phase 2), elle s'étend à toutes les communes de la Métropole.",
+    "chiffre": "11 communes, puis toute la Métropole",
+    "annee": "2026",
+    "source_titre": "Circuler dans la zone à faibles émissions (Ville et Métropole de Montpellier)",
+    "source_url": "https://www.montpellier.fr/en/daily-life/living-here/moving-around/I%27m-moving-around-in-my-car/turning-around-in-the-low-emissions-zone",
+    "citation_exacte": "Phase 2 from July 1, 2026: all communes in the metropolis.",
+    "verifie_le": "2026-12-06"
+  },
+  {
+    "id": "zfe-montpellier-derogations",
+    "theme": "Zones à faibles émissions",
+    "fait": "Dans la ZFE de Montpellier, une dérogation « petit rouleur » est prévue pour les voitures qui parcourent moins de 8 000 km par an, valable trois ans, et un pass permet d'y circuler jusqu'à 52 jours par année civile.",
+    "chiffre": "8 000 km ; 52 jours",
+    "annee": "2026",
+    "source_titre": "Circuler dans la zone à faibles émissions (Ville et Métropole de Montpellier)",
+    "source_url": "https://www.montpellier.fr/en/daily-life/living-here/moving-around/I%27m-moving-around-in-my-car/turning-around-in-the-low-emissions-zone",
+    "citation_exacte": "less than 8,000 km ; 52-day pass",
+    "verifie_le": "2026-12-06"
   }
 ]

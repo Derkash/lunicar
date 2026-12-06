@@ -263,7 +263,8 @@ app.use((req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-    html(res, pages.home({ cities: CITIES, guides: GUIDES, articles: readJSON('articles.json') }));
+    // Liste des articles en lecture seule, mise en cache tant que le fichier ne change pas (lib/faits.js).
+    html(res, pages.home({ cities: CITIES, guides: GUIDES, articles: require('./lib/faits').lireArticles() }));
 });
 
 app.get('/reprise', (req, res) => html(res, pages.reprise()));
@@ -1197,12 +1198,12 @@ function indexablePages() {
     const articles = readJSON('articles.json');
     const list = [];
     const add = (loc, priority, lastmod = T) => list.push({ loc, priority, lastmod });
-    add('/', '1.0');
+    add('/', '1.0', pages.HOME_UPDATED);
     add('/reprise', '0.9', '2026-10-22');
     add(`/${pages.METHODE_SLUG}`, '0.9', pages.METHODE_UPDATED);
     add(`/${pages.SECURITE_SLUG}`, '0.9', pages.SECURITE_UPDATED);
     add('/reprise-auto-paris', '0.9', (LOCAL.paris && LOCAL.paris.updated) || T);
-    add(`/${idf.HUB_SLUG}`, '0.9');
+    add(`/${idf.HUB_SLUG}`, '0.9', pages.HUB_UPDATED);
     idf.DEPARTMENTS.forEach(d => add(`/${d.slug}`, '0.8', d.updated || T));
     idf.SITUATIONS.forEach(s => add(`/${s.slug}`, '0.8', s.updated || T));
     GUIDES.forEach(g => add(`/${g.slug}`, g.brand ? '0.6' : '0.8', g.updated || T));
