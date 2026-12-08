@@ -46,14 +46,14 @@
     },
     {
       "site": "planete-auto.fr",
-      "type": "article rédigé par eux",
+      "type": "lien ajouté dans l'article existant « meilleurs sites d'annonces de vente de voitures d'occasion » (publié 22/07/2026, modifié 04/12/2026)",
       "page_cible": "/",
       "ancre": "Lunicar",
       "prix": 110,
       "semaine": 1,
-      "statut": "prevu",
-      "url_article": null,
-      "date_publication": null
+      "statut": "publie",
+      "url_article": "https://www.planete-auto.fr/meilleurs-sites-d-annonces-de-vente-de-voitures-d-occasion/",
+      "date_publication": "2026-12-04"
     },
     {
       "site": "dimension-auto.fr",
