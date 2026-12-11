@@ -6871,7 +6871,7 @@ a.lbc-badge { text-decoration: none; }
         const formeHtml = !!L.html && !bxTexte;
         $('#bxLecture').innerHTML = `
             <div class="bx-nav"><button class="btn btn-ghost" type="button" id="bxRetour">← Boîte mail</button>
-                <div class="bx-actions"><button class="btn btn-s" type="button" id="bxNonLu">Marquer non lu</button>
+                <div class="bx-actions">${E.envoi ? `<button class="btn btn-s btn-p" type="button" data-bx-mode="repondre"><svg><use href="#i-envoi"/></svg>Répondre</button>${(L.tous || []).length ? '<button class="btn btn-s" type="button" data-bx-mode="tous">Répondre à tous</button>' : ''}<button class="btn btn-s" type="button" data-bx-mode="transferer">Transférer</button>` : ''}<button class="btn btn-s" type="button" id="bxNonLu">Marquer non lu</button>
                 <button class="btn btn-s btn-ghost" type="button" id="bxClasse">${utile ? 'Ranger dans Autres' : 'Remettre dans la boîte'}</button></div></div>
             <div class="card">
                 <h2 class="bx-titre">${esc(m.objet || '(sans objet)')}</h2>
