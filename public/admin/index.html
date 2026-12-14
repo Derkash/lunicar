@@ -2731,8 +2731,7 @@ a.lbc-badge { text-decoration: none; }
     async function lot(action, valeur) {
         const refs = [...choisies];
         if (action === 'statut' && valeur === 'sans_suite') {
-            const avecMail = refs.map(r => demandes.find(x => x.ref === r)).filter(x => x && /\S+@\S+\.\S+/.test((x.data || {}).email || '') && !((x.suivi || {}).emails || []).some(m => m.type === 'pas_interesse')).length;
-            if (await demander({ titre: `Passer ${refs.length} demande${refs.length > 1 ? 's' : ''} en « Sans suite » ?`, texte: `${avecMail ? `${avecMail} client${avecMail > 1 ? 's recevront' : ' recevra'} l'e-mail de refus habituel. ` : 'Aucun client à prévenir par e-mail. '}Les demandes seront archivées.`, boutons: [['ok', avecMail ? 'Envoyer et archiver' : 'Archiver', 'btn-rouge'], ['', 'Annuler']] }) !== 'ok') return;
+                        if (await demander({ titre: `Passer ${refs.length} demande${refs.length > 1 ? 's' : ''} en « Sans suite » ?`, texte: 'Aucun e-mail ne sera envoyé aux clients. Les demandes seront archivées.', boutons: [['ok', 'Archiver', 'btn-rouge'], ['', 'Annuler']] }) !== 'ok') return;
         }
         if (action === 'supprimer' && await demander({ titre: `Supprimer ${refs.length} demande${refs.length > 1 ? 's' : ''} ?`, texte: 'Les demandes et leurs photos seront effacées définitivement.', boutons: [['ok', 'Supprimer définitivement', 'btn-rouge'], ['', 'Annuler']] }) !== 'ok') return;
         if (action === 'estimer' && !confirm(`Lancer l'estimation de ${refs.length} demande(s) ? (≈ 0,15 à 0,30 € chacune)`)) return;
@@ -6175,7 +6174,7 @@ a.lbc-badge { text-decoration: none; }
         };
         if (dockRef && dockRef !== d.ref) fermerDock();
         $('#stSel').onchange = async ev => {
-            if (ev.target.value === 'sans_suite') { ev.target.value = d.statut; return pasInteresse(d); } // e-mail de refus puis archivage
+            if (ev.target.value === 'sans_suite') { ev.target.value = d.statut; return pasInteresse(d); } // classement sans e-mail
             await sauver({ statut: ev.target.value }); toast('Statut mis à jour'); if (ev.target.value === 'achetee') apresAchat(d.ref);
         };
         if ($('#vvvOk')) $('#vvvOk').onclick = async () => { try { courant = await api('/api/admin/demandes/' + d.ref + '/reference', { method: 'PATCH', body: JSON.stringify({ prix_vvv: $('#vvvPrix').value }) }); maj(courant); fiche(); toast('Prix vendezvotrevoiture noté : il cale les prochaines estimations'); } catch (er) { toast(er.message); } };
@@ -6357,8 +6356,8 @@ a.lbc-badge { text-decoration: none; }
     }
 
     function pasInteresse(d, apres) {
-        const x = d.data || {}, I = mailInfo && mailInfo.ref === d.ref && !mailInfo.chargement && mailInfo.refus ? mailInfo : null;
-        const E = (I && I.etat) || {}, peutEnvoyer = !!(I && I.email_valide && E.envoi);
+        // Plus aucun e-mail de refus (décision du 14/12/2026) : on classe directement, sans prévenir le client.
+        const x = d.data || {}, I = null, E = {}, peutEnvoyer = false;
         const saisie = { objet: (I && I.refus.objet) || `Votre demande LUNICAR ${d.ref}${x.vehicule ? ' – ' + x.vehicule : ''}`, texte: (I && I.refus.texte) || '' };
         const SS = etat.statuts.sans_suite || 'Sans suite';
         const fermerPI = () => { $('#crModal').hidden = true; document.body.classList.remove('modal-ouvert'); };
@@ -6389,9 +6388,9 @@ a.lbc-badge { text-decoration: none; }
                     : `<p class="sub" style="margin:0">Aucun e-mail ne partira. ${x.email ? 'Le client ne sera pas prévenu.' : ''}</p>`}
                 <p class="sub" style="margin:0">La demande passe en « ${esc(SS)} » (motif : véhicule non retenu)${rdvPrevu(d) ? ', le rendez-vous prévu est annulé' : ''}, elle est archivée et les relances s'arrêtent.</p>
                 <p class="err" id="piErr"></p>
-                <div class="cr-btns"><button type="button" class="btn" id="piRetour">← Modifier</button><button type="button" class="btn ${envoi ? 'btn-p' : 'btn-d'}" id="piOk">${envoi ? 'Envoyer et classer' : 'Classer sans envoyer'}</button></div>`;
+                <div class="cr-btns">${envoi ? '<button type="button" class="btn" id="piRetour">← Modifier</button>' : '<button type="button" class="btn" id="piRetour">Annuler</button>'}<button type="button" class="btn ${envoi ? 'btn-p' : 'btn-d'}" id="piOk">${envoi ? 'Envoyer et classer' : 'Classer sans envoyer'}</button></div>`;
             $('#piX').onclick = fermerPI;
-            $('#piRetour').onclick = etape1;
+            $('#piRetour').onclick = envoi ? etape1 : fermerPI;
             $('#piOk').onclick = async () => {
                 const b = $('#piOk'); b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + (envoi ? 'Envoi…' : 'Enregistrement…');
                 try {
@@ -6405,7 +6404,7 @@ a.lbc-badge { text-decoration: none; }
                 }
             };
         };
-        etape1();
+        etape2(false);
         $('#crModal').hidden = false; document.body.classList.add('modal-ouvert');
         $('#crModal').onclick = e => { if (e.target.id === 'crModal') fermerPI(); };
     }
