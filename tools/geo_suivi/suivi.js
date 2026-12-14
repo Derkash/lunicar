@@ -95,8 +95,9 @@ function analyser(q, { texte, urls }) {
         sites_cites: domaines,
         concurrents_cites: [...new Set([...domaines.filter(d => !d.endsWith(DOMAINE)), ...concurrentsTexte])],
         // Promesses retirées du site que ChatGPT répète encore (index périmé) : à surveiller jusqu'à disparition.
-        // Seulement dans les 250 caractères autour d'une mention de LUNICAR (pas les promesses des concurrents cités dans la même réponse).
-        erreurs_factuelles: (() => { const fen = []; const re = /lunicar/gi; let m; while ((m = re.exec(texte))) fen.push(texte.slice(Math.max(0, m.index - 250), m.index + 250)); const z = fen.join('\n'); return [['24 h', /\b24 ?h\b/i], ['7 jours', /\b7 jours|sept jours/i], ['cash', /\bcash\b/i], ['Paris seulement', /uniquement (à|en|sur) (Paris|Île-de-France)|seulement en Île-de-France/i]].filter(([, r]) => r.test(z)).map(([n]) => n); })(),
+        // Seulement dans le bloc (élément de liste, paragraphe) qui parle de LUNICAR : les promesses des concurrents cités
+        // juste avant ou après ne comptent pas (5 faux positifs sur 6 le 14/12 avec l'ancienne fenêtre de ±250 caractères).
+        erreurs_factuelles: (() => { const z = texte.split(/\n(?=\s*(?:\d+[.)]\s|[-•*]\s|#{1,4}\s|\*\*|\n))/).filter(b => /lunicar/i.test(b)).join('\n'); return [['24 h', /\b24 ?h\b/i], ['7 jours', /\b7 jours|sept jours/i], ['cash', /\bcash\b/i], ['Paris seulement', /uniquement (à|en|sur) (Paris|Île-de-France)|seulement en Île-de-France/i]].filter(([, r]) => r.test(z)).map(([n]) => n); })(),
         extrait: texte.slice(0, 600),
         extrait_complet: texte
     };
