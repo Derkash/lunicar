@@ -27,6 +27,10 @@ const RACINE = path.join(__dirname, '..', '..');
 const SORTIE = process.env.GEO_SUIVI_DIR
     || path.join(os.homedir(), 'Library/Mobile Documents/com~apple~CloudDocs/Projects/work/lunicar-audit/geo-suivi');
 const MODELE = process.env.OPENAI_MODEL || 'gpt-4.1';
+// Depuis le 14/12/2026 : recherche web forcée (tool_choice « required »). Sans cela, le modèle répondait de mémoire
+// à 44 questions sur 67 (0 site cité) : ces questions mesuraient le modèle, pas la visibilité de LUNICAR.
+// GEO_RECHERCHE_LIBRE=1 pour retrouver l'ancienne méthode (comparaison avec les relevés d'avant le 14/12).
+const FORCER = process.env.GEO_RECHERCHE_LIBRE !== '1';
 const MARQUE = /lunicar/i;
 const DOMAINE = 'lunicar.fr';
 
@@ -59,7 +63,8 @@ async function interroger(cle, question, outil) {
         body: JSON.stringify({
             model: MODELE,
             tools: [{ type: outil, user_location: { type: 'approximate', country: 'FR' } }],
-            input: question
+            input: question,
+            ...(FORCER ? { tool_choice: 'required' } : {})
         })
     });
     const corps = await r.json().catch(() => ({}));
@@ -109,7 +114,8 @@ function resume(rel) {
 
 - Méthode : ${rel.methode}
 - Modèle : ${rel.modele}
-- Questions posées : ${r.length}
+- Questions posées : ${r.length} · avec au moins un site cité : ${r.filter(x => x.nb_sites_cites > 0).length}
+- **Sur les questions où ChatGPT cite des sites : LUNICAR ${r.filter(x => x.nb_sites_cites > 0 && x.lunicar_cite).length} / ${r.filter(x => x.nb_sites_cites > 0).length}**
 - **LUNICAR cité : ${cites.length} / ${r.length}** (avec lien vers lunicar.fr : ${r.filter(x => x.lunicar_lien).length}) · part de voix ${Math.round(cites.length / r.length * 100)} %
 - Par type : ${Object.entries(parType).map(([t, v]) => `${t} ${v.c}/${v.n}`).join(' · ')}
 - Erreurs factuelles sur LUNICAR (promesses retirées encore répétées) : ${fact.length ? fact.map(x => `${x.id} (${x.erreurs_factuelles.join(', ')})`).join(', ') : 'aucune'}
@@ -165,7 +171,7 @@ Les réponses de ChatGPT varient d'un appel à l'autre : lire les tendances d'un
         }
     }
     const date = new Date().toLocaleDateString('sv-SE'); // AAAA-MM-JJ, heure locale
-    const rel = { date, methode: `API OpenAI Responses, outil ${outil}, localisation FR`, modele: MODELE, resultats, erreurs };
+    const rel = { date, methode: `API OpenAI Responses, outil ${outil}${FORCER ? ' (recherche forcée)' : ''}, localisation FR`, modele: MODELE, resultats, erreurs };
     fs.mkdirSync(SORTIE, { recursive: true });
     fs.writeFileSync(path.join(SORTIE, `${date}.json`), JSON.stringify(rel, null, 2));
     // Visites et demandes réellement venues des IA (GA4), ajoutées au même relevé.

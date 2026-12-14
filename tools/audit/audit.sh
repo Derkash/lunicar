@@ -14,7 +14,10 @@
 #   geo_contenu    citabilité des pages (chiffres, citations, sources, tableaux, réponse en tête…)
 #   bing           index Bing (lu par ChatGPT), crawl, erreurs, liens entrants
 #   lighthouse     Lighthouse mobile sur 4 pages (npx, dépôt officiel Google)
-#   geo_suivi      relevé ChatGPT 60 questions (tools/geo_suivi/suivi.js, clé OpenAI) — long, facultatif
+#   demandes_canal demandes réelles par canal et par semaine (API admin, identifiant dans le Trousseau « lunicar-admino »)
+#   geo_suivi      relevé ChatGPT 67 questions, recherche forcée (tools/geo_suivi/suivi.js, clé OpenAI) — long
+#                  puis tools/geo_suivi/a_traiter.js → geo-suivi/A-TRAITER.md, file traitée chaque matin par la
+#                  tâche « lunicar-blog-quotidien » (--sans-chatgpt pour l'omettre)
 #
 # Outils externes facultatifs (voir README.md) : s'ils sont installés, ils sont lancés en plus.
 set -u
@@ -23,9 +26,9 @@ RACINE=$(cd "$ICI/../.." && pwd)
 export AUDIT_DIR="${AUDIT_DIR:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/Projects/work/lunicar-audit/$(date +%F)-audit}"
 mkdir -p "$AUDIT_DIR"
 R="$AUDIT_DIR/RAPPORT.md"
-SANS_LH=0; SANS_GPT=1
+SANS_LH=0; SANS_GPT=0
 for a in "$@"; do
-  case "$a" in --sans-lighthouse) SANS_LH=1;; --avec-chatgpt) SANS_GPT=0;; esac
+  case "$a" in --sans-lighthouse) SANS_LH=1;; --sans-chatgpt) SANS_GPT=1;; --avec-chatgpt) SANS_GPT=0;; esac
 done
 
 section() { echo; echo "→ $1"; echo >> "$R"; python3 "$ICI/$1.py" >> "$R" 2>"$AUDIT_DIR/$1.err" || echo "   ⚠️ erreur, voir $AUDIT_DIR/$1.err"; }
@@ -36,6 +39,7 @@ section() { echo; echo "→ $1"; echo >> "$R"; python3 "$ICI/$1.py" >> "$R" 2>"$
   echo "Produit par tools/audit/audit.sh. Données : Search Console, URL Inspection, Bing Webmaster, pages en ligne, Lighthouse."
 } > "$R"
 
+section demandes_canal
 section gsc_marque
 section gsc_performance
 section indexation
@@ -63,7 +67,8 @@ fi
 
 if [ "$SANS_GPT" = 0 ]; then
   echo; echo "→ relevé ChatGPT (long)"; (cd "$RACINE" && node tools/geo_suivi/suivi.js > "$AUDIT_DIR/geo_suivi.log" 2>&1) || true
-  printf '\n## Relevé ChatGPT\n\nVoir work/lunicar-audit/geo-suivi/%s.md\n' "$(date +%F)" >> "$R"
+  (cd "$RACINE" && node tools/geo_suivi/a_traiter.js >> "$AUDIT_DIR/geo_suivi.log" 2>&1) || true
+  printf '\n## Relevé ChatGPT\n\nVoir work/lunicar-audit/geo-suivi/%s.md et la file de travail geo-suivi/A-TRAITER.md\n' "$(date +%F)" >> "$R"
 fi
 
 echo
