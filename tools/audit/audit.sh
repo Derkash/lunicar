@@ -14,6 +14,8 @@
 #   geo_contenu    citabilité des pages (chiffres, citations, sources, tableaux, réponse en tête…)
 #   bing           index Bing (lu par ChatGPT), crawl, erreurs, liens entrants
 #   lighthouse     Lighthouse mobile sur 4 pages (npx, dépôt officiel Google)
+#   concurrents   bench des concurrents (titres, promesses, longueur, balisage, parcours, évolutions vs bench précédent,
+#                  recommandations) → lunicar-audit/concurrents/AAAA-MM-JJ.json
 #   demandes_canal demandes réelles par canal et par semaine (API admin, identifiant dans le Trousseau « lunicar-admino »)
 #   geo_suivi      relevé ChatGPT 67 questions, recherche forcée (tools/geo_suivi/suivi.js, clé OpenAI) — long
 #                  puis tools/geo_suivi/a_traiter.js → geo-suivi/A-TRAITER.md, file traitée chaque matin par la
@@ -47,6 +49,7 @@ section duplication
 section bots_ia
 section geo_contenu
 section bing
+section concurrents
 
 if [ "$SANS_LH" = 0 ]; then
   echo; echo "→ lighthouse"; echo >> "$R"; sh "$ICI/lighthouse.sh" >> "$R" 2>"$AUDIT_DIR/lighthouse.err" || true
