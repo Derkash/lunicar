@@ -1001,7 +1001,24 @@ ul.plain li { margin: 3px 0; }
 .sj-rdv.fini { background: #F1F1EE; border-color: #E2E0DA; border-left-color: #B8B4AA; } .sj-rdv.achete { background: #E3F3E8; border-color: #BFE3CC; border-left-color: #1D6B3D; }
 .sj-rdv.retard { background: var(--red-1); border-color: #EDB8AF; border-left-color: #C0392B; }
 .sj-rdv.cal-choix { background: #FBF3E2; border: 2px dashed #A88B3D; cursor: default; }
-@media (max-width: 760px) { .sj { grid-template-columns: repeat(7, 78%); } }
+.sj-rdv .sj-ville, .sj-rdv .sj-mod { display: none; }
+/* Téléphone : les 7 jours tiennent dans l'écran ; carte réduite à l'heure, au véhicule et à la ville (toucher = fiche) */
+@media (max-width: 760px) {
+    .sj { grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; }
+    .sj-jour { min-height: 300px; }
+    .sj-ent { flex-direction: column; align-items: center; gap: 1px; padding: 6px 0; font-size: .62rem; }
+    .sj-ent .sj-n { display: none; } .sj-ent b { font-size: .9rem; }
+    .sj-jour.sj-auj .sj-ent b { min-width: 22px; height: 22px; }
+    .sj-corps { padding: 3px 2px; gap: 4px; }
+    .sj-rdv { padding: 3px 3px 4px; border-left-width: 3px; border-radius: 6px; font-size: .6rem; line-height: 1.2; gap: 1px; }
+    .sj-rdv .sj-h { font-size: .66rem; } .sj-rdv .sj-h small { display: none; }
+    .sj-rdv .sj-v { display: none; }
+    .sj-rdv .sj-mod { display: block; font-weight: 700; color: var(--ink); text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sj-rdv .sj-c, .sj-rdv .sj-l, .sj-rdv .sj-p, .sj-rdv .sj-a, .sj-rdv em { display: none; }
+    .sj-rdv .sj-ville { display: block; color: var(--ink-5); overflow-wrap: anywhere; hyphens: auto; }
+    .sj-plus { padding: 3px 0; border-radius: 6px; font-size: 0; } .sj-plus i { font-size: 1rem; }
+    .sj-plus.vide { min-height: 60px; } .sj-plus.vide i { font-size: 1.3rem; }
+}
 /* Carte */
 .carte-sec h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .carte-sec h3 small { flex: 1; } .carte-sec h3 .btn { margin-left: auto; }
 .carte-map { height: 44vh; min-height: 300px; border-radius: 12px; background: #E9EEF2; margin: 0 0 12px; z-index: 0; }
@@ -4196,9 +4213,9 @@ a.lbc-badge { text-decoration: none; }
         const bPlus = (j, h, pos) => `<button type="button" class="sj-plus${pos === 'vide' ? ' vide' : ''}" data-sj-plus="${j}|${h}|${pos}" title="Ajouter un rendez-vous${pos === 'avant' ? ' avant' : pos === 'apres' ? ' après' : ''}"><i>+</i>${pos === 'avant' ? 'Avant' : pos === 'apres' ? 'Après' : 'Ajouter un rendez-vous'}</button>`;
         const carte = r => `<div class="sj-rdv ${r.classe || ''}" data-cal-rdv="${esc(r.ref || '')}" data-date="${r.date}" data-heure="${esc(r.heure)}">
                 <span class="sj-h">${hL(r.heure)} <small>→ ${hFin(r)}</small></span>
-                <span class="sj-v">${esc(r.titre || 'Véhicule')}</span>
+                <span class="sj-v">${esc(r.titre || 'Véhicule')}</span><span class="sj-mod">${esc((w => (w.length > 1 && !/^\d{4}$/.test(w[1]) ? w[1] : w[0]) || 'Véhicule')(String(r.titre || '').split(/\s+/)))}</span>
                 ${r.client ? `<span class="sj-c">${esc(r.client)}</span>` : ''}
-                ${r.lieu ? `<span class="sj-l">📍 ${esc(r.lieu)}</span>` : ''}
+                ${r.lieu ? `<span class="sj-l">📍 ${esc(r.lieu)}</span><span class="sj-ville">${esc((String(r.lieu).match(/\d{5}\s*([^,]+)/) || [, String(r.lieu).split(',').pop()])[1].trim())}</span>` : ''}
                 ${r.prix ? `<span class="sj-p num">${esc(r.prix)}</span>` : ''}
                 ${r.etat ? `<span class="sj-c">${esc(r.etat)}</span>` : ''}
                 ${r.km != null ? `<em>${r.km} km</em>` : ''}
@@ -4211,7 +4228,7 @@ a.lbc-badge { text-decoration: none; }
                 const L = rdvs.filter(r => r.date === j).sort((a, b) => minutesDe(a.heure) - minutesDe(b.heure)), d = f(j), H = heuresPlus(L.filter(r => !/fini|cal-choix/.test(r.classe || '')));
                 const ok = plus && j >= auj;
                 return `<div class="sj-jour${j === auj ? ' sj-auj' : ''}${j < auj ? ' passe' : ''}" data-cal-jour="${j}">
-                    <div class="sj-ent"><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>${d.getUTCDate()}</b>${L.length ? `<span>${L.length} RDV</span>` : ''}</div>
+                    <div class="sj-ent"><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>${d.getUTCDate()}</b>${L.length ? `<span class="sj-n">${L.length} RDV</span>` : ''}</div>
                     <div class="sj-corps" data-sj-corps="${ok ? `${j}|${H.apres || H.vide}|${H.apres ? 'apres' : 'vide'}` : ''}">
                         ${ok && L.length && H.avant ? bPlus(j, H.avant, 'avant') : ''}
                         ${L.map(carte).join('')}
