@@ -144,7 +144,8 @@ button.kpi:hover { border-color: #CFCAC0; }
 .row .ph { font-size: .8rem; color: var(--ink-4); text-align: right; }
 .row .car .a-photos, .a-photos { display: inline-flex; align-items: center; gap: 3px; margin-right: 7px; vertical-align: 1px; font-size: .74rem; font-weight: 650; color: var(--marine); font-variant-numeric: tabular-nums; }
 .row .car .a-photos svg, .a-photos svg { width: 15px; height: 15px; }
-.row .quand-m { display: none; }
+.row .quand-m, .row .m-strip, .row .m-tags, .row .m-pied { display: none; }
+.bv-auto, .row .car span.bv-auto { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; background: #E6EEFB; color: #2453A6; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 600; padding: 3px 9px 3px 8px; border-radius: 99px; white-space: nowrap; background: #F1EFEA; color: var(--ink-7); }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
 .st-nouvelle { background: var(--marine-1); color: var(--blue); }
@@ -1428,6 +1429,34 @@ body.modal-ouvert { overflow: hidden; }
     .row .st { grid-area: st; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
     .row .st .rappel { margin: 0; }
     .row .car span { font-size: .8rem; }
+    /* Carte façon maquette du 16/12/2026 : titre + score/prix, bandeau Souhaité · Revente · Marge, badges, pied */
+    .row { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "sel car price" "strip strip strip" "tags tags tags" "st st st" "pied pied pied"; gap: 6px 12px; padding: 14px; border-radius: 18px; }
+    .row .who, .row .quand-m, .row .st .fav, .row .price > small { display: none; }
+    .row .car b { font-size: 1.05rem; font-weight: 700; }
+    .row .car > span { display: block; color: var(--ink-5); }
+    .row .car span.meca, .row .car .tag, .row .car .motifs, .row .car .lbc-badge, .row .car span.util, .row .car span.bv-auto { display: none; }
+    .row .car span.plaque-mini { display: inline-block; margin: 4px 0 2px; }
+    .row .price { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 1.35rem; font-weight: 750; }
+    .row .price .score { margin: 0; height: 28px; line-height: 28px; font-size: .95rem; background: rgba(255,255,255,.75); }
+    .row .m-strip { grid-area: strip; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: stretch; background: rgba(255,255,255,.72); border-radius: 12px; padding: 4px; margin-top: 4px; }
+    .row .m-strip > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px; text-align: center; min-width: 0; }
+    .row .m-strip > div + div { border-left: 1px solid var(--line); }
+    .row .m-strip span { font-size: .74rem; color: var(--ink-5); }
+    .row .m-strip b { font-size: 1.02rem; font-weight: 750; color: var(--ink); white-space: nowrap; }
+    .row .m-strip .m-marge { border-left: 0; background: var(--green-1); border-radius: 9px; } .row .m-strip .m-marge b { color: var(--green); }
+    .row .m-strip .m-marge.neg { background: var(--red-1); } .row .m-strip .m-marge.neg b { color: var(--red); }
+    .row .m-strip .m-marge.vide { background: transparent; border-left: 1px solid var(--line); border-radius: 0; } .row .m-strip .m-marge.vide b { color: var(--ink-4); }
+    .row .m-tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .row .m-tags:empty { display: none; }
+    .row .m-tags .meca, .row .m-tags .motif, .row .m-tags .tag, .row .m-tags .bv-auto, .row .m-tags .util { height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 99px; font-size: .76rem; font-weight: 650; }
+    .row .m-tags .meca::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+    .row .m-tags .motif { background: rgba(255,255,255,.6); }
+    .row .m-pied { grid-area: pied; display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: 2px; }
+    .row .m-pied .fav { flex: none; width: 34px; height: 34px; }
+    .row .m-pied .m-qui { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .84rem; color: var(--ink-5); }
+    .row .m-pied .m-qui b { color: var(--ink-7); font-weight: 550; }
+    .row .m-pied .m-quand { flex: none; font-size: .76rem; color: var(--ink-4); white-space: nowrap; }
+    .row .st { grid-area: st; margin: 0; }
 
     /* Actions groupées au-dessus de la navigation du bas */
     .lot { position: fixed; top: auto; left: 8px; right: 8px; bottom: calc(var(--nav) + 8px + env(safe-area-inset-bottom)); margin: 0; z-index: 31; padding: 8px 8px 8px 14px; }
@@ -2526,6 +2555,8 @@ a.lbc-badge { text-decoration: none; }
         if (v && R) { const marge = Math.max(Number(R.marge_min) || 0, v * (Number(R.marge_pct) || 0) / 100), arr = Math.max(1, Number(R.arrondi) || 50); return Math.max(0, Math.floor((v - R.frais - marge) / arr) * arr); }
         return (marcheA[d.ref] || {}).achat_max || 0;
     }
+    // Boîte automatique (carte grise SIV, fiche API ou formulaire) : badge « Boîte auto » dans la liste.
+    const boiteAuto = x => /auto|robot|cvt|dsg|edc|eat|bva|s.?tronic|tiptronic|^a$|^va$/i.test(String(x.boite_siv || x.boite || (x.fiche_api || {}).boite || '').trim());
     const SOUS_DEMANDE = 300;   // fiche demande : s'il demande moins que le bas « très bonne affaire », notre prix = son prix − 300 € (règle 91061e3, remise le 16/12/2026)
     const tbaBasDe = d => (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
     function notrePrix(d) {
@@ -2725,6 +2756,10 @@ a.lbc-badge { text-decoration: none; }
             const prixL = tbaBas;
             const mA = marcheA[d.ref] || {}, scL = scoreDe(d);
             const lbcL = [mA.prix ? 'LBC ' + eur(mA.prix) : '', scL != null ? 'revente ' + scL + '/100' : ''].filter(Boolean).join(' · ');
+            // Carte téléphone (maquette du 16/12/2026) : Souhaité · Revente estimée · Marge ≈ (revente − souhaité, sinon − notre prix)
+            const souhC = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0, revC = Number(mA.revente) || Number(((d.estimation || {}).prix || {}).vente_estime) || 0;
+            const baseC = souhC || prixL || prixMax(d), margeC = revC && baseC ? revC - baseC : null;
+            const autoC = boiteAuto(x);
             const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>'
                 : prixL ? `<span>${eur(prixL)}</span><small>bas « très bonne affaire »</small>`
                 : (prixMax(d) ? eur(prixMax(d)) + '<small>prix max</small>' : '—');
@@ -2741,12 +2776,15 @@ a.lbc-badge { text-decoration: none; }
             return `${entete}<div class="swipe" data-ref="${esc(d.ref)}"><div class="swipe-bg"><span class="arc">${archivee ? 'Désarchiver' : 'Archiver'}</span><span class="sup">Supprimer</span></div><div class="row${choisies.has(d.ref) ? ' choisie' : ''}${estDu ? ' du' : estDrap ? ' drapeau' : ''}${clos ? ' clos' : ''}${em ? ' etat-' + em.c : ''}" data-ref="${esc(d.ref)}"><div class="sel"><input type="checkbox" class="choix" data-ref="${esc(d.ref)}" ${choisies.has(d.ref) ? 'checked' : ''} aria-label="Sélectionner"></div>
                 <div class="d"><b>${date(d.created_at, false)} · ${heure(d.created_at)}</b><span class="mono">${esc(d.ref)}</span></div>
                 <div class="who"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b><span class="num">${esc(x.telephone || x.email || '')}</span>${lieu ? `<span class="lieu" hidden>· ${esc(lieu)}</span>` : ''}</div>
-                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
+                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${autoC ? ' <span class="bv-auto">Boîte auto</span>' : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
                 <div class="price num">${badgeInteret(d)}${est}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
                 <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
                 <div class="ph num">${nPh || ''}</div>
                 <div class="quand-m">${date(d.created_at, false)} · ${heure(d.created_at)}</div>
+                <div class="m-strip"><div><span>Souhaité</span><b class="num">${souhC ? eur(souhC) : '—'}</b></div><div><span>Revente estimée</span><b class="num">${revC ? eur(revC) : '—'}</b></div><div class="m-marge${margeC == null ? ' vide' : margeC < 0 ? ' neg' : ''}"><span>Marge ≈</span><b class="num">${margeC == null ? '—' : (margeC >= 0 ? '+ ' : '− ') + eur(Math.abs(margeC))}</b></div></div>
+                <div class="m-tags">${badgeUtil(x, d.suivi)}${badgeMeca(x)}${autoC ? '<span class="bv-auto">Boîte auto</span>' : ''}${motifsInteret(d)}${tag}${pub}${badgeLbc(d.ref)}</div>
+                <div class="m-pied"><button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" aria-label="Favori"><svg><use href="#i-coeur"/></svg></button><span class="m-qui"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b>${lieu ? ' · ' + esc(lieu) : ''}</span><span class="m-quand">${date(d.created_at, false)} · ${heure(d.created_at)}</span></div>
             </div></div>`;
         }).join('') : '<div class="empty">Aucune demande ne correspond.</div>');
         barreLot();
