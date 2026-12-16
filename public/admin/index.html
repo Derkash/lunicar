@@ -2713,7 +2713,9 @@ a.lbc-badge { text-decoration: none; }
             const entete = parJour ? (j0 !== jPrec ? `<div class="grp grp-jour${j0 === jourIso() ? ' auj' : ''}"><b>${esc(libJourRecu(j0))}</b><span>${nbJour[j0]} demande${nbJour[j0] > 1 ? 's' : ''}</span></div>` : '')
                 : g0 !== gPrec && nbGroupe.filter(Boolean).length > 1 ? `<div class="grp grp-${g0}"><b>${titres[g0]}</b><span>${nbGroupe[g0]}</span></div>` : '';
             gPrec = g0; jPrec = j0;
-            const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>' : (prixMax(d) ? eur(prixMax(d)) : '—');
+            // Prix affiché dans la liste (16/12/2026) : le bas de la tranche Leboncoin « Très bonne affaire » ; à défaut, le prix max.
+            const tbaBas = (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
+            const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>' : tbaBas ? `<span title="Bas de la tranche « Très bonne affaire » Leboncoin">${eur(tbaBas)}</span>` : (prixMax(d) ? eur(prixMax(d)) : '—');
             const pub = (d.canal === 'pub' ? ' <span class="tag rappel">Pub</span>' : d.canal === 'pub_ia' ? ' <span class="tag rappel">Pub ChatGPT</span>' : d.canal === 'ia' ? ' <span class="tag rappel">IA</span>' : '')
                 + (d.doublon ? ` <span class="tag" title="Même téléphone que ${esc(d.doublon)}">Déjà reçu</span>` : '');
             const tag = d.origine === 'abandon' ? '<span class="tag">Abandon</span>' : d.type === 'rappel' ? '<span class="tag rappel">Rappel</span>' : '';
@@ -5854,6 +5856,12 @@ a.lbc-badge { text-decoration: none; }
                 ${rdvAv && o ? `<div><span>Meilleur prix au RDV ${esc(String(rdvP.date || '').slice(8, 10) + '/' + String(rdvP.date || '').slice(5, 7))}</span><b class="num">${eur(o.fourchette.min)}</b><small>ouvrir à ce prix · plafond ${eur(o.offre)}${tb ? ' · marge au plafond ' + eur(tb.prix_annonce - o.offre - tb.frais) : ''}</small></div>` : ''}
             </div>
             ${tb ? `<table class="av-tab">${tb.tranches.map(t => `<tr><td>${esc(t.libelle)}</td><td class="num">${eur(t.min)} – ${eur(t.max)}</td></tr>`).join('')}</table>` : ''}` : '';
+        // Voiture achetée (16/12/2026) : seulement la revente (prix d'annonce, marge, tranches) puis les annonces les plus proches.
+        if (achetee) return `<section class="sec av" data-an-ref="${esc(d.ref)}">
+            <h3>Revente <small>${esc(etat)}</small></h3>
+            ${blocTba}
+            ${A && (A.exemples || []).length ? `<table class="av-tab" style="margin-top:14px"><tr><th>Annonces les plus proches</th><th class="num">Km</th><th class="num">Prix</th><th class="num">Au km</th></tr>${A.exemples.map(e => `<tr><td>${e.url ? `<a href="${esc(lbcUrl(e.url))}" target="_blank" rel="noopener">${esc(e.version || 'annonce')}</a>` : esc(e.version || '')} <small class="sub">${e.an || ''} · ${e.pro ? 'pro' : 'particulier'} · ${e.jours} j · ${esc(e.ville || '')}</small></td><td class="num">${nb(e.km)}</td><td class="num">${eur(e.prix)}</td><td class="num">${eur(e.prix_ajuste)}</td></tr>`).join('')}</table>` : ''}
+        </section>`;
         return `<section class="sec av" data-an-ref="${esc(d.ref)}">
             <h3>${achetee ? 'Revente' : 'Avant d\'appeler'} <small>${esc(etat)}</small></h3>
             ${blocTba}
@@ -6068,7 +6076,7 @@ a.lbc-badge { text-decoration: none; }
                             ${pageArrivee(x) ? `<dt>Arrivée</dt><dd>${pageArrivee(x)}</dd>` : ''}
                         </dl>
                     </div>
-                    <div class="ap-bloc ap-est">
+                    ${d.statut === 'achetee' ? '' : `<div class="ap-bloc ap-est">
                         <h4>L'estimation</h4>
                         <div class="ap-chiffres">
                             ${marcheA[d.ref] && marcheA[d.ref].prix ? `<div><span class="ap-l">Prix Leboncoin</span><b class="num">${eur(marcheA[d.ref].prix)}</b><small>revente visée ${eur(marcheA[d.ref].revente)} · revente ${marcheA[d.ref].revente_score}/100</small></div>` : ''}
@@ -6077,17 +6085,17 @@ a.lbc-badge { text-decoration: none; }
                         </div>
                         ${(l => l.length ? `<p class="sub" style="margin:8px 0 0"><b>Envoyée au client</b> · ${l.slice(0, 3).map(a => `${date(a.date, false)} : ${Number(a.min) === Number(a.max) ? eur(a.min) : `${eur(a.min)} – ${eur(a.max)}`} (${esc((a.canaux || []).join(' + '))})`).join(' · ')}</p>` : '')(estEnvoyees(d))}
                         ${x.telephone || x.email ? `<button class="btn btn-s" type="button" data-sms-piece="estimation" style="margin-top:8px">${estEnvoyees(d).length ? 'Renvoyer une estimation' : 'Envoyer l\'estimation'}</button>` : ''}
-                    </div>
+                    </div>`}
                 </div>
                 ${dernier ? `<p class="ap-appel"><b>Dernier appel</b> · ${date(dernier.date)} · ${esc(dernier.libelle || dernier.resultat)}${dernier.texte ? ` — ${esc(dernier.texte)}` : ''}</p>` : ''}
             </section>`;
             })()}
             ${blocAnalyse(d)}
-            ${blocMarche(d)}
-            ${blocSonar(d)}
+            ${d.statut === 'achetee' ? '' : blocMarche(d)}
+            ${d.statut === 'achetee' ? '' : blocSonar(d)}
             ${blocRdv(d)}
             ${x.carte_grise && x.carte_grise.lue_le ? `<details class="sec"><summary><b>Carte grise</b> · lue le ${date(x.carte_grise.lue_le, false)}${x.carte_grise.titulaire ? ' · ' + esc(x.carte_grise.titulaire) : ''}</summary>${x.carte_grise.photo ? `<p><img class="cg-photo" src="${photoUrl(x.carte_grise.photo)}" alt="Carte grise"></p>` : ''}${tableCg(x.carte_grise)}</details>` : ''}
-            <details class="sec ancienne"><summary>Ancienne estimation IA (pour mémoire)</summary>
+            ${d.statut === 'achetee' ? '' : `<details class="sec ancienne"><summary>Ancienne estimation IA (pour mémoire)</summary>
             <section class="sec decision">
                 <div class="dec-tete">
                     <div class="dec-max"><span>Prix max d'achat</span><b class="num">${enCours ? '<span class="spin"></span>' : prixMax(d) ? eur(prixMax(d)) : '—'}</b><small>${enCours ? 'estimation en cours (' + ESTIM_DUREE + ')' : prixMax(d) ? origineMax(d) : 'pas encore estimé'}</small></div>
@@ -6108,7 +6116,7 @@ a.lbc-badge { text-decoration: none; }
                     <button class="btn btn-s ${e ? '' : 'btn-g'}" id="estBtn" ${enCours || !etat.estimation.actif ? 'disabled' : ''}>${enCours ? '<span class="spin"></span> Estimation en cours' : e ? 'Relancer l\'estimation' : 'Estimer maintenant'}</button>
                     ${s.estimation_statut === 'erreur' ? `<span style="color:var(--red)">Échec : ${esc(s.estimation_erreur)}</span>` : ''}
                 </div>
-            </section></details>
+            </section></details>`}
             <button type="button" class="btn mail-ouvrir" data-vers-mail>Échanges par e-mail${(((d.suivi || {}).emails || []).length) ? ` <b>${d.suivi.emails.length}</b>` : ''}</button>
             <div class="mail-layer" id="mailLayer" hidden><div class="ml-in"><button class="close ml-x" type="button" id="mailLayerX" aria-label="Fermer"><svg><use href="#i-x"/></svg></button><section class="sec mail-sec" id="secEmail"></section></div></div>
             <section class="sec" hidden>
