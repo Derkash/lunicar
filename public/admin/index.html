@@ -2755,10 +2755,10 @@ a.lbc-badge { text-decoration: none; }
             const tbaBas = (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
             const mA = marcheA[d.ref] || {}, scL = scoreDe(d);
             const lbcL = [mA.prix ? 'LBC ' + eur(mA.prix) : '', scL != null ? 'revente ' + scL + '/100' : ''].filter(Boolean).join(' · ');
-            // Carte téléphone (maquette du 16/12/2026) : Souhaité · Revente estimée · Marge ≈ (revente − souhaité, sinon − notre prix)
+            // Carte téléphone (maquette du 16/12/2026) : Souhaité · Revente estimée · Marge ≈ (revente − souhaité ; rien sans prix souhaité)
             // Revente estimée = bas de la tranche « Très bonne affaire » Leboncoin (décision du 16/12/2026).
             const souhC = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0, revC = tbaBas;
-            const baseC = souhC || prixMax(d), margeC = revC && baseC ? revC - baseC : null;
+            const margeC = revC && souhC ? revC - souhC : null;   // marge seulement s'il a donné un prix
             const autoC = boiteAuto(x);
             const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>'
                 : (prixMax(d) ? `<span>${eur(prixMax(d))}</span><small>prix max</small>` : '—');
