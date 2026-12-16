@@ -984,7 +984,7 @@ ul.plain li { margin: 3px 0; }
 .sj-jour:first-child { border-left: 0; }
 .sj-ent { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: .74rem; color: var(--ink-5); text-transform: capitalize; background: var(--surface); position: sticky; top: 0; z-index: 1; }
 .sj-ent b { font-size: 1.05rem; color: var(--ink); }
-.sj-jour.auj .sj-ent b { background: var(--marine); color: #fff; border-radius: 99px; min-width: 26px; height: 26px; display: inline-grid; place-items: center; }
+.sj-jour.sj-auj .sj-ent b { background: var(--marine); color: #fff; border-radius: 99px; min-width: 26px; height: 26px; display: inline-grid; place-items: center; }
 .sj-jour.passe { background: #FAF9F6; } .sj-jour.passe .sj-rdv { opacity: .7; }
 .sj-corps { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px; cursor: pointer; }
 .sj-plus { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1.5px dashed var(--line); border-radius: 10px; background: transparent; color: var(--ink-4); font: inherit; font-size: .76rem; padding: 6px; cursor: pointer; }
@@ -4210,7 +4210,7 @@ a.lbc-badge { text-decoration: none; }
             <div class="sj">${jours.map(j => {
                 const L = rdvs.filter(r => r.date === j).sort((a, b) => minutesDe(a.heure) - minutesDe(b.heure)), d = f(j), H = heuresPlus(L.filter(r => !/fini|cal-choix/.test(r.classe || '')));
                 const ok = plus && j >= auj;
-                return `<div class="sj-jour${j === auj ? ' auj' : ''}${j < auj ? ' passe' : ''}" data-cal-jour="${j}">
+                return `<div class="sj-jour${j === auj ? ' sj-auj' : ''}${j < auj ? ' passe' : ''}" data-cal-jour="${j}">
                     <div class="sj-ent"><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>${d.getUTCDate()}</b>${L.length ? `<span>${L.length} RDV</span>` : ''}</div>
                     <div class="sj-corps" data-sj-corps="${ok ? `${j}|${H.apres || H.vide}|${H.apres ? 'apres' : 'vide'}` : ''}">
                         ${ok && L.length && H.avant ? bPlus(j, H.avant, 'avant') : ''}
@@ -4234,7 +4234,7 @@ a.lbc-badge { text-decoration: none; }
             cal.querySelectorAll('[data-sj-corps]').forEach(c => c.onclick = e => { if (!c.dataset.sjCorps || e.target.closest('.sj-rdv, .sj-plus')) return; const [j, h, p] = c.dataset.sjCorps.split('|'); onSlot(j, h, p); });
         }
         // Semaine en cours sur téléphone : on fait défiler jusqu'à aujourd'hui
-        const a = cal.querySelector('.sj-jour.auj'), g = cal.querySelector('.sj'); if (a && g && g.scrollWidth > g.clientWidth) g.scrollLeft = a.offsetLeft;
+        const a = cal.querySelector('.sj-jour.sj-auj'), g = cal.querySelector('.sj'); if (a && g && g.scrollWidth > g.clientWidth) g.scrollLeft = a.offsetLeft;
     }
 
     // ---------------- Carte de France : rendez-vous prévus + voitures achetées à récupérer, binômes possibles
