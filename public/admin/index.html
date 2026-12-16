@@ -2526,7 +2526,13 @@ a.lbc-badge { text-decoration: none; }
         if (v && R) { const marge = Math.max(Number(R.marge_min) || 0, v * (Number(R.marge_pct) || 0) / 100), arr = Math.max(1, Number(R.arrondi) || 50); return Math.max(0, Math.floor((v - R.frais - marge) / arr) * arr); }
         return (marcheA[d.ref] || {}).achat_max || 0;
     }
-    const SOUS_DEMANDE = 300;   // liste des demandes : s'il demande moins que le bas « très bonne affaire », on affiche son prix − 300 €
+    const SOUS_DEMANDE = 300;   // fiche demande : s'il demande moins que le bas « très bonne affaire », notre prix = son prix − 300 € (règle 91061e3, remise le 16/12/2026)
+    const tbaBasDe = d => (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
+    function notrePrix(d) {
+        const bas = tbaBasDe(d), so = Number(String((d.data || {}).prix_souhaite || '').replace(/\D/g, '')) || 0;
+        if (!bas) return null;
+        return so && so < bas ? { prix: Math.max(0, so - SOUS_DEMANDE), txt: `il demande ${eur(so)} − ${eur(SOUS_DEMANDE)} (sous le bas « très bonne affaire » ${eur(bas)})` } : { prix: bas, txt: 'bas de la tranche « très bonne affaire »' };
+    }
     const prixMax = d => Number((d.suivi || {}).prix_manuel_max) || maxMarche(d) || maxRecalcule(d) || ((d.estimation || {}).prix || {}).max_achat || 0;
     // Fourchette annoncée au client (même règle que lib/fourchette.js) : bas = prix max d'achat retenu.
     function fourchette(d) {
@@ -2715,14 +2721,12 @@ a.lbc-badge { text-decoration: none; }
                 : g0 !== gPrec && nbGroupe.filter(Boolean).length > 1 ? `<div class="grp grp-${g0}"><b>${titres[g0]}</b><span>${nbGroupe[g0]}</span></div>` : '';
             gPrec = g0; jPrec = j0;
             // Prix affiché dans la liste (16/12/2026) : le bas de la tranche Leboncoin « Très bonne affaire » ; à défaut, le prix max.
-            // S'il demande moins que ce bas : son prix − 300 € (règle du 91061e3, remise en place le 16/12/2026).
             const tbaBas = (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
-            const souhL = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0, sousDem = tbaBas && souhL && souhL < tbaBas;
-            const prixL = sousDem ? Math.max(0, souhL - SOUS_DEMANDE) : tbaBas;
+            const prixL = tbaBas;
             const mA = marcheA[d.ref] || {}, scL = scoreDe(d);
             const lbcL = [mA.prix ? 'LBC ' + eur(mA.prix) : '', scL != null ? 'revente ' + scL + '/100' : ''].filter(Boolean).join(' · ');
             const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>'
-                : prixL ? `<span>${eur(prixL)}</span><small>${sousDem ? `demandé ${eur(souhL)} − ${eur(SOUS_DEMANDE)}` : 'bas « très bonne affaire »'}</small>`
+                : prixL ? `<span>${eur(prixL)}</span><small>bas « très bonne affaire »</small>`
                 : (prixMax(d) ? eur(prixMax(d)) + '<small>prix max</small>' : '—');
             const pub = (d.canal === 'pub' ? ' <span class="tag rappel">Pub</span>' : d.canal === 'pub_ia' ? ' <span class="tag rappel">Pub ChatGPT</span>' : d.canal === 'ia' ? ' <span class="tag rappel">IA</span>' : '')
                 + (d.doublon ? ` <span class="tag" title="Même téléphone que ${esc(d.doublon)}">Déjà reçu</span>` : '');
@@ -2739,7 +2743,7 @@ a.lbc-badge { text-decoration: none; }
                 <div class="who"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b><span class="num">${esc(x.telephone || x.email || '')}</span>${lieu ? `<span class="lieu" hidden>· ${esc(lieu)}</span>` : ''}</div>
                 <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
-                <div class="price num">${badgeInteret(d)}${est}${x.prix_souhaite && !sousDem ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
+                <div class="price num">${badgeInteret(d)}${est}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
                 <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
                 <div class="ph num">${nPh || ''}</div>
                 <div class="quand-m">${date(d.created_at, false)} · ${heure(d.created_at)}</div>
@@ -6088,6 +6092,7 @@ a.lbc-badge { text-decoration: none; }
                         <h4>L'estimation</h4>
                         <div class="ap-chiffres">
                             ${marcheA[d.ref] && marcheA[d.ref].prix ? `<div><span class="ap-l">Prix Leboncoin</span><b class="num">${eur(marcheA[d.ref].prix)}</b><small>revente visée ${eur(marcheA[d.ref].revente)} · revente ${marcheA[d.ref].revente_score}/100</small></div>` : ''}
+                            ${(np => np ? `<div><span class="ap-l">Notre prix</span><b class="num">${eur(np.prix)}</b><small>${esc(np.txt)}</small></div>` : '')(notrePrix(d))}
                             <div><span class="ap-l">Notre fourchette</span><b class="num">${enCours ? '<span class="spin"></span>' : f ? `${eur(f.min)} – ${eur(f.max)}` : pm ? eur(pm) : '—'}</b><small>${f ? `prix max ${eur(pm)} · engagement ${eur(f.min)} si les infos sont exactes` : pm ? 'prix max d\'achat' : 'pas encore estimée'}</small></div>
                             <div><span class="ap-l">Il demande</span><b class="num">${souh ? eur(souh) : '—'}</b><small>${souh && pm ? (souh > pm ? `${eur(souh - pm)} au-dessus de notre max` : `dans notre fourchette`) : souh ? 'à comparer après estimation' : 'pas de prix en tête'}</small></div>
                         </div>
