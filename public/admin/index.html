@@ -5913,7 +5913,8 @@ a.lbc-badge { text-decoration: none; }
             return `<section class="sec av" data-an-ref="${esc(d.ref)}">
             <h3>Sonar Pricing <small>${esc(etat)}</small></h3>
             ${sonar || mk.prix ? `<p class="sub" style="margin:0 0 8px">Prix Sonar au km de la voiture : <b>${eur(sonar ? sonar.prix : mk.prix)}</b>${mk.km ? ` · ${nb(mk.km)} km` : ''}${tb && tb.source === 'sonar' ? (tb.exact ? ' · relevé au km exact' : ' · recalé au km') : ''}</p>` : ''}
-            ${tr.length ? `<table class="av-tab">${tr.map(t => `<tr><td>${esc(t[0])}</td><td class="num">${eur(t[1])} – ${eur(t[2])}</td></tr>`).join('')}</table>` : '<p class="sub">Pas encore de relevé Sonar pour cette voiture.</p>'}
+            ${tr.length ? (() => { const ps = Number(String((d.data || {}).prix_souhaite || "").replace(/\D/g, "")) || ((mk.demande || {}).prix) || 0, iDem = ps ? tr.findIndex(t => ps >= t[1] && ps <= t[2]) : -1;
+                return `<div class="sonar-bandes">${tr.map((t, i) => `<div class="${MK_TR[t[0]] || ''}${i === iDem ? ' ici' : ''}"><b>${esc(t[0])}</b>${eur(t[1])} – ${eur(t[2])}${i === iDem ? '<i>son prix</i>' : ''}</div>`).join('')}</div>`; })() : '<p class="sub">Pas encore de relevé Sonar pour cette voiture.</p>'}
             ${tabAnnonces}
         </section>`;
         }
