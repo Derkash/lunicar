@@ -978,6 +978,30 @@ ul.plain li { margin: 3px 0; }
 .cal-rdv.cal-choix { background: #FBF3E2; border: 2px dashed #A88B3D; border-left-width: 3px; color: var(--ink); z-index: 1; pointer-events: none; }
 .rdv-cal { margin: 14px 0 0; } .rdv-cal .cal { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
 .cal-rdv.fini { background: #F1F1EE; border-left-color: #B8B4AA; color: var(--ink-5); } .cal-rdv.achete { background: #E3F3E8; border-left-color: #1D6B3D; }
+/* Semaine en colonnes (16/12/2026) : 7 jours, rendez-vous empilés dans la journée, sans grille horaire ; « + » pour ajouter */
+.sj { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.sj-jour { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--line-2); scroll-snap-align: start; min-height: 260px; }
+.sj-jour:first-child { border-left: 0; }
+.sj-ent { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: .74rem; color: var(--ink-5); text-transform: capitalize; background: var(--surface); position: sticky; top: 0; z-index: 1; }
+.sj-ent b { font-size: 1.05rem; color: var(--ink); }
+.sj-jour.auj .sj-ent b { background: var(--marine); color: #fff; border-radius: 99px; min-width: 26px; height: 26px; display: inline-grid; place-items: center; }
+.sj-jour.passe { background: #FAF9F6; } .sj-jour.passe .sj-rdv { opacity: .7; }
+.sj-corps { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px; cursor: pointer; }
+.sj-plus { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1.5px dashed var(--line); border-radius: 10px; background: transparent; color: var(--ink-4); font: inherit; font-size: .76rem; padding: 6px; cursor: pointer; }
+.sj-plus i { font-style: normal; font-size: 1.1rem; font-weight: 700; line-height: 1; }
+.sj-plus:hover { border-color: #A88B3D; color: #7A6122; background: #FBF6EA; }
+.sj-plus.vide { flex: 1; flex-direction: column; min-height: 120px; } .sj-plus.vide i { font-size: 1.8rem; }
+.sj-rdv { background: #F3EFFA; border: 1px solid #DCD2F0; border-left: 4px solid #5A3E9E; border-radius: 10px; padding: 7px 8px; font-size: .78rem; line-height: 1.3; cursor: pointer; display: grid; gap: 2px; text-align: left; }
+.sj-rdv:hover { border-color: #5A3E9E; }
+.sj-rdv .sj-h { font-weight: 700; color: #3F2A78; font-size: .86rem; } .sj-rdv .sj-h small { font-weight: 500; color: var(--ink-4); }
+.sj-rdv .sj-v { font-weight: 650; color: var(--ink); } .sj-rdv .sj-c { color: var(--ink-5); } .sj-rdv .sj-l { color: var(--ink-5); font-size: .74rem; overflow-wrap: anywhere; }
+.sj-rdv .sj-p { font-weight: 700; color: var(--ink); } .sj-rdv em { font-style: normal; font-weight: 700; font-size: .7rem; padding: 0 6px; border-radius: 99px; background: #F6E3DF; color: #9A3A2B; justify-self: start; }
+.sj-rdv .sj-a { display: flex; gap: 4px; margin-top: 3px; } .sj-rdv .sj-a .btn { padding: 2px 8px; min-height: 0; font-size: .8rem; }
+.sj-rdv.combinable { background: #E3F3E8; border-color: #BFE3CC; border-left-color: #1D6B3D; } .sj-rdv.combinable em { background: #1D6B3D; color: #fff; }
+.sj-rdv.fini { background: #F1F1EE; border-color: #E2E0DA; border-left-color: #B8B4AA; } .sj-rdv.achete { background: #E3F3E8; border-color: #BFE3CC; border-left-color: #1D6B3D; }
+.sj-rdv.retard { background: var(--red-1); border-color: #EDB8AF; border-left-color: #C0392B; }
+.sj-rdv.cal-choix { background: #FBF3E2; border: 2px dashed #A88B3D; cursor: default; }
+@media (max-width: 760px) { .sj { grid-template-columns: repeat(7, 78%); } }
 /* Carte */
 .carte-sec h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .carte-sec h3 small { flex: 1; } .carte-sec h3 .btn { margin-left: auto; }
 .carte-map { height: 44vh; min-height: 300px; border-radius: 12px; background: #E9EEF2; margin: 0 0 12px; z-index: 0; }
@@ -1702,9 +1726,9 @@ a.lbc-badge { text-decoration: none; }
             <div class="page-h"><h1>Planning des rendez-vous</h1><span>fixés au téléphone depuis la fiche d'une demande</span></div>
             <div class="kpis" id="plKpis"></div>
             <div id="plBande"></div>
-            <section class="sec carte-sec" id="plCarteSec"><h3>Carte : rendez-vous et voitures à récupérer <small id="carteInfo"></small><button type="button" class="btn btn-s" id="carteMaj">Actualiser</button></h3><div class="carte-map" id="carteMap"></div><div class="carte-corps" id="carteCorps"></div></section>
             <div class="toolbar"><div class="segs" id="plVues" style="margin:0;flex:1"></div><a class="btn" id="plCal" href="#" hidden><svg><use href="#i-cal"/></svg>S'abonner dans Calendrier</a></div>
             <div id="plListe"></div>
+            <section class="sec carte-sec" id="plCarteSec" hidden><h3>Voitures à récupérer <small id="carteInfo"></small></h3><div class="carte-corps" id="carteCorps"></div></section>
         </section>
 
         <section data-view="vehicules" hidden>
@@ -2497,7 +2521,8 @@ a.lbc-badge { text-decoration: none; }
         const min = Math.max(50, Math.floor((max - Math.min(max * 0.35, Math.max(N(r.fourchette_min_eur), max * N(r.fourchette_pct) / 100))) / 50) * 50);
         return { min: Math.min(min, max), max, base, ajustee, souhaite };
     }
-    const texteFourchette = f => `Notre estimation pour votre voiture : entre ${eur(f.min)} et ${eur(f.max)}.\n\nSous réserve que les informations que vous nous avez transmises soient exactes, nous nous engageons à vous proposer au moins ${eur(f.min)}.\n\nL'écart entre ces deux montants dépend de l'état général de la voiture, que notre technicien vérifie lors de l'inspection à votre adresse : entretien, carrosserie, intérieur, pneus et fonctionnement mécanique. Plus la voiture est soignée, plus le prix se rapproche du haut de la fourchette.`;
+    // Prix unique (min = max) : le texte ne parle plus de fourchette ni d'écart (16/12/2026).
+    const texteFourchette = f => Number(f.min) === Number(f.max) ? `Notre estimation pour votre voiture : ${eur(f.min)}.\n\nSous réserve que les informations que vous nous avez transmises soient exactes, nous nous engageons à vous proposer ce prix.\n\nNotre technicien le confirme lors de l'inspection à votre adresse, en vérifiant l'état général de la voiture : entretien, carrosserie, intérieur, pneus et fonctionnement mécanique.` : `Notre estimation pour votre voiture : entre ${eur(f.min)} et ${eur(f.max)}.\n\nSous réserve que les informations que vous nous avez transmises soient exactes, nous nous engageons à vous proposer au moins ${eur(f.min)}.\n\nL'écart entre ces deux montants dépend de l'état général de la voiture, que notre technicien vérifie lors de l'inspection à votre adresse : entretien, carrosserie, intérieur, pneus et fonctionnement mécanique. Plus la voiture est soignée, plus le prix se rapproche du haut de la fourchette.`;
     // Première page vue sur le site (« entree= » de la provenance), en lien cliquable.
     const pageArrivee = x => { const m = String((x && x.provenance) || '').match(/entree=([^|\s]+)/); if (!m) return ''; const chemin = m[1].trim(); return `<a href="https://lunicar.fr${esc(chemin)}" target="_blank" rel="noopener">${esc(chemin === '/' ? 'Accueil (/)' : chemin)}</a>`; };
     const origineMax = d => Number((d.suivi || {}).prix_manuel_max) ? 'retenu à la main' : maxMarche(d) ? (Number((d.suivi || {}).prix_manuel_vente) ? 'marché Leboncoin, avec votre prix de vente' : 'marché Leboncoin') : maxRecalcule(d) ? 'recalculé avec votre prix de vente' : 'calculé par l\'estimation';
@@ -2596,7 +2621,7 @@ a.lbc-badge { text-decoration: none; }
     $('#segs').addEventListener('click', e => {
         const b = e.target.closest('[data-seg]'); if (!b) return;
         const k = b.dataset.seg;
-        if (k === 'v:nos') { plVue = 'avenir'; plJour = null; return allerOnglet('planning'); }
+        if (k === 'v:nos') { plVue = ''; plLundi = null; return allerOnglet('planning'); }
         $('#fVeh').value = k === 'u:util' ? 'util' : '';
         $('#fStatut').value = /^[rau]:/.test(k) ? '' : k; $('#fRelance').value = k === 'r:favoris' ? 'favoris' : '';
         $('#fArchive').value = k === 'a:archivees' ? 'oui' : '';
@@ -3192,7 +3217,7 @@ a.lbc-badge { text-decoration: none; }
     $('#tbAuj').addEventListener('click', e => {
         const b = e.target.closest('[data-aller]'); if (!b) return;
         const k = b.dataset.aller;
-        if (k === 'rdv' || k === 'cr') { plVue = k === 'cr' ? 'retard' : 'avenir'; plJour = k === 'rdv' ? jourIso() : null; return allerOnglet('planning'); }
+        if (k === 'rdv' || k === 'cr') { plVue = k === 'cr' ? 'retard' : ''; plLundi = null; return allerOnglet('planning'); }
         raz(); $('#fTri').value = 'interet';
         if (k === 'appeler') $('#fRelance').value = 'appeler'; else $('#fStatut').value = 'nouvelle';
         allerOnglet('demandes'); liste();
@@ -3257,7 +3282,7 @@ a.lbc-badge { text-decoration: none; }
             const b = v.bilan, vendu = v.statut === 'vendu', pros = v.statut === 'prospect', r = v.rdv || {};
             if (pros) return `<button class="vh vh-pros" data-vh="${esc(v.id)}">
                 <div class="vh-t"><b>${badgeUtilRef(v.ref)}${esc(v.libelle || 'Véhicule')}</b>${v.plaque ? `<span class="mono">${esc(v.plaque)}</span>` : ''}</div>
-                <div class="vh-st"><span class="badge-rdv${r.date === jourIso() ? ' auj' : r.date < jourIso() ? ' passe' : ''}">RDV ${r.date ? (r.date === jourIso() ? "aujourd'hui" : jourCourt(r.date)) + ' · ' + r.heure : ''}</span><small>${esc(AVEC[r.avec] || '')}${r.lieu ? ' · ' + esc(r.lieu) : ''}</small></div>
+                <div class="vh-st"><span class="badge-rdv${r.date === jourIso() ? ' auj' : r.date < jourIso() ? ' passe' : ''}">RDV ${r.date ? (r.date === jourIso() ? "aujourd'hui" : jourCourt(r.date)) + ' · ' + r.heure : ''}</span><small>${r.lieu ? esc(r.lieu) : ''}</small></div>
                 <div class="vh-c"><span>Fourchette<b class="num">${fourchetteRdv(v.rdv) || (v.prix_convenu ? euro(v.prix_convenu) : '—')}</b></span><span>Frais engagés<b class="num">${euro(b.frais)}</b></span><span>Marge prévue<b class="num ${b.marge_prevue < 0 ? 'neg' : 'pos'}">${signe(b.marge_prevue)}</b></span></div>
             </button>`;
             return `<div class="vh" role="button" tabindex="0" data-vh="${esc(v.id)}">
@@ -3394,7 +3419,7 @@ a.lbc-badge { text-decoration: none; }
         </div>
         <div class="sh-body">
             ${pros || (v.statut === 'perdu' && r.date) ? `<section class="sec rdv-bloc"><h3>${pros ? 'Rendez-vous pris' : 'Rendez-vous sans suite'}</h3>
-                <div class="rdv-quand"><b>${r.date ? libJour(r.date) : ''}</b><span>${r.heure || ''} · ${esc(AVEC[r.avec] || '')}</span></div>
+                <div class="rdv-quand"><b>${r.date ? libJour(r.date) : ''}</b><span>${r.heure || ''}</span></div>
                 <div class="rdv-info">${r.lieu ? `<a href="https://maps.apple.com/?daddr=${encodeURIComponent(r.lieu)}" target="_blank" rel="noopener">📍 ${esc(r.lieu)}</a>` : ''}${fourchetteRdv(v.rdv) ? `<span>Fourchette annoncée <b class="num">${fourchetteRdv(v.rdv)}</b></span>` : v.prix_convenu ? `<span>Fourchette annoncée <b class="num">${euro(v.prix_convenu)}</b></span>` : ''}</div>
                 ${pros && v.ref ? `<div class="rdv-act rdv-docs"><button class="btn btn-p" type="button" id="vConfirm">Message de confirmation</button></div>` : ''}
                 ${pros && v.ref ? `<div class="rdv-act"><button class="btn btn-g" data-vrdv="achetee">Voiture achetée</button><button class="btn" data-vrdv="fait">Fait, pas d'achat</button><button class="btn btn-d" data-vrdv="annule">RDV annulé</button><button class="btn btn-d" id="vPasInt">Pas intéressé (e-mail de refus)</button></div>` : ''}
@@ -3774,7 +3799,7 @@ a.lbc-badge { text-decoration: none; }
 
     // ---------------- Rendez-vous : fixés au téléphone, planning mobile
     const AVEC = { abdoul: 'Abdoul-Khader', youssouf: 'Youssouf', deux: 'Les deux' };
-    let plVue = 'avenir', plJour = null, calUrl = null;
+    let plVue = '', calUrl = null;
     const rdvDe = d => (d.suivi || {}).rdv || null;
     const rdvPrevu = d => { const r = rdvDe(d); return r && r.statut === 'prevu' ? r : null; };
     const jourLong = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -3791,8 +3816,8 @@ a.lbc-badge { text-decoration: none; }
             const passe = r.date < jourIso();
             return `<section class="sec rdv-bloc${passe ? ' passe' : ''}" id="rdvBloc">
                 <h3>Rendez-vous ${passe ? '<small class="neg">date passée : indiquez comment il s\'est passé</small>' : ''}</h3>
-                <div class="rdv-quand"><b>${libJour(r.date)}</b><span>${r.heure} · ${r.duree || 45} min · ${AVEC[r.avec] || ''}</span></div>
-                <div class="rdv-info">${r.lieu ? `<a href="${itineraire(d, r)}" target="_blank" rel="noopener">📍 ${esc(r.lieu)}</a>` : `<a href="${itineraire(d, r)}" target="_blank" rel="noopener">📍 ${esc([x.code_postal, x.ville].filter(Boolean).join(' ') || 'Lieu à préciser')}</a>`}<span id="rdvFourch">Fourchette annoncée <button type="button" class="kv-ed" data-rdv="fourchette" title="Modifier la fourchette">${fourchetteRdv(r) || 'à préciser'}</button></span>${r.note ? `<span>${esc(r.note)}</span>` : ''}</div>
+                <div class="rdv-quand"><b>${libJour(r.date)}</b><span>${r.heure} · ${r.duree || 45} min</span></div>
+                <div class="rdv-info"><span id="rdvLieu"><a href="${itineraire(d, r)}" target="_blank" rel="noopener">📍 ${esc(lieuRdv(d, r) || 'Lieu à préciser')}</a> <button type="button" class="kv-ed" data-rdv="lieu" title="Modifier l'adresse du rendez-vous" aria-label="Modifier l'adresse du rendez-vous"></button></span><span id="rdvFourch">${Number(r.prix_min || r.prix) && Number(r.prix_min || r.prix) === Number(r.prix_max || r.prix) ? 'Prix annoncé' : 'Fourchette annoncée'} <button type="button" class="kv-ed" data-rdv="fourchette" title="Modifier le prix annoncé">${fourchetteRdv(r) || 'à préciser'}</button></span>${r.note ? `<span>${esc(r.note)}</span>` : ''}</div>
                 <div class="rdv-act rdv-docs"><button class="btn btn-p" type="button" data-rdv="confirmer">Message de confirmation</button><button class="btn" type="button" data-rdv="cession">Certificat de cession</button></div>
                 <div class="rdv-act">
                     <button class="btn btn-g" data-rdv="achetee">Fait : voiture achetée</button>
@@ -3815,9 +3840,10 @@ a.lbc-badge { text-decoration: none; }
         return `<form id="rdvF" class="rdv-form">
             <label class="f">Date<input class="in" type="date" name="date" required value="${r.date || dem}" min="${jourIso()}"></label>
             <label class="f">Heure<input class="in" type="time" name="heure" required step="900" value="${r.heure || '14:00'}"></label>
-            ${(fo => `<label class="f">Fourchette de (€)<input class="in num" name="prix_min" inputmode="numeric" value="${r.prix_min || r.prix || (fo ? fo.min : '')}"></label>
-            <label class="f">à (€)<input class="in num" name="prix_max" inputmode="numeric" value="${r.prix_max || r.prix || (fo ? fo.max : '')}"></label>`)(fourchette(d))}
-            <label class="f">Qui y va<select class="in" name="avec">${Object.entries(AVEC).map(([k, l]) => `<option value="${k}"${(r.avec || 'youssouf') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+            ${(fo => `<label class="f" data-pu-min>Fourchette de (€)<input class="in num" name="prix_min" inputmode="numeric" value="${r.prix_min || r.prix || (fo ? fo.min : '')}"></label>
+            <label class="f" data-pu-max>à (€)<input class="in num" name="prix_max" inputmode="numeric" value="${r.prix_max || r.prix || (fo ? fo.max : '')}"></label>`)(fourchette(d))}
+            <label class="chk rdv-pu"><input type="checkbox" data-prix-unique${r.prix_min && Number(r.prix_min) === Number(r.prix_max) ? ' checked' : ''}> Prix unique (pas de fourchette)</label>
+            <input type="hidden" name="avec" value="${esc(r.avec || 'youssouf')}">
             <label class="f rdv-lieu">Adresse du rendez-vous<input class="in" name="lieu" value="${esc(r.lieu || [x.adresse, [x.code_postal, x.ville].filter(Boolean).join(' ')].filter(Boolean).join(', '))}" placeholder="N°, rue, ville" autocomplete="street-address"></label>
             <label class="f">Durée<select class="in" name="duree">${[30, 45, 60, 90, 120].map(m => `<option value="${m}"${(r.duree || 45) === m ? ' selected' : ''}>${m < 60 ? m + ' min' : m / 60 + ' h' + (m % 60 ? ' 30' : '')}</option>`).join('')}</select></label>
             <label class="f rdv-lieu">Note<input class="in" name="note" value="${esc(r.note || '')}" placeholder="Code portail, documents à préparer, double des clés…"></label>
@@ -3825,6 +3851,17 @@ a.lbc-badge { text-decoration: none; }
         </form>
         <div id="rdvCal" class="rdv-cal"><p class="sub"><span class="spin"></span> Chargement de l'agenda…</p></div>`;
     }
+    // Prix unique au lieu d'une fourchette (16/12/2026) : un seul champ « Prix », le « à » est désactivé (le serveur prend min = max).
+    function prixUnique(F, on) {
+        const c = F && F.querySelector('[data-prix-unique]'); if (!c) return;
+        if (on !== undefined) c.checked = on;
+        const mn = F.querySelector('[data-pu-min]'), mx = F.querySelector('[data-pu-max]');
+        mn.firstChild.textContent = c.checked ? 'Prix (€)' : 'Fourchette de (€)';
+        mx.hidden = c.checked; F.prix_max.disabled = c.checked;
+        if (c.checked) F.prix_max.value = F.prix_min.value;
+    }
+    document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-prix-unique]')) prixUnique(e.target.form); });
+    document.addEventListener('input', e => { const F = e.target.form; if (e.target.name === 'prix_min' && F && F.querySelector('[data-prix-unique]:checked')) F.prix_max.value = e.target.value; });
     // Carte grise : photo → lecture IA → écran de vérification → les champs cochés sont reportés dans la fiche.
     // Toutes les rubriques de la carte grise, dans l'ordre du certificat.
     const RUBRIQUES_CG = [['immatriculation','A','Immatriculation'],['date_premiere_immatriculation','B','1re immatriculation','date'],['titulaire','C.1','Titulaire'],['adresse_complete','C.3','Adresse du titulaire'],['proprietaire','C.4a','Propriétaire du véhicule'],['co_titulaire','C.4.1','Co-titulaire'],['marque','D.1','Marque'],['type_variante_version','D.2','Type, variante, version'],['cnit','D.2.1','CNIT'],['denomination_commerciale','D.3','Dénomination commerciale'],['vin','E','VIN'],['ptac_technique','F.1','Masse max. technique (kg)'],['ptac','F.2','PTAC (kg)'],['ptra','F.3','PTRA (kg)'],['masse_en_service','G','Masse en service (kg)'],['poids_vide','G.1','Poids à vide (kg)'],['periode_validite','H','Période de validité'],['date_certificat','I','Date du certificat','date'],['categorie_ce','J','Catégorie CE'],['genre','J.1','Genre national'],['carrosserie_ce','J.2','Carrosserie CE'],['carrosserie','J.3','Carrosserie nationale'],['reception','K','N° de réception'],['cylindree','P.1','Cylindrée (cm³)'],['puissance_kw','P.2','Puissance nette (kW)'],['energie','P.3','Énergie'],['puissance_fiscale','P.6','Puissance fiscale (CV)'],['rapport_puissance_masse','Q','Puissance/masse (kW/kg)'],['places_assises','S.1','Places assises'],['places_debout','S.2','Places debout'],['niveau_sonore','U.1','Niveau sonore (dB)'],['regime_moteur','U.2','Régime moteur'],['co2','V.7','CO2 (g/km)'],['classe_environnementale','V.9','Classe environnementale'],['date_controle_technique','X.1','Visite technique','date'],['taxe_regionale','Y.1','Taxe régionale (€)'],['taxe_formation','Y.2','Taxe formation (€)'],['taxe_co2','Y.3','Taxe CO2 (€)'],['taxe_gestion','Y.4','Taxe de gestion (€)'],['redevance_acheminement','Y.5','Acheminement (€)'],['taxes_total','Y.6','Total des taxes (€)'],['mentions','Z','Mentions'],['numero_formule','','N° de formule']];
@@ -3951,11 +3988,15 @@ a.lbc-badge { text-decoration: none; }
                 <div id="plAutour"></div></section>
             <section class="pl-bloc"><p class="cr-l">3 · Rendez-vous</p><p class="sub" id="plExplic"></p><div id="plForm">${formRdv(d).replace('id="rdvF"', 'id="plF"')}</div></section>`;
         $('#plX').onclick = fermerP;
-        const F = $('#plF'); F.avec.value = 'youssouf';
+        const F = $('#plF');
         const s0 = d.suivi || {}, pmin = pre.prix_min || pre.prix_max || s0.offre_min || s0.offre, pmax = pre.prix_max || pre.prix_min || s0.offre;
         if (pmin) F.prix_min.value = pmin; if (pmax) F.prix_max.value = pmax;
+        prixUnique(F, !!pmin && Number(pmin) === Number(pmax));
         if (E.adresse) F.lieu.value = E.adresse;
+        // Ouvert depuis le « + » d'un jour du planning : date et heure déjà choisies, la proposition automatique ne les écrase pas.
+        if (pre.date) { F.date.value = pre.date; F.heure.value = pre.heure || '14:00'; E.apres = 'jour'; $('#plExplic').innerHTML = pre.explic || ''; }
         const ret = F.querySelector('#rdvAnnulForm'); if (ret) ret.remove();
+        const cal0 = $('#crIn #rdvCal'); if (cal0) cal0.remove();
         F.onsubmit = async e => {
             e.preventDefault();
             try { const r = await api('/api/admin/demandes/' + d.ref + '/rdv', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(F))) }); maj(r); compta = null; carteData = null; if (courant && courant.ref === d.ref) { courant = r; fiche(); } fermerP(); toast('Rendez-vous fixé le ' + jourLong(r.suivi.rdv.date) + ' à ' + r.suivi.rdv.heure); }
@@ -4056,10 +4097,10 @@ a.lbc-badge { text-decoration: none; }
         if (agLundi !== lundi || !$('#rdvCal')) return;
         const A = agCache[cle].j;
         const rdvs = A.rdvs.filter(r => !r.moi).map(r => ({ date: r.date, heure: r.heure, duree: r.duree, ref: r.ref,
-            titre: (r.vehicule || 'Véhicule').split(' ').slice(0, 2).join(' '), sous: [r.ville, AVEC[r.avec]].filter(Boolean).join(' · '),
+            titre: r.vehicule || 'Véhicule', lieu: r.ville || '',
             km: r.km, classe: r.statut !== 'prevu' ? 'fini' : r.km != null && r.km <= 150 ? 'combinable' : '' }));
-        if (choixDate >= lundi && choixDate <= ajoutJours(lundi, 6)) rdvs.push({ date: choixDate, heure: choixHeure, duree: Number(F.duree.value) || 45, titre: 'Ce rendez-vous', sous: A.ville || '', classe: 'cal-choix' });
-        z.innerHTML = calSemaine({ lundi, rdvs, titre: 'Agenda', legende: `Touchez un créneau libre pour le choisir. Distances estimées par la route depuis ${esc(A.ville || 'le vendeur')} ; en vert, rendez-vous à moins de 150 km (tournée combinable).` });
+        if (choixDate >= lundi && choixDate <= ajoutJours(lundi, 6)) rdvs.push({ date: choixDate, heure: choixHeure, duree: Number(F.duree.value) || 45, titre: 'Ce rendez-vous', lieu: A.ville || '', classe: 'cal-choix' });
+        z.innerHTML = calSemaine({ lundi, rdvs, titre: 'Agenda', legende: `Touchez « + » sur un jour pour y caler ce rendez-vous (avant ou après ceux déjà prévus). Distances estimées par la route depuis ${esc(A.ville || 'le vendeur')} ; en vert, rendez-vous à moins de 150 km (tournée combinable).` });
         lierCal(z, {
             onSemaine: l => agendaRdv(d, l),
             onSlot: (jour, h) => { if (jour < jourIso()) return toast('Jour passé'); F.date.value = jour; F.heure.value = h; agendaRdv(d, lundi); },
@@ -4070,6 +4111,7 @@ a.lbc-badge { text-decoration: none; }
         const bloc = $('#rdvBloc'); if (!bloc) return;
         const lierForm = () => {
             if (!$('#rdvF')) return;
+            prixUnique($('#rdvF'));
             agendaRdv(d);
             ['date', 'heure', 'duree', 'avec'].forEach(n => { const i = $('#rdvF [name=' + n + ']'); if (i) i.addEventListener('change', () => agendaRdv(d)); });
             $('#rdvF').onsubmit = async e => {
@@ -4089,12 +4131,27 @@ a.lbc-badge { text-decoration: none; }
             if (a === 'planifier') return planifierRdv(d);
             if (a === 'fourchette') {   // renégociée au téléphone : deux champs en place
                 const z = $('#rdvFourch'), html = z.innerHTML;
-                z.innerHTML = `<form class="kv-form rdv-fourch">de <input class="in num" name="prix_min" inputmode="numeric" value="${esc(r.prix_min || r.prix || '')}"> à <input class="in num" name="prix_max" inputmode="numeric" value="${esc(r.prix_max || r.prix || '')}"> € <button class="btn btn-s btn-p">OK</button><button type="button" class="btn btn-s" id="rdvFourchX">Annuler</button></form>`;
+                const u0 = Number(r.prix_min || r.prix) && Number(r.prix_min || r.prix) === Number(r.prix_max || r.prix);
+                z.innerHTML = `<form class="kv-form rdv-fourch"><span data-pu-de>${u0 ? '' : 'de'}</span> <input class="in num" name="prix_min" inputmode="numeric" value="${esc(r.prix_min || r.prix || '')}"> <span data-pu-a${u0 ? ' hidden' : ''}>à <input class="in num" name="prix_max" inputmode="numeric" value="${esc(r.prix_max || r.prix || '')}"${u0 ? ' disabled' : ''}></span> € <label class="chk"><input type="checkbox" data-pu2${u0 ? ' checked' : ''}> prix unique</label> <button class="btn btn-s btn-p">OK</button><button type="button" class="btn btn-s" id="rdvFourchX">Annuler</button></form>`;
                 const f = z.querySelector('form'); f.querySelector('input').focus();
+                f.querySelector('[data-pu2]').onchange = e => { const on = e.target.checked; f.querySelector('[data-pu-a]').hidden = on; f.prix_max.disabled = on; f.querySelector('[data-pu-de]').textContent = on ? '' : 'de'; };
                 $('#rdvFourchX').onclick = () => { z.innerHTML = html; lierRdv(d); };
                 f.onsubmit = async e => {
                     e.preventDefault();
-                    try { courant = await api('/api/admin/demandes/' + d.ref + '/rdv', { method: 'PATCH', body: JSON.stringify(Object.fromEntries(new FormData(f))) }); maj(courant); compta = null; fiche(); toast('Fourchette mise à jour'); }
+                    try { courant = await api('/api/admin/demandes/' + d.ref + '/rdv', { method: 'PATCH', body: JSON.stringify(Object.fromEntries(new FormData(f))) }); maj(courant); compta = null; fiche(); toast('Prix annoncé mis à jour'); }
+                    catch (err) { toast(err.message); }
+                };
+                return;
+            }
+            if (a === 'lieu') {   // adresse du rendez-vous corrigée au téléphone
+                const z = $('#rdvLieu'), html = z.innerHTML;
+                z.innerHTML = `<form class="kv-form rdv-fourch" style="flex:1"><input class="in" name="lieu" value="${esc(lieuRdv(d, r))}" placeholder="N°, rue, code postal, ville" autocomplete="off" style="flex:1;min-width:220px"> <button class="btn btn-s btn-p">OK</button><button type="button" class="btn btn-s" id="rdvLieuX">Annuler</button></form>`;
+                const f = z.querySelector('form'); f.lieu.focus(); f.lieu.select();
+                $('#rdvLieuX').onclick = () => { z.innerHTML = html; lierRdv(d); };
+                f.onsubmit = async e => {
+                    e.preventDefault();
+                    const lieu = f.lieu.value.trim(); if (lieu.length < 4) return toast('Indiquez l\'adresse du rendez-vous');
+                    try { courant = await api('/api/admin/demandes/' + d.ref + '/rdv', { method: 'PATCH', body: JSON.stringify({ lieu }) }); maj(courant); fiche(); toast('Adresse du rendez-vous modifiée'); }
                     catch (err) { toast(err.message); }
                 };
                 return;
@@ -4117,65 +4174,71 @@ a.lbc-badge { text-decoration: none; }
         if (location.hash === '#rdv') { history.replaceState(history.state, '', location.pathname); if (!$('#rdvF')) ouvrirForm(); bloc.scrollIntoView({ block: 'start' }); $('#rdvF [name=date]').focus(); }
     }
 
-    // ---------------- Calendrier hebdomadaire (lundi → samedi, 8 h → 19 h) : flèches ou glisser pour changer de semaine
-    const CAL_H0 = 10, CAL_H1 = 19, CAL_PX = 46; // lignes 10 h → 18 h ; avant/après : posé sur la première/dernière ligne, heure réelle affichée
+    // ---------------- Semaine de rendez-vous : flèches ou glisser sur l'en-tête pour changer de semaine
     const lundiDe = iso => ajoutJours(iso, -((new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7));
     const minutesDe = h => { const [a, b] = String(h || '09:00').split(':').map(Number); return a * 60 + (b || 0); };
     const heureDe = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    // rdvs : [{ date, heure, duree, titre, sous, ref, km, classe }] · annot : badge affiché sur chaque RDV (ex. distance)
-    // Position des rendez-vous d'un jour : bornés à 10 h – 18 h (heure réelle gardée dans le libellé),
-    // côte à côte quand ils se chevauchent (ex. 19 h et 20 h tous deux posés sur la ligne de 18 h).
-    function placerCal(L) {
-        const P = L.map(r => {
-            const dur = Math.max(30, Number(r.duree) || 45);
-            const m0 = Math.min(Math.max(CAL_H0 * 60, minutesDe(r.heure)), (CAL_H1 - 1) * 60);
-            return { r, m0, dur: Math.min(dur, CAL_H1 * 60 - m0), voie: 0, voies: 1 };
-        }).sort((a, b) => a.m0 - b.m0 || minutesDe(a.r.heure) - minutesDe(b.r.heure));
-        let groupe = [], fin = -1;
-        const clore = () => { const n = Math.max(1, ...groupe.map(g => g.voie + 1)); groupe.forEach(g => g.voies = n); groupe = []; };
-        for (const p of P) {
-            if (p.m0 >= fin) { clore(); fin = -1; }
-            const prises = new Set(groupe.filter(g => g.m0 + Math.max(g.dur, 24 / CAL_PX * 60) > p.m0).map(g => g.voie));
-            while (prises.has(p.voie)) p.voie++;
-            groupe.push(p); fin = Math.max(fin, p.m0 + Math.max(p.dur, 24 / CAL_PX * 60));
-        }
-        clore();
-        return P;
+    // Semaine en colonnes (16/12/2026) : les 7 jours côte à côte, rendez-vous empilés par heure, sans grille horaire.
+    // Jour vide : grand « + » ; jour avec rendez-vous : « + » en haut (caler avant) et « + » en bas (caler après).
+    // rdvs : [{ date, heure, duree, ref, titre, client, lieu, prix, km, classe, tel, iti }]
+    const quart = (m, haut) => (haut ? Math.ceil(m / 15) : Math.floor(m / 15)) * 15;
+    function heuresPlus(L) {
+        if (!L.length) return { vide: '14:00' };
+        const debuts = L.map(r => minutesDe(r.heure)), fins = L.map(r => minutesDe(r.heure) + (Number(r.duree) || 45));
+        return { avant: heureDe(Math.max(8 * 60, quart(Math.min(...debuts) - 45 - 90))), apres: heureDe(Math.min(20 * 60, quart(Math.max(...fins) + 90, true))) };
     }
-    function calSemaine({ lundi, rdvs, titre, legende }) {
+    function calSemaine({ lundi, rdvs, titre, legende, plus = true }) {
         const auj = jourIso(), jours = Array.from({ length: 7 }, (_, i) => ajoutJours(lundi, i));
-        const dim = ajoutJours(lundi, 6), f = iso => new Date(iso + 'T12:00:00Z');
-        const libelle = `${f(lundi).getUTCDate()} ${f(lundi).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }) !== f(dim).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }) ? f(lundi).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }) + ' ' : ''}– ${f(dim).getUTCDate()} ${f(dim).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' })}${f(dim).getUTCFullYear() !== new Date().getFullYear() ? ' ' + f(dim).getUTCFullYear() : ''}`;
-        const heures = Array.from({ length: CAL_H1 - CAL_H0 }, (_, i) => CAL_H0 + i);
+        const dim = ajoutJours(lundi, 6), f = iso => new Date(iso + 'T12:00:00Z'), mois = iso => f(iso).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' });
+        const libelle = `${f(lundi).getUTCDate()} ${mois(lundi) !== mois(dim) ? mois(lundi) + ' ' : ''}– ${f(dim).getUTCDate()} ${mois(dim)}${f(dim).getUTCFullYear() !== new Date().getFullYear() ? ' ' + f(dim).getUTCFullYear() : ''}`;
+        const hFin = r => heureDe(minutesDe(r.heure) + (Number(r.duree) || 45)).replace(':', ' h ').replace(/ h 00$/, ' h');
+        const hL = t => String(t || '').replace(':', ' h ').replace(/ h 00$/, ' h');
+        const bPlus = (j, h, pos) => `<button type="button" class="sj-plus${pos === 'vide' ? ' vide' : ''}" data-sj-plus="${j}|${h}|${pos}" title="Ajouter un rendez-vous${pos === 'avant' ? ' avant' : pos === 'apres' ? ' après' : ''}"><i>+</i>${pos === 'avant' ? 'Avant' : pos === 'apres' ? 'Après' : 'Ajouter un rendez-vous'}</button>`;
+        const carte = r => `<div class="sj-rdv ${r.classe || ''}" data-cal-rdv="${esc(r.ref || '')}" data-date="${r.date}" data-heure="${esc(r.heure)}">
+                <span class="sj-h">${hL(r.heure)} <small>→ ${hFin(r)}</small></span>
+                <span class="sj-v">${esc(r.titre || 'Véhicule')}</span>
+                ${r.client ? `<span class="sj-c">${esc(r.client)}</span>` : ''}
+                ${r.lieu ? `<span class="sj-l">📍 ${esc(r.lieu)}</span>` : ''}
+                ${r.prix ? `<span class="sj-p num">${esc(r.prix)}</span>` : ''}
+                ${r.etat ? `<span class="sj-c">${esc(r.etat)}</span>` : ''}
+                ${r.km != null ? `<em>${r.km} km</em>` : ''}
+                ${r.tel || r.iti ? `<span class="sj-a">${r.tel ? `<a class="btn btn-s btn-g" href="tel:+${esc(r.tel)}" aria-label="Appeler">📞</a>` : ''}${r.iti ? `<a class="btn btn-s" href="${r.iti}" target="_blank" rel="noopener" aria-label="Itinéraire">🧭</a>` : ''}</span>` : ''}
+            </div>`;
         return `<div class="cal" data-lundi="${lundi}">
             <div class="cal-tete"><button type="button" class="btn btn-s" data-cal="-1" aria-label="Semaine précédente">‹</button><b>${titre ? esc(titre) + ' · ' : ''}Semaine du ${libelle}</b><button type="button" class="btn btn-s" data-cal="1" aria-label="Semaine suivante">›</button>${lundi !== lundiDe(auj) ? '<button type="button" class="btn btn-s btn-ghost" data-cal="0">Aujourd\'hui</button>' : ''}</div>
             ${legende ? `<p class="cal-leg">${legende}</p>` : ''}
-            <div class="cal-grille" style="--h:${CAL_PX}px">
-                <div class="cal-heures"><div class="cal-ent"></div>${heures.map(h => `<div class="cal-h">${h} h</div>`).join('')}</div>
-                ${jours.map(j => { const L = rdvs.filter(r => r.date === j); const d = f(j);
-                    return `<div class="cal-jour${j === auj ? ' cal-auj' : ''}${j < auj ? ' passe' : ''}" data-cal-jour="${j}">
-                        <div class="cal-ent" data-plj="${j}"><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>${d.getUTCDate()}</b>${L.length ? `<i>${L.length}</i>` : ''}</div>
-                        <div class="cal-col">${heures.map(h => `<div class="cal-case" data-cal-slot="${j}T${String(h).padStart(2, '0')}:00"></div>`).join('')}
-                        ${placerCal(L).map(({ r, m0, dur, voie, voies }) => { return `<div class="cal-rdv ${r.classe || ''}" data-cal-rdv="${esc(r.ref || '')}" data-date="${r.date}" data-heure="${esc(r.heure)}" data-duree="${dur}" style="top:${(m0 - CAL_H0 * 60) / 60 * CAL_PX}px;height:${Math.max(24, dur / 60 * CAL_PX - 2)}px;left:calc(${voie / voies * 100}% + 2px);right:auto;width:calc(${100 / voies}% - 4px)"><b>${esc(r.heure)} ${esc(r.titre || '')}</b><span>${esc(r.sous || '')}</span>${r.km != null ? `<em>${r.km} km</em>` : ''}</div>`; }).join('')}
-                        </div></div>`; }).join('')}
+            <div class="sj">${jours.map(j => {
+                const L = rdvs.filter(r => r.date === j).sort((a, b) => minutesDe(a.heure) - minutesDe(b.heure)), d = f(j), H = heuresPlus(L.filter(r => !/fini|cal-choix/.test(r.classe || '')));
+                const ok = plus && j >= auj;
+                return `<div class="sj-jour${j === auj ? ' auj' : ''}${j < auj ? ' passe' : ''}" data-cal-jour="${j}">
+                    <div class="sj-ent"><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>${d.getUTCDate()}</b>${L.length ? `<span>${L.length} RDV</span>` : ''}</div>
+                    <div class="sj-corps" data-sj-corps="${ok ? `${j}|${H.apres || H.vide}|${H.apres ? 'apres' : 'vide'}` : ''}">
+                        ${ok && L.length && H.avant ? bPlus(j, H.avant, 'avant') : ''}
+                        ${L.map(carte).join('')}
+                        ${ok ? (L.length ? (H.apres ? bPlus(j, H.apres, 'apres') : bPlus(j, '14:00', 'apres')) : bPlus(j, H.vide, 'vide')) : ''}
+                    </div></div>`; }).join('')}
             </div></div>`;
     }
-    // Branche flèches, glisser latéral, touche sur une case vide (créneau) ou sur un rendez-vous.
+    // Branche flèches, glisser latéral (sur l'en-tête), « + » ou zone vide d'un jour (onSlot(jour, heure, position)), carte d'un rendez-vous.
     function lierCal(root, { onSemaine, onSlot, onRdv }) {
         const cal = root.querySelector('.cal'); if (!cal) return;
         const lundi = cal.dataset.lundi;
         cal.querySelectorAll('[data-cal]').forEach(b => b.onclick = () => onSemaine(b.dataset.cal === '0' ? lundiDe(jourIso()) : ajoutJours(lundi, 7 * Number(b.dataset.cal))));
-        let x0 = null, y0 = null;
-        cal.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-        cal.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) onSemaine(ajoutJours(lundi, dx < 0 ? 7 : -7)); }, { passive: true });
-        if (onSlot) cal.querySelectorAll('[data-cal-slot]').forEach(c => c.onclick = () => { const [d, h] = c.dataset.calSlot.split('T'); onSlot(d, h); });
+        const tete = cal.querySelector('.cal-tete'); let x0 = null, y0 = null;
+        tete.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        tete.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) onSemaine(ajoutJours(lundi, dx < 0 ? 7 : -7)); }, { passive: true });
+        cal.querySelectorAll('.sj-rdv a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
         if (onRdv) cal.querySelectorAll('[data-cal-rdv]').forEach(c => c.onclick = e => { e.stopPropagation(); onRdv(c.dataset.calRdv, c.dataset); });
-        // Semaine en cours : on fait défiler jusqu'au premier rendez-vous (ou 9 h)
-        const prem = cal.querySelector('.cal-rdv'); const g = cal.querySelector('.cal-grille'); if (g && prem) g.scrollTop = Math.max(0, parseFloat(prem.style.top) - 20);
+        if (onSlot) {
+            cal.querySelectorAll('[data-sj-plus]').forEach(b => b.onclick = e => { e.stopPropagation(); const [j, h, p] = b.dataset.sjPlus.split('|'); onSlot(j, h, p); });
+            cal.querySelectorAll('[data-sj-corps]').forEach(c => c.onclick = e => { if (!c.dataset.sjCorps || e.target.closest('.sj-rdv, .sj-plus')) return; const [j, h, p] = c.dataset.sjCorps.split('|'); onSlot(j, h, p); });
+        }
+        // Semaine en cours sur téléphone : on fait défiler jusqu'à aujourd'hui
+        const a = cal.querySelector('.sj-jour.auj'), g = cal.querySelector('.sj'); if (a && g && g.scrollWidth > g.clientWidth) g.scrollLeft = a.offsetLeft;
     }
 
     // ---------------- Carte de France : rendez-vous prévus + voitures achetées à récupérer, binômes possibles
-    let leafletPrete = null, carteMap = null;
+    let leafletPrete = null;
     setTimeout(() => chargerLeaflet().catch(() => {}), 1500);
     function chargerLeaflet() {
         if (leafletPrete) return leafletPrete;
@@ -4188,59 +4251,49 @@ a.lbc-badge { text-decoration: none; }
     const phraseBinome = b => b.type === 'rdv'
         ? `Récupérable à deux lors du RDV du ${jourCourt(b.date)} ${String(b.heure).replace(':', 'h')} à ${esc(b.ville)} (${b.km} km) : un technicien fait le rendez-vous, l'autre ramène cette voiture.`
         : `Même tournée possible avec ${esc(b.libelle)} laissée à ${esc(b.lieu)} (${b.km} km) : deux techniciens, un seul aller en train.`;
-    let carteData = null, carteDepuis = 0, carteRendue = '';
+    // Voitures achetées laissées sur place (16/12/2026 : sans carte) : liste sous la semaine, seulement s'il y en a.
+    let carteData = null, carteDepuis = 0;
     async function rendreCarte(force) {
         const corps = $('#carteCorps'); if (!corps) return;
         if (force || !carteData || Date.now() - carteDepuis > 2 * 60e3) {
-            if (!carteData) corps.innerHTML = '<p class="sub"><span class="spin"></span> Chargement de la carte…</p>';
-            try { [carteData] = await Promise.all([api('/api/admin/carte'), chargerLeaflet()]); carteDepuis = Date.now(); } catch (e) { corps.innerHTML = `<p class="notice">${esc(e.message)}</p>`; return; }
-        } else { try { await chargerLeaflet(); } catch (e) { corps.innerHTML = `<p class="notice">${esc(e.message)}</p>`; return; } }
-        const C = carteData, cle = C.calcule_le + '|' + C.rdvs.length + '|' + C.recuperer.length;
-        $('#carteInfo').textContent = `${C.recuperer.length} voiture${C.recuperer.length > 1 ? 's' : ''} à récupérer · ${C.rdvs.length} RDV à venir`;
+            try { carteData = await api('/api/admin/carte'); carteDepuis = Date.now(); } catch (e) { return; }
+        }
+        const C = carteData, sans = C.sans_emplacement || [];
+        $('#plCarteSec').hidden = !C.recuperer.length && !sans.length;
+        $('#carteInfo').textContent = C.recuperer.length ? `${C.recuperer.length} voiture${C.recuperer.length > 1 ? 's' : ''}` : '';
         corps.innerHTML = `
             ${C.recuperer.length ? `<div class="rec-liste">${C.recuperer.map(v => `<div class="rec" data-rec="${esc(v.id)}">
                 <div class="rec-t"><b>${esc(v.libelle)}${v.plaque ? ' · ' + esc(v.plaque) : ''}</b><span>${v.km_depart != null ? v.km_depart + ' km du départ' : ''}${v.depuis ? ' · laissée le ' + date(v.depuis, false) : ''}</span></div>
                 <div class="rec-l">📍 ${esc(v.lieu)}${v.note ? `<br><small>${esc(v.note)}</small>` : ''}</div>
-                ${v.binomes.length ? `<ul class="rec-b">${v.binomes.slice(0, 3).map(b => `<li class="${b.type}">${phraseBinome(b)}</li>`).join('')}</ul>` : `<p class="rec-b vide">Aucun rendez-vous ni autre voiture à moins de ${C.binome_km} km pour l'instant : aller dédié à prévoir.</p>`}
-                <div class="rec-a"><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}" target="_blank" rel="noopener">Itinéraire</a><button type="button" class="btn btn-s" data-rec-voir="${esc(v.id)}">Voir sur la carte</button><button type="button" class="btn btn-s" data-rec-fiche="${esc(v.id)}">Fiche</button><button type="button" class="btn btn-s btn-g" data-rec-ok="${esc(v.id)}">Récupérée</button></div>
-            </div>`).join('')}</div>` : '<p class="vide">Aucune voiture laissée sur place avec un emplacement enregistré.</p>'}
-            ${(C.sans_emplacement || []).length ? `<details class="rec-sans"><summary>${C.sans_emplacement.length} voiture${C.sans_emplacement.length > 1 ? 's' : ''} achetée${C.sans_emplacement.length > 1 ? 's' : ''} sans emplacement enregistré</summary>
-                <p class="sub">Si l'une d'elles est restée sur place, ouvrez sa fiche et enregistrez où elle est garée (position actuelle ou adresse) : elle apparaîtra ici et sur la carte.</p>
-                <div class="rec-liste">${C.sans_emplacement.map(v => `<div class="rec sans"><div class="rec-t"><b>${esc(v.libelle)}${v.plaque ? ' · ' + esc(v.plaque) : ''}</b><span>${v.date_achat ? 'achetée le ' + date(v.date_achat, false) : ''}</span></div><div class="rec-a"><button type="button" class="btn btn-s" data-rec-fiche="${esc(v.id)}">Enregistrer où elle est garée</button></div></div>`).join('')}</div></details>` : ''}`;
-        if (carteRendue !== cle || !carteMap) {
-            if (carteMap) { carteMap.remove(); carteMap = null; }
-            carteMap = L.map('carteMap', { zoomControl: true, attributionControl: true });
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(carteMap);
-            const pts = []; carteMarqueurs = {};
-            if (C.depart) { L.circleMarker([C.depart.lat, C.depart.lon], { radius: 7, color: '#0D2541', fillColor: '#0D2541', fillOpacity: 1 }).addTo(carteMap).bindPopup(`<b>Départ</b><br>${esc(C.depart.nom)}`); pts.push([C.depart.lat, C.depart.lon]); }
-            C.rdvs.forEach(m => { const k = L.circleMarker([m.lat, m.lon], { radius: 8, color: '#2453A6', fillColor: '#5B8DEF', fillOpacity: .9, weight: 2 }).addTo(carteMap).bindPopup(`<b>RDV ${libJour(m.date)} ${esc(m.heure)}</b><br>${esc(m.vehicule)}<br>${esc(m.client)} · ${esc(m.ville)}<br><a href="#" data-pop-ref="${esc(m.ref)}">Ouvrir la fiche</a>`); carteMarqueurs['r' + m.ref] = k; pts.push([m.lat, m.lon]); });
-            C.recuperer.forEach(v => { const k = L.circleMarker([v.lat, v.lon], { radius: 9, color: '#9A3A2B', fillColor: '#E25D4A', fillOpacity: .95, weight: 2 }).addTo(carteMap).bindPopup(`<b>À récupérer : ${esc(v.libelle)}</b><br>${esc(v.lieu)}${v.binomes.length ? `<br><small>${v.binomes.length} binôme${v.binomes.length > 1 ? 's' : ''} possible${v.binomes.length > 1 ? 's' : ''}</small>` : ''}`); carteMarqueurs['v' + v.id] = k; pts.push([v.lat, v.lon]);
-                v.binomes.forEach(b => { const cible = b.type === 'rdv' ? C.rdvs.find(m => m.ref === b.ref) : C.recuperer.find(w => w.id === b.id); if (cible) L.polyline([[v.lat, v.lon], [cible.lat, cible.lon]], { color: b.type === 'rdv' ? '#2453A6' : '#9A3A2B', weight: 2, dashArray: '5 6', opacity: .55 }).addTo(carteMap); }); });
-            if (pts.length > 1) carteMap.fitBounds(pts, { padding: [24, 24], maxZoom: 11 }); else if (pts.length) carteMap.setView(pts[0], 10); else carteMap.setView([46.6, 2.4], 6);
-            carteMap.on('popupopen', e => { const a = e.popup.getElement().querySelector('[data-pop-ref]'); if (a) a.onclick = ev => { ev.preventDefault(); ouvrir(a.dataset.popRef); }; });
-            carteRendue = cle;
-        }
-        setTimeout(() => carteMap && carteMap.invalidateSize(), 150);
-        corps.querySelectorAll('[data-rec-voir]').forEach(b => b.onclick = () => { const k = carteMarqueurs['v' + b.dataset.recVoir]; if (k) { carteMap.setView(k.getLatLng(), 12); k.openPopup(); $('#carteMap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+                ${v.binomes.length ? `<ul class="rec-b">${v.binomes.slice(0, 3).map(b => `<li class="${b.type}">${phraseBinome(b)}</li>`).join('')}</ul>` : ''}
+                <div class="rec-a"><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}" target="_blank" rel="noopener">Itinéraire</a><button type="button" class="btn btn-s" data-rec-fiche="${esc(v.id)}">Fiche</button><button type="button" class="btn btn-s btn-g" data-rec-ok="${esc(v.id)}">Récupérée</button></div>
+            </div>`).join('')}</div>` : ''}
+            ${sans.length ? `<details class="rec-sans"><summary>${sans.length} voiture${sans.length > 1 ? 's' : ''} achetée${sans.length > 1 ? 's' : ''} sans emplacement enregistré</summary>
+                <p class="sub">Si l'une d'elles est restée sur place, ouvrez sa fiche et enregistrez où elle est garée : elle apparaîtra dans cette liste.</p>
+                <div class="rec-liste">${sans.map(v => `<div class="rec sans"><div class="rec-t"><b>${esc(v.libelle)}${v.plaque ? ' · ' + esc(v.plaque) : ''}</b><span>${v.date_achat ? 'achetée le ' + date(v.date_achat, false) : ''}</span></div><div class="rec-a"><button type="button" class="btn btn-s" data-rec-fiche="${esc(v.id)}">Enregistrer où elle est garée</button></div></div>`).join('')}</div></details>` : ''}`;
         corps.querySelectorAll('[data-rec-fiche]').forEach(b => b.onclick = () => afficherVehicule(b.dataset.recFiche));
         corps.querySelectorAll('[data-rec-ok]').forEach(b => b.onclick = async () => {
-            if (await demander({ titre: 'Voiture récupérée ?', texte: 'Elle quitte la liste des voitures à récupérer et la carte.', boutons: [['ok', 'Oui, récupérée', 'btn-p'], ['', 'Annuler']] }) !== 'ok') return;
+            if (await demander({ titre: 'Voiture récupérée ?', texte: 'Elle quitte la liste des voitures à récupérer.', boutons: [['ok', 'Oui, récupérée', 'btn-p'], ['', 'Annuler']] }) !== 'ok') return;
             try { await api('/api/admin/compta/vehicules/' + b.dataset.recOk, { method: 'PATCH', body: JSON.stringify({ emplacement_recuperee: true }) }); compta = null; toast('Voiture marquée récupérée'); rendreCarte(true); } catch (e) { toast(e.message); }
         });
     }
-    let carteMarqueurs = {};
 
-    // Onglet Planning
+    // Onglet Planning (16/12/2026) : la semaine en 7 colonnes (plus de carte ni de liste « à venir »).
+    // « + » sur un jour : choisir la demande, puis l'assistant de rendez-vous s'ouvre avec ce jour et l'heure proposée.
     let plLundi = null;
     async function vuePlanning() {
         const auj = jourIso();
         const tous = demandes.filter(d => rdvDe(d) && rdvDe(d).date);
         const prevus = tous.filter(d => rdvDe(d).statut === 'prevu');
-        // Calendrier de la semaine (façon agenda) : rendez-vous prévus et faits, glisser pour changer de semaine
         if (!plLundi) plLundi = lundiDe(auj);
-        const enSemaine = tous.filter(d => rdvDe(d).date >= plLundi && rdvDe(d).date <= ajoutJours(plLundi, 6));
-        $('#plBande').innerHTML = calSemaine({ lundi: plLundi, rdvs: enSemaine.map(d => { const r = rdvDe(d), x = d.data || {}; return { date: r.date, heure: r.heure, duree: r.duree, ref: d.ref, titre: (x.vehicule || 'Véhicule').split(' ').slice(0, 2).join(' '), sous: (r.lieu || x.ville || x.code_postal || '').replace(/^.*?(\d{5})\s*/, '$1 ').slice(0, 28) + (r.avec ? ' · ' + (AVEC[r.avec] || '').split(' ')[0] : ''), classe: r.statut !== 'prevu' ? 'fini' : d.statut === 'achetee' ? 'achete' : '' }; }) });
-        lierCal($('#plBande'), { onSemaine: l => { plLundi = l; plJour = null; vuePlanning(); }, onRdv: ref => ouvrir(ref) });
+        const enSemaine = tous.filter(d => rdvDe(d).date >= plLundi && rdvDe(d).date <= ajoutJours(plLundi, 6) && rdvDe(d).statut !== 'annule');
+        $('#plBande').innerHTML = calSemaine({ lundi: plLundi, rdvs: enSemaine.map(d => { const r = rdvDe(d), x = d.data || {}, fini = r.statut !== 'prevu';
+            return { date: r.date, heure: r.heure, duree: r.duree, ref: d.ref, titre: [x.vehicule || 'Véhicule', x.annee].filter(Boolean).join(' '),
+                client: [x.prenom, x.nom].filter(Boolean).join(' '), lieu: lieuRdv(d, r) || 'Lieu à préciser', prix: fourchetteRdv(r),
+                etat: fini ? (d.statut === 'achetee' ? 'Fait · achetée' : 'Fait · pas d\'achat') : r.date < auj ? 'Passé : compte rendu à faire' : '',
+                classe: fini ? (d.statut === 'achetee' ? 'achete' : 'fini') : r.date < auj ? 'retard' : '',
+                tel: fini || !x.telephone ? '' : x.telephone_intl || x.telephone.replace(/\D/g, '').replace(/^0/, '33'), iti: fini ? '' : itineraire(d, r) }; }) });
+        lierCal($('#plBande'), { onSemaine: l => { plLundi = l; vuePlanning(); }, onRdv: ref => ouvrir(ref), onSlot: (j, h, p) => choisirDemandeRdv(j, h, p) });
         rendreCarte(false);
         const semaine = prevus.filter(d => rdvDe(d).date >= auj && rdvDe(d).date <= ajoutJours(auj, 6));
         const retard = prevus.filter(d => rdvDe(d).date < auj);
@@ -4251,31 +4304,52 @@ a.lbc-badge { text-decoration: none; }
             [retard.length, 'passés sans compte rendu', retard.length ? 'alerte' : ''], [eur(valeur), 'de rachats prévus'],
             [mois.length ? `${achats}/${mois.length}` : '—', 'achats / RDV faits ce mois']
         ].map(([v, l, c]) => `<div class="kpi ${c || ''}"><b class="num">${v}</b><span>${l}</span></div>`).join('');
-        $('#plVues').innerHTML = [['avenir', 'À venir', prevus.filter(d => rdvDe(d).date >= auj).length], ['retard', 'Sans compte rendu', retard.length], ['passes', 'Historique', tous.filter(d => rdvDe(d).statut !== 'prevu').length]]
+        // Sous la semaine : seulement les rendez-vous passés sans compte rendu et l'historique, à la demande.
+        $('#plVues').innerHTML = [['retard', 'Sans compte rendu', retard.length], ['passes', 'Historique', tous.filter(d => rdvDe(d).statut !== 'prevu').length]]
             .map(([k, l, n]) => `<button class="seg${plVue === k ? ' on' : ''}${k === 'retard' && n ? ' urgent' : ''}" data-plv="${k}">${l}<b class="num">${n}</b></button>`).join('');
-        let L = plVue === 'avenir' ? prevus.filter(d => rdvDe(d).date >= auj) : plVue === 'retard' ? retard : tous.filter(d => rdvDe(d).statut !== 'prevu');
-        if (plJour) L = prevus.filter(d => rdvDe(d).date === plJour);
+        let L = plVue === 'retard' ? retard : plVue === 'passes' ? tous.filter(d => rdvDe(d).statut !== 'prevu') : [];
         const tri = (p, q) => (rdvDe(p).date + rdvDe(p).heure).localeCompare(rdvDe(q).date + rdvDe(q).heure);
-        L.sort(plVue === 'passes' && !plJour ? (p, q) => tri(q, p) : tri);
+        L.sort(plVue === 'passes' ? (p, q) => tri(q, p) : tri);
         const groupes = new Map(); L.forEach(d => { const k = rdvDe(d).date; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(d); });
-        $('#plListe').innerHTML = L.length ? [...groupes].map(([j, ds]) => `<div class="pl-groupe"><div class="pl-jour${j === auj ? ' auj' : ''}">${libJour(j)}<span>${ds.length} RDV</span></div>${ds.map(d => {
-            const r = rdvDe(d), x = d.data || {}, tel = x.telephone_intl || (x.telephone || '').replace(/\D/g, '').replace(/^0/, '33');
+        $('#plListe').innerHTML = !L.length ? (plVue === 'retard' ? '<div class="empty">Tous les rendez-vous passés ont un compte rendu.</div>' : plVue === 'passes' ? '<div class="empty">Aucun rendez-vous terminé pour l\'instant.</div>' : '')
+            : [...groupes].map(([j, ds]) => `<div class="pl-groupe"><div class="pl-jour">${libJour(j)}<span>${ds.length} RDV</span></div>${ds.map(d => {
+            const r = rdvDe(d), x = d.data || {};
             return `<div class="pl-rdv${r.statut !== 'prevu' ? ' fini' : ''}${r.statut === 'prevu' && r.date < auj ? ' retard' : ''}" data-plref="${esc(d.ref)}">
                 <div class="pl-h"><b>${r.heure}</b><span>${r.duree || 45} min</span></div>
                 <div class="pl-c"><b>${badgeUtil(x, d.suivi)}${esc(x.vehicule || 'Véhicule')} ${esc(x.annee || '')}</b>
-                    <span>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Vendeur')} · ${AVEC[r.avec] || ''}</span>
-                    <span class="pl-lieu">📍 ${esc(r.lieu || [x.code_postal, x.ville].filter(Boolean).join(' ') || 'Lieu à préciser')}</span>
+                    <span>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Vendeur')}</span>
+                    <span class="pl-lieu">📍 ${esc(lieuRdv(d, r) || 'Lieu à préciser')}</span>
                     ${r.statut !== 'prevu' ? `<span class="pill ${r.statut === 'fait' && d.statut === 'achetee' ? 'st-achetee' : r.statut === 'fait' ? 'st-contactee' : 'st-sans_suite'}">${r.statut === 'fait' ? (d.statut === 'achetee' ? 'Fait · achetée' : 'Fait · pas d\'achat') : 'Annulé'}</span>` : ''}</div>
-                <div class="pl-p">${fourchetteRdv(r) ? `<b class="num">${fourchetteRdv(r)}</b>` : ''}${r.statut === 'prevu' ? `<div class="pl-a">${x.telephone ? `<a class="btn btn-s btn-g" href="tel:+${esc(tel)}" aria-label="Appeler">📞</a>` : ''}<a class="btn btn-s" href="${itineraire(d, r)}" target="_blank" rel="noopener" aria-label="Itinéraire">🧭</a></div>` : ''}</div>
-            </div>`; }).join('')}</div>`).join('')
-            : `<div class="empty">${plJour ? 'Aucun rendez-vous ce jour-là.' : plVue === 'retard' ? 'Tous les rendez-vous passés ont un compte rendu.' : plVue === 'passes' ? 'Aucun rendez-vous terminé pour l\'instant.' : 'Aucun rendez-vous prévu. Fixez-en un depuis la fiche d\'une demande, après l\'appel.'}</div>`;
+                <div class="pl-p">${fourchetteRdv(r) ? `<b class="num">${fourchetteRdv(r)}</b>` : ''}</div>
+            </div>`; }).join('')}</div>`).join('');
         if (!calUrl) { try { calUrl = await api('/api/admin/calendrier'); } catch (e) { calUrl = {}; } }
         $('#plCal').hidden = !calUrl.url;
         if (calUrl.url) $('#plCal').href = calUrl.url;
     }
-    $('#plBande').addEventListener('click', e => { const b = e.target.closest('[data-plj]'); if (b) { plJour = plJour === b.dataset.plj ? null : b.dataset.plj; vuePlanning(); } });
-    $('#carteMaj').onclick = () => rendreCarte(true);
-    $('#plVues').addEventListener('click', e => { const b = e.target.closest('[data-plv]'); if (b) { plVue = b.dataset.plv; plJour = null; vuePlanning(); } });
+    // « + » d'un jour : quelle demande ? (recherche par nom, véhicule, téléphone, ville ou référence)
+    function choisirDemandeRdv(jour, heure, pos) {
+        const fermerC = () => { $('#crModal').hidden = true; document.body.classList.remove('modal-ouvert'); };
+        const quand = `${libJour(jour)}${pos === 'avant' ? ', avant le premier rendez-vous' : pos === 'apres' ? ', après le dernier rendez-vous' : ''} · vers ${heure.replace(':', ' h ').replace(/ h 00$/, ' h')}`;
+        const candidates = demandes.filter(d => ACTIFS.includes(d.statut) && !(d.suivi || {}).archivee && !rdvPrevu(d))
+            .sort((p, q) => (q.statut === 'offre') - (p.statut === 'offre') || String((q.suivi || {}).maj || q.created_at).localeCompare(String((p.suivi || {}).maj || p.created_at)));
+        $('#crIn').innerHTML = `<div class="cr-tete"><h3>Nouveau rendez-vous</h3><button class="close" type="button" id="cdX" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
+            <p class="sub">${esc(quand)} : choisissez la demande.</p>
+            <input class="in" id="cdQ" type="search" placeholder="Nom, véhicule, téléphone, ville…" autocomplete="off">
+            <div class="rec-liste" id="cdL" style="margin-top:10px;max-height:55vh;overflow:auto"></div>`;
+        $('#crModal').hidden = false; document.body.classList.add('modal-ouvert');
+        $('#cdX').onclick = fermerC; $('#crModal').onclick = e => { if (e.target.id === 'crModal') fermerC(); };
+        const montrer = () => {
+            const q = sansAccent($('#cdQ').value).replace(/\s+/g, ' ').trim();
+            const L = candidates.filter(d => { if (!q) return true; const x = d.data || {}; return sansAccent([x.prenom, x.nom, x.vehicule, x.annee, x.telephone, x.ville, x.code_postal, d.ref].join(' ')).includes(q) || (x.telephone || '').replace(/\D/g, '').includes(q.replace(/\D/g, '') || '§'); }).slice(0, 40);
+            $('#cdL').innerHTML = L.length ? L.map(d => { const x = d.data || {}, s = d.suivi || {}, pr = s.offre_min && s.offre && Number(s.offre_min) !== Number(s.offre) ? `${eur(s.offre_min)} – ${eur(s.offre)}` : s.offre ? eur(s.offre) : '';
+                return `<div class="rec pl-rdv" data-cd="${esc(d.ref)}"><div class="rec-t"><b>${esc([x.vehicule || 'Véhicule', x.annee].filter(Boolean).join(' '))}</b><span>${esc(({ nouvelle: 'Nouvelle', contactee: 'Contactée', offre: 'Offre faite', rdv: 'Rendez-vous' })[d.statut] || d.statut)}${pr ? ' · ' + pr : ''}</span></div><div class="rec-l">${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Vendeur')}${x.telephone ? ' · ' + esc(x.telephone) : ''} · 📍 ${esc([x.code_postal, x.ville].filter(Boolean).join(' ') || '—')}</div></div>`; }).join('')
+                : '<p class="vide">Aucune demande en cours ne correspond.</p>';
+            $('#cdL').querySelectorAll('[data-cd]').forEach(c => c.onclick = () => { const d = demandes.find(z => z.ref === c.dataset.cd); if (!d) return;
+                $('#crModal').hidden = true; planifierRdv(d, { date: jour, heure, explic: `Calé ${esc(quand.toLowerCase().replace(/^./, m => m))} depuis le planning. Ajustez l'heure avec le client si besoin.` }); });
+        };
+        $('#cdQ').oninput = montrer; montrer(); setTimeout(() => $('#cdQ').focus(), 50);
+    }
+    $('#plVues').addEventListener('click', e => { const b = e.target.closest('[data-plv]'); if (b) { plVue = plVue === b.dataset.plv ? '' : b.dataset.plv; vuePlanning(); } });
     $('#plListe').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('[data-plref]'); if (c) ouvrir(c.dataset.plref); });
 
     // ---------------- Note de frais : photo ou PDF → lecture automatique (TTC, HT, TVA, date, fournisseur) → rattachement
@@ -5319,16 +5393,19 @@ a.lbc-badge { text-decoration: none; }
         const x = d.data || {}, f = fourchette(d), pm = prixMax(d), avant = estEnvoyees(d);
         const brut = String(x.vehicule || nomVeh(x) || '').trim(), veh = brut.length > 30 ? brut.slice(0, 30).replace(/\s+\S*$/, '') : brut;
         const eurS = v => Math.round(v).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' €';
-        const smsDe = (a, b) => propreSMS(`Bonjour,\nsuite à notre échange, notre estimation pour ${veh ? 'votre ' + veh : 'votre voiture'} : entre ${eurS(a)} et ${eurS(b)}, prix définitif après inspection par notre technicien.\nPour en parler, rappelez votre conseiller LUNICAR au ${TEL_CONSEILLER}.`);
+        const smsDe = (a, b) => propreSMS(`Bonjour,\nsuite à notre échange, notre estimation pour ${veh ? 'votre ' + veh : 'votre voiture'} : ${a === b ? `${eurS(a)}, prix confirmé après inspection par notre technicien.` : `entre ${eurS(a)} et ${eurS(b)}, prix définitif après inspection par notre technicien.`}\nPour en parler, rappelez votre conseiller LUNICAR au ${TEL_CONSEILLER}.`);
         const mailDe = (a, b) => `Bonjour,\n\nMerci pour notre échange au sujet de ${veh ? 'votre ' + veh : 'votre voiture'}.\n\n${texteFourchette({ min: a, max: b })}\n\nPour en discuter ou fixer le rendez-vous d'inspection, appelez-moi au ${TEL_CONSEILLER}. Si vous préférez que je vous rappelle, répondez simplement à ce message ou au SMS avec le moment qui vous arrange.`;
         const ini = avant[0] || f || (pm ? { min: pm, max: pm } : { min: '', max: '' });
+        let unique = !!ini.min && Number(ini.min) === Number(ini.max);
+        const tranche = a => Number(a.min) === Number(a.max) ? eur(a.min) : `${eur(a.min)} – ${eur(a.max)}`;
         const smsOk = etat.sms && etat.sms.actif && !etat.sms.erreur;
         $('#crIn').innerHTML = `<div class="cr-tete"><h3>Envoyer l'estimation</h3><button class="close" type="button" id="eeX" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
             <p class="sub">${f ? `Tranche proposée : <b>${eur(f.min)} – ${eur(f.max)}</b> (haut = notre prix max ${eur(f.base)}${f.ajustee ? ', plafonné à son prix demandé' : ''}).` : pm ? `Prix max d'achat : <b>${eur(pm)}</b>.` : 'Pas encore estimée : saisissez la tranche à la main.'}</p>
-            ${avant.length ? `<p class="sub">Déjà envoyée : ${avant.slice(0, 3).map(a => `${date(a.date, false)} · ${eur(a.min)} – ${eur(a.max)} (${esc((a.canaux || []).join(' + '))})`).join(' ; ')}</p>` : ''}
+            ${avant.length ? `<p class="sub">Déjà envoyée : ${avant.slice(0, 3).map(a => `${date(a.date, false)} · ${tranche(a)} (${esc((a.canaux || []).join(' + '))})`).join(' ; ')}</p>` : ''}
+            <div class="segs" id="eeMode" style="margin:0"><button type="button" class="seg" data-ee="f">Fourchette</button><button type="button" class="seg" data-ee="u">Prix unique</button></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                <label class="f">De (€)<input class="in num" id="eeMin" inputmode="numeric" value="${ini.min || ''}"></label>
-                <label class="f">À (€)<input class="in num" id="eeMax" inputmode="numeric" value="${ini.max || ''}"></label>
+                <label class="f"><span id="eeMinL">De (€)</span><input class="in num" id="eeMin" inputmode="numeric" value="${ini.min || ''}"></label>
+                <label class="f" id="eeMaxL">À (€)<input class="in num" id="eeMax" inputmode="numeric" value="${ini.max || ''}"></label>
             </div>
             ${f && avant.length ? `<button type="button" class="mi-lien" id="eeProp" style="justify-self:start">Reprendre la tranche proposée (${eur(f.min)} – ${eur(f.max)})</button>` : ''}
             <label class="f"><span><input type="checkbox" id="eeSmsOn"${x.telephone ? ' checked' : ' disabled'}> SMS à ${esc(x.telephone || '— pas de téléphone')}</span></label>
@@ -5341,8 +5418,10 @@ a.lbc-badge { text-decoration: none; }
         const fermer = () => { $('#crModal').hidden = true; document.body.classList.remove('modal-ouvert'); };
         $('#crModal').hidden = false; document.body.classList.add('modal-ouvert');
         $('#eeX').onclick = $('#eeAnnul').onclick = fermer; $('#crModal').onclick = e => { if (e.target.id === 'crModal') fermer(); };
-        const val = id => Math.round(Number(String($(id).value).replace(/[^\d]/g, '')) || 0);
+        const val0 = id => Math.round(Number(String($(id).value).replace(/[^\d]/g, '')) || 0);
+        const val = id => unique && id === '#eeMax' ? val0('#eeMin') : val0(id);
         let touche = { sms: false, mail: false };
+        const mode = u => { unique = u; $('#eeMode').querySelectorAll('[data-ee]').forEach(b => b.classList.toggle('on', (b.dataset.ee === 'u') === u)); $('#eeMaxL').hidden = u; $('#eeMinL').textContent = u ? 'Prix (€)' : 'De (€)'; touche = { sms: false, mail: false }; regen(); };
         const regen = () => {
             const a = val('#eeMin'), b = val('#eeMax');
             if (a && b) { if (!touche.sms) $('#eeSms').value = smsDe(a, b); if (!touche.mail) $('#eeMail').value = mailDe(a, b); }
@@ -5351,13 +5430,14 @@ a.lbc-badge { text-decoration: none; }
         $('#eeMin').oninput = $('#eeMax').oninput = regen;
         $('#eeSms').oninput = () => { touche.sms = true; regen(); };
         $('#eeMail').oninput = () => { touche.mail = true; };
-        if ($('#eeProp')) $('#eeProp').onclick = () => { $('#eeMin').value = f.min; $('#eeMax').value = f.max; touche = { sms: false, mail: false }; regen(); };
-        regen();
+        if ($('#eeProp')) $('#eeProp').onclick = () => { $('#eeMin').value = f.min; $('#eeMax').value = f.max; mode(false); };
+        $('#eeMode').querySelectorAll('[data-ee]').forEach(b => b.onclick = () => mode(b.dataset.ee === 'u'));
+        mode(unique);
         $('#eeOk').onclick = async () => {
             const a = val('#eeMin'), b = val('#eeMax'), avecSms = $('#eeSmsOn').checked, avecMail = $('#eeMailOn').checked;
-            if (!a || !b || a > b) return toast('Tranche invalide : « de » doit être inférieur ou égal à « à »');
+            if (!a || !b || a > b) return toast(unique ? 'Indiquez le prix' : 'Tranche invalide : « de » doit être inférieur ou égal à « à »');
             if (!avecSms && !avecMail) return toast('Cochez le SMS, l\'e-mail ou les deux');
-            if (pm && b > pm && await demander({ titre: 'Au-dessus de notre max ?', texte: `Le haut de la tranche (${eur(b)}) dépasse notre prix max d'achat (${eur(pm)}).`, boutons: [['ok', 'Envoyer quand même', 'btn-p'], ['', 'Corriger']] }) !== 'ok') return;
+            if (pm && b > pm && await demander({ titre: 'Au-dessus de notre max ?', texte: `${unique ? 'Le prix' : 'Le haut de la tranche'} (${eur(b)}) dépasse notre prix max d'achat (${eur(pm)}).`, boutons: [['ok', 'Envoyer quand même', 'btn-p'], ['', 'Corriger']] }) !== 'ok') return;
             $('#eeOk').disabled = true; $('#eeOk').innerHTML = '<span class="spin"></span> Envoi…';
             try {
                 const r = await api('/api/admin/demandes/' + d.ref + '/estimation-envoi', { method: 'POST', body: JSON.stringify({ min: a, max: b, prix_max: pm, sms: avecSms ? $('#eeSms').value.trim() : '', mail: avecMail ? $('#eeMail').value.trim() : '', objet: $('#eeObj').value.trim() }) });
@@ -5978,7 +6058,7 @@ a.lbc-badge { text-decoration: none; }
                             <div><span class="ap-l">Notre fourchette</span><b class="num">${enCours ? '<span class="spin"></span>' : f ? `${eur(f.min)} – ${eur(f.max)}` : pm ? eur(pm) : '—'}</b><small>${f ? `prix max ${eur(pm)} · engagement ${eur(f.min)} si les infos sont exactes` : pm ? 'prix max d\'achat' : 'pas encore estimée'}</small></div>
                             <div><span class="ap-l">Il demande</span><b class="num">${souh ? eur(souh) : '—'}</b><small>${souh && pm ? (souh > pm ? `${eur(souh - pm)} au-dessus de notre max` : `dans notre fourchette`) : souh ? 'à comparer après estimation' : 'pas de prix en tête'}</small></div>
                         </div>
-                        ${(l => l.length ? `<p class="sub" style="margin:8px 0 0"><b>Envoyée au client</b> · ${l.slice(0, 3).map(a => `${date(a.date, false)} : ${eur(a.min)} – ${eur(a.max)} (${esc((a.canaux || []).join(' + '))})`).join(' · ')}</p>` : '')(estEnvoyees(d))}
+                        ${(l => l.length ? `<p class="sub" style="margin:8px 0 0"><b>Envoyée au client</b> · ${l.slice(0, 3).map(a => `${date(a.date, false)} : ${Number(a.min) === Number(a.max) ? eur(a.min) : `${eur(a.min)} – ${eur(a.max)}`} (${esc((a.canaux || []).join(' + '))})`).join(' · ')}</p>` : '')(estEnvoyees(d))}
                         ${x.telephone || x.email ? `<button class="btn btn-s" type="button" data-sms-piece="estimation" style="margin-top:8px">${estEnvoyees(d).length ? 'Renvoyer une estimation' : 'Envoyer l\'estimation'}</button>` : ''}
                     </div>
                 </div>
