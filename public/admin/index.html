@@ -5892,8 +5892,8 @@ a.lbc-badge { text-decoration: none; }
 
     function blocAnalyse(d, opt = {}) {
         const c = analyseD[d.ref];
-        if (!c) { chargerAnalyse(d.ref); return `<section class="sec av"><h3>Avant d'appeler</h3><p class="sub"><span class="spin"></span> Chargement de l'analyse…</p></section>`; }
-        if (c.erreur) return `<section class="sec av"><h3>Avant d'appeler</h3><p class="sub">Analyse indisponible : ${esc(c.erreur)}</p></section>`;
+        if (!c) { chargerAnalyse(d.ref); return `<section class="sec av"><h3>Sonar Pricing</h3><p class="sub"><span class="spin"></span> Chargement…</p></section>`; }
+        if (c.erreur) return `<section class="sec av"><h3>Sonar Pricing</h3><p class="sub">Analyse indisponible : ${esc(c.erreur)}</p></section>`;
         const o = c.offre, m = c.marche || {}, A = m.annonces, av = c.annonce_vendeur, T = c.textes || {}, fm = c.fiche_moteur;
         const etat = c.etat === 'terminee' ? `analysée par le Mac mini le ${date(c.analyse_le)}` : c.etat === 'en_cours' ? 'analyse en cours sur le Mac mini…' : c.etat === 'a_refaire' ? 'analyse relancée, en attente du Mac mini' : 'pas encore analysée par le Mac mini (marché Sonar seul)';
         const nb = v => Number(v || 0).toLocaleString('fr-FR');
@@ -5905,11 +5905,23 @@ a.lbc-badge { text-decoration: none; }
                 ${rdvAv && o ? `<div><span>Meilleur prix au RDV ${esc(String(rdvP.date || '').slice(8, 10) + '/' + String(rdvP.date || '').slice(5, 7))}</span><b class="num">${eur(o.fourchette.min)}</b><small>ouvrir à ce prix · plafond ${eur(o.offre)}${tb ? ' · marge au plafond ' + eur(tb.prix_annonce - o.offre - tb.frais) : ''}</small></div>` : ''}
             </div>
             ${tb ? `<table class="av-tab">${tb.tranches.map(t => `<tr><td>${esc(t.libelle)}</td><td class="num">${eur(t.min)} – ${eur(t.max)}</td></tr>`).join('')}</table>` : ''}` : '';
+        const tabAnnonces = A && (A.exemples || []).length ? `<table class="av-tab" style="margin-top:14px"><tr><th>Annonces concurrentes les plus proches</th><th class="num">Km</th><th class="num">Prix</th><th class="num">Au km</th></tr>${A.exemples.map(e => `<tr><td>${e.url ? `<a href="${esc(lbcUrl(e.url))}" target="_blank" rel="noopener">${esc(e.version || 'annonce')}</a>` : esc(e.version || '')} <small class="sub">${e.an || ''} · ${e.pro ? 'pro' : 'particulier'} · ${e.jours} j · ${esc(e.ville || '')}</small></td><td class="num">${nb(e.km)}</td><td class="num">${eur(e.prix)}</td><td class="num">${eur(e.prix_ajuste)}</td></tr>`).join('')}</table>` : '<p class="sub" style="margin-top:12px">Pas encore d\'annonces concurrentes relevées par le Mac mini.</p>';
+        // Demande pas encore achetée (16/12/2026) : seulement Sonar Pricing (tranches de prix) et les annonces concurrentes.
+        if (!achetee) {
+            const mk = marcheA[d.ref] || {}, sonar = (m.composantes || []).find(x => /sonar/i.test(x.source));
+            const tr = tb ? tb.tranches.map(t => [t.libelle, t.min, t.max]) : (mk.tranches || []);
+            return `<section class="sec av" data-an-ref="${esc(d.ref)}">
+            <h3>Sonar Pricing <small>${esc(etat)}</small></h3>
+            ${sonar || mk.prix ? `<p class="sub" style="margin:0 0 8px">Prix Sonar au km de la voiture : <b>${eur(sonar ? sonar.prix : mk.prix)}</b>${mk.km ? ` · ${nb(mk.km)} km` : ''}${tb && tb.source === 'sonar' ? (tb.exact ? ' · relevé au km exact' : ' · recalé au km') : ''}</p>` : ''}
+            ${tr.length ? `<table class="av-tab">${tr.map(t => `<tr><td>${esc(t[0])}</td><td class="num">${eur(t[1])} – ${eur(t[2])}</td></tr>`).join('')}</table>` : '<p class="sub">Pas encore de relevé Sonar pour cette voiture.</p>'}
+            ${tabAnnonces}
+        </section>`;
+        }
         // Voiture achetée (16/12/2026) : seulement la revente (prix d'annonce, marge, tranches) puis les annonces les plus proches.
         if (achetee) return `<section class="sec av" data-an-ref="${esc(d.ref)}">
             <h3>Revente <small>${esc(etat)}</small></h3>
             ${blocTba}
-            ${A && (A.exemples || []).length ? `<table class="av-tab" style="margin-top:14px"><tr><th>Annonces les plus proches</th><th class="num">Km</th><th class="num">Prix</th><th class="num">Au km</th></tr>${A.exemples.map(e => `<tr><td>${e.url ? `<a href="${esc(lbcUrl(e.url))}" target="_blank" rel="noopener">${esc(e.version || 'annonce')}</a>` : esc(e.version || '')} <small class="sub">${e.an || ''} · ${e.pro ? 'pro' : 'particulier'} · ${e.jours} j · ${esc(e.ville || '')}</small></td><td class="num">${nb(e.km)}</td><td class="num">${eur(e.prix)}</td><td class="num">${eur(e.prix_ajuste)}</td></tr>`).join('')}</table>` : ''}
+            ${tabAnnonces}
         </section>`;
         return `<section class="sec av" data-an-ref="${esc(d.ref)}">
             <h3>${achetee ? 'Revente' : 'Avant d\'appeler'} <small>${esc(etat)}</small></h3>
@@ -6141,11 +6153,11 @@ a.lbc-badge { text-decoration: none; }
             </section>`;
             })()}
             ${blocAnalyse(d)}
-            ${d.statut === 'achetee' ? '' : blocMarche(d)}
+            ${''/* Estimation Leboncoin retirée de la fiche (16/12/2026) : Sonar Pricing + annonces concurrentes suffisent */}
             ${d.statut === 'achetee' ? '' : blocSonar(d)}
             ${blocRdv(d)}
             ${x.carte_grise && x.carte_grise.lue_le ? `<details class="sec"><summary><b>Carte grise</b> · lue le ${date(x.carte_grise.lue_le, false)}${x.carte_grise.titulaire ? ' · ' + esc(x.carte_grise.titulaire) : ''}</summary>${x.carte_grise.photo ? `<p><img class="cg-photo" src="${photoUrl(x.carte_grise.photo)}" alt="Carte grise"></p>` : ''}${tableCg(x.carte_grise)}</details>` : ''}
-            ${d.statut === 'achetee' ? '' : `<details class="sec ancienne"><summary>Ancienne estimation IA (pour mémoire)</summary>
+            ${true ? '' : `<details class="sec ancienne"><summary>Ancienne estimation IA (pour mémoire)</summary>
             <section class="sec decision">
                 <div class="dec-tete">
                     <div class="dec-max"><span>Prix max d'achat</span><b class="num">${enCours ? '<span class="spin"></span>' : prixMax(d) ? eur(prixMax(d)) : '—'}</b><small>${enCours ? 'estimation en cours (' + ESTIM_DUREE + ')' : prixMax(d) ? origineMax(d) : 'pas encore estimé'}</small></div>
