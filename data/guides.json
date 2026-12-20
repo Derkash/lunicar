@@ -11,7 +11,7 @@
       "Toutes marques, toute voiture peut être étudiée",
       "Fourchette de prix indicative communiquée rapidement",
       "Aucun achat de véhicule imposé",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [
       "panne",
@@ -230,15 +230,15 @@
     "slug": "vendre-vieille-voiture",
     "image": "accueil",
     "nav": "Vieille voiture",
-    "title": "Rachat vieille voiture, paiement immédiat | LUNICAR",
+    "title": "Rachat de vieille voiture ou ancienne, chez vous | LUNICAR",
     "description": "Voiture de plus de 15 ans, peu roulée ou qui dort au garage : fourchette indicative communiquée rapidement, vérification chez vous, virement instantané.",
     "h1": "Vendre une vieille voiture <em>sans vous déplacer</em>",
-    "lede": "LUNICAR rachète votre vieille voiture en l'état, chez vous, avec paiement immédiat par virement instantané. Votre voiture a quinze ou vingt ans, elle roule peu et vous ne voulez ni annonce ni visites ? Décrivez-la en ligne ou par téléphone : nous vous rappelons rapidement avec une fourchette de prix indicative, puis nous venons la chercher chez vous, à Paris, dans les Hauts-de-Seine, les Yvelines et partout en France.",
+    "lede": "Votre voiture a quinze ou vingt ans, elle roule peu et vous ne voulez ni annonce ni visites ? Décrivez-la en ligne ou par téléphone : nous vous rappelons rapidement avec une fourchette de prix indicative, puis nous venons la chercher chez vous, à Paris, dans les Hauts-de-Seine, les Yvelines et partout en France.",
     "points": [
       "Voitures de plus de 15 ans acceptées",
       "Rendez-vous chez vous, sans frais",
       "Aucune réparation à avancer",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [],
     "sections": [
@@ -340,9 +340,9 @@
     "lede": "Au-delà de 200 000 km, une voiture vaut en général 15 à 20 % de son prix neuf, parfois moins : un modèle acheté 30 000 € vaut environ 3 000 à 4 000 € après 15 à 20 ans (Caradisiac, avril 2024). À 250 000 km, le prix dépend surtout de l’entretien prouvé, de la motorisation et des frais à prévoir. Ces voitures se vendent encore : les plus de 15 ans ont pesé 30,4 % du marché en 2025. LUNICAR les étudie partout en France.",
     "points": [
       "Fourchette de prix indicative communiquée rapidement",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Contrôle technique non exigé",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [
       "panne",
@@ -576,7 +576,7 @@
     "points": [
       "Électriques et hybrides étudiés",
       "Fourchette de prix indicative communiquée rapidement",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Virement bancaire instantané à la vente"
     ],
     "etat": [],
@@ -663,7 +663,7 @@
     "lede": "Non, pas directement : pendant une LOA, la voiture appartient au loueur et seule la société de financement peut la vendre (service-public.gouv.fr). Pour la revendre, vous levez l'option d'achat au prix fixé à la signature, à l'échéance (en général 24 à 60 mois) ou par anticipation si le contrat le permet, puis mettez la carte grise à votre nom. En LLD, il n'existe pas d'option d'achat : le véhicule est restitué. LUNICAR communique une fourchette de prix indicative avant la levée d'option, à comparer à la valeur de rachat.",
     "points": [
       "Fourchette indicative à l'avance pour décider",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Rachat une fois que vous êtes propriétaire",
       "Virement bancaire instantané à la vente"
     ],
@@ -792,7 +792,7 @@
     "points": [
       "Décompte vérifié avec vous",
       "Fourchette de prix indicative communiquée rapidement",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Paiement par virement instantané"
     ],
     "etat": [],
@@ -920,7 +920,7 @@
     "points": [
       "Rendez-vous à l'adresse de votre choix",
       "Démarches de cession préparées avec vous",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Enlèvement même si la voiture ne roule plus"
     ],
     "etat": [],
@@ -1277,7 +1277,7 @@
     "points": [
       "Fourchette de prix indicative communiquée rapidement",
       "Aucun véhicule à acheter en échange",
-      "Paiement immédiat par virement instantané",
+      "Paiement par virement instantané à la vente",
       "Rendez-vous chez vous, sans frais"
     ],
     "etat": [],
@@ -1360,7 +1360,7 @@
     "h1": "Vendre sa Peugeot : 208, 308, 2008, 3008, <em>sans rien racheter</em>",
     "lede": "Pour vendre votre Peugeot sans annonce et sans commander de voiture neuve, décrivez-la en ligne : un conseiller vous rappelle avec une fourchette de prix indicative, puis un technicien Lunicar la vérifie à votre adresse, sans frais. 208, 308, 2008, 3008 ou 206 plus ancienne, même avec un moteur en panne : le prix définitif tient compte de son état réel.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Aucun achat de véhicule imposé",
       "Moteur PureTech en panne accepté",
       "Virement bancaire instantané à la vente"
@@ -1534,10 +1534,10 @@
     "h1": "Vendre sa Dacia : Sandero, Duster, Logan, <em>simplement</em>",
     "lede": "Pour vendre votre Dacia sans annonce ni rachat d'un autre véhicule, décrivez-la en ligne : un conseiller vous rappelle avec une fourchette de prix indicative, puis un technicien Lunicar la vérifie à votre adresse, sans frais. Sandero, Duster, Logan, Jogger ou Spring, en essence, GPL ou électrique : vous restez libre de refuser le prix définitif.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Versions GPL et électriques acceptées",
       "Aucun achat de véhicule imposé",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [],
     "sections": [
@@ -1618,7 +1618,7 @@
       "Fourchette de prix indicative communiquée rapidement",
       "Aucun achat de véhicule demandé",
       "Boîte DSG en panne acceptée",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [],
     "sections": [
@@ -1696,7 +1696,7 @@
     "h1": "Reprise Toyota : vendez votre Yaris, C-HR ou RAV4 <em>hybride</em>",
     "lede": "Les Toyota hybrides sont parmi les voitures les plus suivies sur le marché de l’occasion. Voici comment choisir entre reprise en concession et vente directe, et ce qui compte pour la valeur d’une hybride.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Hybrides à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -1862,10 +1862,10 @@
     "h1": "Vendre sa Mercedes : Classe A, Classe C, GLC, <em>sans rien racheter</em>",
     "lede": "Pour vendre votre Mercedes sans annonce ni reprise liée à un achat, décrivez-la en ligne avec ses options : un conseiller vous rappelle avec une fourchette de prix indicative, puis un technicien Lunicar la vérifie à votre adresse, sans frais. Classe A, Classe C, Classe E, GLA ou GLC : vous restez libre de refuser le prix définitif.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Aucun véhicule à acheter en échange",
       "Options et finitions prises en compte",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [],
     "sections": [
@@ -2032,7 +2032,7 @@
     "h1": "Vendre son Audi : A1, A3, A4, Q3, <em>sans rien racheter</em>",
     "lede": "Pour vendre votre Audi sans annonce ni reprise liée à l'achat d'une autre voiture, décrivez-la en ligne avec son entretien et ses équipements : un conseiller vous rappelle avec une fourchette de prix indicative, puis un technicien Lunicar la vérifie à votre adresse, sans frais. A1, A3, A4, Q3 ou Q5 : vous restez libre de refuser le prix définitif.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Aucun achat de véhicule imposé",
       "Boîte S tronic en panne acceptée",
       "Enlèvement sur place offert"
@@ -2124,7 +2124,7 @@
       "Fourchette de prix indicative communiquée rapidement",
       "Aucune obligation d’acheter",
       "Ducato et utilitaires Fiat acceptés",
-      "Paiement immédiat par virement instantané"
+      "Paiement par virement instantané à la vente"
     ],
     "etat": [],
     "sections": [
@@ -2202,7 +2202,7 @@
     "h1": "Reprise Seat : vendez votre Ibiza, Leon ou Arona <em>sans achat</em>",
     "lede": "Ibiza, Leon, Arona, Ateca ou Cupra : les Seat partagent leurs moteurs avec le groupe Volkswagen et se revendent bien. Voici comment choisir entre reprise en concession et vente directe.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Seat et Cupra acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -2420,15 +2420,15 @@
     "slug": "rachat-voiture-accidentee",
     "image": "accidentee",
     "nav": "Voiture accidentée",
-    "title": "Rachat voiture accidentée, paiement immédiat | LUNICAR",
+    "title": "Rachat de voiture accidentée partout en France | LUNICAR",
     "description": "Vendre une voiture accidentée non réparée : possible en l’état sauf opposition VE. Délais de l’assureur (15 et 30 jours), expert, acheteur professionnel.",
     "h1": "Rachat de voiture accidentée, <em>sans réparer ni attendre</em>",
-    "lede": "LUNICAR rachète votre voiture accidentée en l'état, partout en France, avec paiement immédiat par virement instantané. Oui, une voiture accidentée non réparée se vend en l’état, sauf procédure de véhicule endommagé en cours : l’opposition inscrite sur la carte grise bloque toute cession tant qu’une seconde expertise ne l’a pas levée. Si les réparations dépassent la valeur du véhicule, l’assureur doit proposer une indemnisation en perte totale dans les quinze jours suivant le rapport d’expertise ; vous avez trente jours pour répondre (article L327-1 du Code de la route). Une voiture qui ne roule plus ne se cède qu’à un professionnel. LUNICAR l’étudie partout en France.",
+    "lede": "Oui, une voiture accidentée non réparée se vend en l’état, sauf procédure de véhicule endommagé en cours : l’opposition inscrite sur la carte grise bloque toute cession tant qu’une seconde expertise ne l’a pas levée. Si les réparations dépassent la valeur du véhicule, l’assureur doit proposer une indemnisation en perte totale dans les quinze jours suivant le rapport d’expertise ; vous avez trente jours pour répondre (article L327-1 du Code de la route). Une voiture qui ne roule plus ne se cède qu’à un professionnel. LUNICAR l’étudie partout en France.",
     "points": [
       "Voiture accidentée étudiée en l'état",
       "Fourchette de prix indicative communiquée rapidement",
-      "Offre ferme remise par le technicien",
-      "Paiement immédiat par virement instantané"
+      "Prix définitif après vérification par un technicien",
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [
       "accident"
@@ -2570,15 +2570,15 @@
     "slug": "rachat-voiture-sans-controle-technique",
     "image": "sans-ct",
     "nav": "Sans contrôle technique",
-    "title": "Vendre sa voiture sans CT, paiement immédiat | LUNICAR",
+    "title": "Vendre sa voiture sans contrôle technique (CT) | LUNICAR",
     "description": "Sans contrôle technique, une voiture de plus de 4 ans ne se vend pas à un particulier, mais peut être vendue à un professionnel. Règles, délais, chiffres 2025.",
     "h1": "Vendre sa voiture sans contrôle technique, <em>partout en France</em>",
-    "lede": "LUNICAR rachète votre voiture sans contrôle technique, en l'état, partout en France, avec paiement immédiat par virement instantané. Oui, vous pouvez vendre une voiture sans contrôle technique, mais seulement à un professionnel. Pour vendre à un particulier une voiture de plus de 4 ans, le procès-verbal doit dater de moins de 6 mois ; après une contre-visite, la vente en l’état reste possible pendant 2 mois. En 2025, 18,24 % des voitures particulières contrôlées ont été recalées (bilan UTAC-OTC relayé par L’argus). LUNICAR étudie les voitures sans contrôle valable partout en France : fourchette de prix indicative, puis prix définitif après vérification par un technicien, sans frais.",
+    "lede": "Oui, vous pouvez vendre une voiture sans contrôle technique, mais seulement à un professionnel. Pour vendre à un particulier une voiture de plus de 4 ans, le procès-verbal doit dater de moins de 6 mois ; après une contre-visite, la vente en l’état reste possible pendant 2 mois. En 2025, 18,24 % des voitures particulières contrôlées ont été recalées (bilan UTAC-OTC relayé par L’argus). LUNICAR étudie les voitures sans contrôle valable partout en France : fourchette de prix indicative, puis prix définitif après vérification par un technicien, sans frais.",
     "points": [
       "Contrôle technique non exigé",
       "Contre-visite non faite acceptée",
-      "Offre ferme remise par le technicien",
-      "Paiement immédiat par virement instantané"
+      "Prix définitif après vérification par un technicien",
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [
       "ct"
@@ -2724,14 +2724,14 @@
     "slug": "rachat-voiture-rapide",
     "image": "cash",
     "nav": "Vente rapide",
-    "title": "Rachat de voiture rapide, paiement immédiat | LUNICAR",
+    "title": "Rachat de voiture rapide, à la date qui vous va | LUNICAR",
     "description": "Nouvelle voiture achetée ou commandée ? Gardez l'ancienne jusqu'à la livraison, choisissez la date du rendez-vous, évitez la double assurance. Sans annonce.",
     "h1": "Nouvelle voiture achetée ou commandée : <em>vendre l'ancienne vite, à la bonne date</em>",
-    "lede": "Paiement immédiat par virement instantané, à la date de rendez-vous que vous choisissez. Si vous avez déjà acheté ou commandé votre prochaine voiture, faites étudier l'ancienne dès maintenant, gardez-la jusqu'à la livraison et fixez le rendez-vous de vente à la date qui vous arrange. Vous évitez de rester sans voiture, de payer deux assurances trop longtemps ou de dépendre d'acheteurs particuliers. Décrivez votre voiture en ligne : un conseiller vous rappelle rapidement avec une fourchette de prix indicative, gratuite et sans engagement.",
+    "lede": "Si vous avez déjà acheté ou commandé votre prochaine voiture, faites étudier l'ancienne dès maintenant, gardez-la jusqu'à la livraison et fixez le rendez-vous de vente à la date qui vous arrange. Vous évitez de rester sans voiture, de payer deux assurances trop longtemps ou de dépendre d'acheteurs particuliers. Décrivez votre voiture en ligne : un conseiller vous rappelle rapidement avec une fourchette de prix indicative, gratuite et sans engagement.",
     "points": [
       "Fourchette de prix indicative communiquée rapidement",
-      "Offre ferme remise par le technicien",
-      "Paiement immédiat par virement instantané",
+      "Prix définitif après vérification par un technicien",
+      "Virement instantané à la conclusion de la vente",
       "Aucun frais de dossier"
     ],
     "etat": [],
@@ -2860,7 +2860,7 @@
       "Particuliers et professionnels",
       "Utilitaires aménagés acceptés",
       "Rendez-vous chez vous, sans frais",
-      "Paiement immédiat par virement instantané"
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [],
     "sections": [
@@ -2947,7 +2947,7 @@
     "lede": "Une reprise Jeep n'oblige pas à commander une voiture neuve : LUNICAR étudie le rachat de votre Jeep seule, partout en France. Décrivez-la en ligne, un conseiller vous rappelle avec une fourchette de prix indicative, puis un technicien Lunicar vient la vérifier à votre adresse, sans frais. Vous pouvez comparer avec la reprise proposée par une concession avant de décider.",
     "points": [
       "Aucun achat de véhicule imposé",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Jeep diesel, essence ou 4xe à fort kilométrage étudiées",
       "Virement instantané reçu avant la signature"
     ],
@@ -3056,7 +3056,7 @@
     "h1": "Reprise Opel : vendez votre Corsa, Astra ou Zafira <em>sans rien racheter</em>",
     "lede": "Les Opel forment une part importante du parc français, de la Corsa au monospace Zafira. Voici comment choisir entre reprise en concession et vente directe, ce qui compte pour la valeur d’une Opel et les points signalés par les sources sur chaque modèle.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Opel anciennes ou à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3149,7 +3149,7 @@
     "h1": "Reprise Nissan : vendez votre Qashqai, Juke ou Micra <em>sans rien racheter</em>",
     "lede": "Le Qashqai a ouvert la voie des SUV compacts et le Juke celle des petits crossovers : les Nissan sont très présentes en occasion. Voici comment choisir entre reprise en concession et vente directe, ce qui compte pour la valeur d’une Nissan et les points signalés par les sources.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Nissan diesel, essence ou e-Power à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3242,7 +3242,7 @@
     "h1": "Reprise Skoda : vendez votre Fabia, Octavia ou Kodiaq <em>sans rien racheter</em>",
     "lede": "Les Skoda d’occasion se revendent bien, de la Fabia citadine à l’Octavia break et au Kodiaq sept places. Voici comment choisir entre reprise en concession et vente directe, ce qui compte pour la valeur d’une Skoda et les points signalés par les sources sur chaque modèle.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Skoda TSI, TDI ou hybride à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3343,7 +3343,7 @@
     "h1": "Reprise Mini : vendez votre Cooper, Clubman ou Countryman <em>sans rien racheter</em>",
     "lede": "Les Mini d’occasion gardent un public fidèle, de la Cooper trois portes au Countryman ALL4. Voici comment choisir entre reprise en concession et vente directe, ce qui compte pour la valeur d’une Mini et les points signalés par les sources sur chaque génération.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Mini essence, diesel ou électrique à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3440,7 +3440,7 @@
     "h1": "Reprise Hyundai : vendez votre i20, Tucson ou Kona <em>sans rien racheter</em>",
     "lede": "Les Hyundai d’occasion sont nombreuses, de la petite i10 au Tucson familial et au Kona électrique. Voici comment obtenir une estimation, choisir entre reprise en concession et vente directe, et ce que les sources signalent sur chaque modèle.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Hyundai essence, diesel, hybride ou électrique acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3545,7 +3545,7 @@
     "h1": "Reprise Kia : vendez votre Picanto, Sportage ou Niro <em>sans rien racheter</em>",
     "lede": "Les Kia d’occasion sont nombreuses en France, de la Picanto au Sportage et au Niro hybride ou électrique. Voici comment choisir entre reprise en concession et vente directe, le rôle de la garantie Kia dans l’estimation et les points signalés par les sources.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Kia essence, diesel, hybride ou électrique acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3646,7 +3646,7 @@
     "h1": "Reprise Alfa Romeo : vendez votre Giulietta, MiTo ou Giulia <em>sans rien racheter</em>",
     "lede": "Les Alfa Romeo d’occasion ont un public de passionnés, de la MiTo à la Giulia et au Stelvio. Voici comment obtenir une estimation, choisir entre reprise en concession et vente directe, et ce que les sources signalent sur chaque modèle.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Alfa Romeo essence, diesel ou hybride à fort kilométrage acceptées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -3747,7 +3747,7 @@
     "h1": "Reprise BYD : vendez votre Atto 3, Dolphin ou Seal U <em>sans rien racheter</em>",
     "lede": "BYD est arrivé en France récemment, avec des électriques à batterie Blade et des hybrides rechargeables DM-i. Voici ce que l’on sait de la reprise dans le réseau, ce qui compte pour la valeur d’une BYD d’occasion (batterie, garantie, recharge) et comment la vendre sans rien racheter.",
     "points": [
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "BYD électriques et hybrides rechargeables étudiées",
       "Aucun achat de véhicule imposé",
       "Virement bancaire instantané à la vente"
@@ -4973,8 +4973,8 @@
     "points": [
       "Crit'Air 3, 4, 5 et non classées étudiées",
       "Vente possible même si la circulation est restreinte",
-      "Offre ferme remise par le technicien",
-      "Paiement immédiat par virement instantané"
+      "Prix définitif après vérification par un technicien",
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [],
     "sections": [
@@ -5134,7 +5134,7 @@
       "Duplicata demandé en ligne, sans préfecture",
       "Estimation possible pendant la démarche",
       "Documents de cession préparés ensemble",
-      "Paiement immédiat par virement instantané"
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [],
     "sections": [
@@ -5266,7 +5266,7 @@
       "Voiture qui ne démarre plus acceptée",
       "Vérification à votre adresse, sans frais",
       "Enlèvement offert si la vente est conclue",
-      "Paiement immédiat par virement instantané"
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [],
     "sections": [
@@ -5405,7 +5405,7 @@
     "points": [
       "Étude de la voiture avec votre devis",
       "Défaut déclaré intégré dans l'offre",
-      "Offre ferme remise par le technicien",
+      "Prix définitif après vérification par un technicien",
       "Enlèvement offert si la voiture ne roule plus"
     ],
     "etat": [],
