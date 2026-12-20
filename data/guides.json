@@ -2723,16 +2723,16 @@
   {
     "slug": "rachat-voiture-rapide",
     "image": "cash",
-    "nav": "Vente rapide",
-    "title": "Rachat de voiture rapide, à la date qui vous va | LUNICAR",
-    "description": "Nouvelle voiture achetée ou commandée ? Gardez l'ancienne jusqu'à la livraison, choisissez la date du rendez-vous, évitez la double assurance. Sans annonce.",
-    "h1": "Nouvelle voiture achetée ou commandée : <em>vendre l'ancienne vite, à la bonne date</em>",
-    "lede": "Si vous avez déjà acheté ou commandé votre prochaine voiture, faites étudier l'ancienne dès maintenant, gardez-la jusqu'à la livraison et fixez le rendez-vous de vente à la date qui vous arrange. Vous évitez de rester sans voiture, de payer deux assurances trop longtemps ou de dépendre d'acheteurs particuliers. Décrivez votre voiture en ligne : un conseiller vous rappelle rapidement avec une fourchette de prix indicative, gratuite et sans engagement.",
+    "nav": "Vendre vite sans se déplacer",
+    "title": "Vendre sa voiture rapidement sans se déplacer | LUNICAR",
+    "description": "Un technicien vient chez vous dès 24 h, partout en France : offre ferme sur place, virement instantané avant de signer, on s’occupe de tout.",
+    "h1": "Vendre sa voiture rapidement, <em>sans vous déplacer</em>",
+    "lede": "Nouvelle voiture déjà commandée, voiture qui ne sert plus, domicile loin de tout ou pas le temps de courir les rendez-vous : LUNICAR vient à vous. Un technicien se déplace chez vous, souvent sous 24 à 48 h selon vos disponibilités, partout en France jusqu’au plus petit village ; il vous fait une offre ferme sur place, vous paie par virement instantané avant que vous signiez et repart avec la voiture. On s’occupe de tout : cession, papiers, aucun contrôle technique exigé, voiture prise en l’état, pas d’annonce Leboncoin. Si votre prochaine voiture n’est pas encore livrée, choisissez simplement la date du rendez-vous qui vous arrange.",
     "points": [
-      "Fourchette de prix indicative communiquée rapidement",
-      "Prix définitif après vérification par un technicien",
-      "Virement instantané à la conclusion de la vente",
-      "Aucun frais de dossier"
+      "Technicien chez vous dès 24 h",
+      "Offre ferme sur place",
+      "Virement instantané avant de signer",
+      "On s’occupe de tout, sans CT, en l’état"
     ],
     "etat": [],
     "sections": [
@@ -2775,6 +2775,18 @@
     ],
     "faqTitle": "Questions fréquentes sur la vente rapide d'une voiture",
     "faq": [
+      {
+        "question": "Comment vendre sa voiture rapidement sans se déplacer ?",
+        "answer": "Décrivez-la en ligne en deux minutes. Un conseiller vous rappelle et fixe le rendez-vous à l’adresse de votre choix : un technicien LUNICAR peut venir dès le lendemain, souvent sous 24 à 48 h selon vos disponibilités, sans frais, partout en France. Il vérifie la voiture, vous fait une offre ferme sur place, vous paie par virement instantané avant la signature du certificat de cession et repart avec la voiture."
+      },
+      {
+        "question": "Le technicien vient-il aussi dans les petits villages ?",
+        "answer": "Oui. LUNICAR intervient partout en France, des grandes villes au plus petit village, jusqu’au dernier kilomètre, sans frais de déplacement. Le rendez-vous se fixe à votre domicile, sur votre lieu de travail ou là où la voiture est garée."
+      },
+      {
+        "question": "Que dois-je faire moi-même ?",
+        "answer": "Presque rien. Préparez la carte grise, une pièce d’identité et un RIB. LUNICAR s’occupe du reste : déplacement, certificat de cession, déclaration de cession à l’ANTS. Pas de contrôle technique à faire, pas de réparation, pas d’annonce, pas de visites."
+      },
       {
         "question": "En combien de temps puis-je recevoir une estimation ?",
         "answer": "Un conseiller vous rappelle rapidement après votre demande en ligne, avec une fourchette de prix indicative. Le prix définitif est ensuite fixé après vérification du véhicule par un technicien, partout en France."
@@ -2846,7 +2858,7 @@
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2664"
       }
     ],
-    "updated": "2026-11-22"
+    "updated": "2026-12-20"
   },
   {
     "slug": "rachat-vehicule-utilitaire",

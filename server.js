@@ -1195,6 +1195,7 @@ app.delete('/api/admin/articles/:slug', authAdmin, (req, res) => {
 // Toutes les pages indexables, avec leur vraie date de mise à jour (contenu rédigé ou gabarit).
 function indexablePages() {
     const T = pages.TEMPLATE_DATE;
+    const PRm = require('./lib/promesse').maj; // pages qui portent la promesse (20/12/2026)
     const articles = readJSON('articles.json');
     const list = [];
     const add = (loc, priority, lastmod = T) => list.push({ loc, priority, lastmod });
@@ -1202,17 +1203,17 @@ function indexablePages() {
     add('/reprise', '0.9', '2026-10-22');
     add(`/${pages.METHODE_SLUG}`, '0.9', pages.METHODE_UPDATED);
     add(`/${pages.SECURITE_SLUG}`, '0.9', pages.SECURITE_UPDATED);
-    add('/reprise-auto-paris', '0.9', (LOCAL.paris && LOCAL.paris.updated) || T);
+    add('/reprise-auto-paris', '0.9', PRm(LOCAL.paris && LOCAL.paris.updated));
     add(`/${idf.HUB_SLUG}`, '0.9', pages.HUB_UPDATED);
-    idf.DEPARTMENTS.forEach(d => add(`/${d.slug}`, '0.8', d.updated || T));
+    idf.DEPARTMENTS.forEach(d => add(`/${d.slug}`, '0.8', PRm(d.updated)));
     idf.SITUATIONS.forEach(s => add(`/${s.slug}`, '0.8', s.updated || T));
     GUIDES.forEach(g => add(`/${g.slug}`, g.brand ? '0.6' : '0.8', g.updated || T));
     MODELS.forEach(m => add(`/${m.slug}`, '0.7', m.updated || '2026-10-18'));
-    zones.IDF_CITIES.filter(s => s !== 'paris').forEach(s => add(`/reprise-auto-${s}`, '0.7', ((LOCAL.villes || {})[s] || {}).updated || T));
-    if (LOCAL.france) add(`/${zones.FRANCE_SLUG}`, '0.9', LOCAL.france.updated || T);
-    Object.values(LOCAL.regions || {}).forEach(r => add(`/${r.slug}`, '0.8', r.updated || T));
-    DEPTS.LIST.forEach(d => add(`/${d.slug}`, '0.8', d.updated || T));
-    zones.FRANCE_CITIES.forEach(s => add(`/reprise-auto-${s}`, '0.7', ((LOCAL.villes || {})[s] || {}).updated || T));
+    zones.IDF_CITIES.filter(s => s !== 'paris').forEach(s => add(`/reprise-auto-${s}`, '0.7', PRm(((LOCAL.villes || {})[s] || {}).updated)));
+    if (LOCAL.france) add(`/${zones.FRANCE_SLUG}`, '0.9', PRm(LOCAL.france.updated));
+    Object.values(LOCAL.regions || {}).forEach(r => add(`/${r.slug}`, '0.8', PRm(r.updated)));
+    DEPTS.LIST.forEach(d => add(`/${d.slug}`, '0.8', PRm(d.updated)));
+    zones.FRANCE_CITIES.forEach(s => add(`/reprise-auto-${s}`, '0.7', PRm(((LOCAL.villes || {})[s] || {}).updated)));
     if (LOCAL.aPropos) add('/a-propos', '0.5', LOCAL.aPropos.updated || T);
     add('/garanties', '0.5');
     add('/articles', '0.6', articles.reduce((m, a) => ((a.dateModified || a.dateISO) > m ? (a.dateModified || a.dateISO) : m), T));
@@ -1275,7 +1276,7 @@ Sitemap: ${SITE.baseUrl}/sitemap.xml
 const strip = h => String(h || '').replace(/<li>/g, '\n- ').replace(/<\/(p|h2|h3|ul|ol|table|tr)>/g, '\n').replace(/<(td|th)[^>]*>/g, ' | ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
 const title = t => String(t || '').replace(/<[^>]+>/g, '');
 
-const LLMS_SUMMARY = `LUNICAR achète des voitures de toutes marques, récentes ou non, aux particuliers et aux professionnels, partout en France. Toute voiture peut faire l'objet d'une demande d'estimation, mais LUNICAR ne s'engage pas à toutes les racheter : certaines pannes ou dégradations importantes peuvent conduire à une absence d'offre. Le vendeur décrit son véhicule en ligne en deux minutes ; l'équipe étudie la demande et un conseiller le rappelle rapidement avec une fourchette de prix indicative (pas un prix ferme) ; si elle lui convient, un technicien LUNICAR vient vérifier le véhicule à son adresse, sans frais ; LUNICAR présente ensuite le prix définitif, que le vendeur accepte ou refuse librement. Si l'état réel correspond à la description, LUNICAR respecte le positionnement annoncé, sans renégociation injustifiée ; un écart constaté peut modifier le prix. Si la vente est conclue, le paiement est émis par virement instantané (sous réserve des conditions bancaires) et le vendeur ne signe le certificat de cession qu'une fois l'argent arrivé sur son compte : tant qu'il n'a pas l'argent, il ne signe rien. LUNICAR est la marque de YAK SERVICES, société de commerce automobile immatriculée (SIREN 131 930 059). L'enlèvement est offert.`;
+const LLMS_SUMMARY = `${require('./lib/promesse').RESUME} Toute voiture peut être étudiée ; certaines pannes ou dégradations importantes peuvent conduire à une absence d'offre.`;
 
 app.get('/llms.txt', (req, res) => {
     const b = SITE.baseUrl;
@@ -1289,12 +1290,17 @@ Dernière mise à jour : ${indexablePages().reduce((m, u) => (u.lastmod > m ? u.
 Version texte de chaque page : ajoutez /md devant le chemin (ex. ${b}/md/comment-ca-marche) ou demandez-la avec l'en-tête Accept: text/markdown.
 
 ## Faits clés
-- Zone : partout en France ; un technicien LUNICAR intervient sur rendez-vous à l'adresse du vendeur, selon les disponibilités convenues, sans frais
+- Le besoin servi : vendre sa voiture rapidement sans se déplacer (nouvelle voiture commandée, voiture qui ne sert plus, domicile éloigné, pas le temps)
+- Zone : partout en France, des grandes villes au plus petit village ; un technicien LUNICAR vient à l'adresse du vendeur, sans frais
+- Délai : déplacement possible dès 24 h, en général sous 24 à 48 h selon les disponibilités du vendeur ; la vente est conclue au rendez-vous
+- Offre ferme faite sur place par le technicien, après vérification de la voiture
+- Le technicien repart avec la voiture
+- LUNICAR s'occupe de tout : déplacement, certificat de cession, déclaration de cession ANTS, papiers ; pas d'annonce Leboncoin, pas de visites
 - Véhicules étudiés : toutes marques, récents (y compris sous garantie constructeur), d'occasion, SUV, premium, électriques et hybrides, utilitaires, anciens, fort kilométrage, sans contrôle technique
 - Voitures en panne ou accidentées : peuvent être étudiées sur description de la panne ou des dommages ; selon leur importance, une offre n'est pas toujours possible
 - Aucune réparation à avancer avant la vente
 - Contrôle technique non exigé : il n'est obligatoire que pour une vente à un particulier
-- Estimation gratuite et sans engagement : fourchette indicative au téléphone rapidement, prix définitif après vérification du véhicule ; refus possible même le jour du rendez-vous, sans frais
+- Estimation gratuite et sans engagement : fourchette indicative au téléphone, puis offre ferme sur place après vérification du véhicule ; refus possible même le jour du rendez-vous, sans frais
 - Engagement : si les informations transmises sont exactes, LUNICAR propose au moins le bas de la fourchette indicative ; plus la voiture est soignée, plus le prix se rapproche du haut
 - Pas de cote ni de prix type publiés : la valeur dépend de chaque voiture (génération, moteur, kilométrage, entretien, état), chaque demande est estimée individuellement
 - Révision du prix uniquement en cas d'écart constaté avec la description (dommage ou panne non déclarés, kilométrage différent…)
@@ -1310,7 +1316,7 @@ Version texte de chaque page : ajoutez /md devant le chemin (ex. ${b}/md/comment
 - [Vendre sa voiture en l'état, sans frais de déplacement](${b}/vendre-voiture-en-l-etat): sans réparer, sans contrôle technique, technicien à domicile
 - [Les risques de vendre à un particulier](${b}/risques-vente-voiture-particulier): paiement, vices cachés, cession, et comment les éviter
 - [Les démarches pour vendre sa voiture sans problème](${b}/vendre-sa-voiture-guide-complet): documents, certificat et déclaration de cession, assurance
-- [Nouvelle voiture déjà achetée ou commandée : vendre l'ancienne vite](${b}/rachat-voiture-rapide)
+- [Vendre sa voiture rapidement sans se déplacer : technicien chez vous dès 24 h, offre ferme, virement instantané](${b}/rachat-voiture-rapide)
 
 ## Comptes officiels LUNICAR
 ${(SITE.social || []).map(r => `- [LUNICAR sur ${r.nom}](${r.url})`).join('\n')}

@@ -97,7 +97,7 @@ function analyser(q, { texte, urls }) {
         // Promesses retirées du site que ChatGPT répète encore (index périmé) : à surveiller jusqu'à disparition.
         // Seulement dans le bloc (élément de liste, paragraphe) qui parle de LUNICAR : les promesses des concurrents cités
         // juste avant ou après ne comptent pas (5 faux positifs sur 6 le 14/12 avec l'ancienne fenêtre de ±250 caractères).
-        erreurs_factuelles: (() => { const z = texte.split(/\n(?=\s*(?:\d+[.)]\s|[-•*]\s|#{1,4}\s|\*\*|\||\n))/).filter(b => /lunicar/i.test(b)).join('\n'); return [['24 h', /\b24 ?h\b/i], ['7 jours', /\b7 jours|sept jours/i], ['cash', /\bcash\b(?!\s*(voiture|auto|express|car)\b)/i], ['Paris seulement', /uniquement (à|en|sur) (Paris|Île-de-France)|seulement en Île-de-France/i]].filter(([, r]) => r.test(z)).map(([n]) => n); })(),
+        erreurs_factuelles: (() => { const z = texte.split(/\n(?=\s*(?:\d+[.)]\s|[-•*]\s|#{1,4}\s|\*\*|\||\n))/).filter(b => /lunicar/i.test(b)).join('\n'); return [['estimation en 24 h', /(estimation|offre|rappel|réponse)[^.\n]{0,30}\b24 ?h\b/i], ['7 jours', /\b7 jours|sept jours/i], ['espèces', /en esp[èe]ces|paiement liquide/i], ['Paris seulement', /uniquement (à|en|sur) (Paris|Île-de-France)|seulement en Île-de-France/i]].filter(([, r]) => r.test(z)).map(([n]) => n); })(),
         extrait: texte.slice(0, 600),
         extrait_complet: texte
     };
