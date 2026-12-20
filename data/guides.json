@@ -2281,15 +2281,15 @@
     "slug": "rachat-voiture-en-panne",
     "image": "panne",
     "nav": "Voiture en panne",
-    "title": "Rachat voiture en panne, paiement immédiat | LUNICAR",
-    "description": "Moteur, boîte, embrayage : LUNICAR rachète votre voiture en panne en l'état, partout en France. Enlèvement à nos frais, paiement immédiat par virement.",
+    "title": "Rachat de voiture en panne partout en France | LUNICAR",
+    "description": "Une voiture en panne qui ne roule plus ne se vend pas à un particulier : vente en l’état à un professionnel ou centre VHU gratuit. Coûts de réparation 2026.",
     "h1": "Rachat de voiture en panne, <em>étudiée partout en France dans l'état où elle est</em>",
-    "lede": "LUNICAR rachète votre voiture en panne dans l'état où elle est, même si elle ne démarre plus, partout en France : enlèvement à nos frais et paiement immédiat par virement instantané, avant de signer. Bon à savoir : selon Service-public.gouv.fr, un véhicule non roulant ne peut être cédé qu'à un professionnel de l'automobile, et un kit d'embrayage coûte en moyenne 1 133 € en 2026 : comparez le devis à la valeur de la voiture avant de réparer.",
+    "lede": "Une voiture en panne qui ne roule plus ne peut pas être vendue à un particulier : selon Service-public.gouv.fr, un véhicule non roulant ne peut être cédé qu’à un professionnel de l’automobile. Deux voies restent ouvertes : la vente en l’état à un professionnel, ou la remise gratuite à un centre VHU si la voiture est complète. Avant de réparer, comparez le devis à la valeur du véhicule : un kit d’embrayage coûte en moyenne 1 133 € en 2026. LUNICAR étudie les voitures en panne partout en France.",
     "points": [
-      "Paiement immédiat par virement instantané",
-      "Offre ferme remise sur place",
+      "Véhicule non roulant étudié",
+      "Aucune réparation à avancer",
       "Enlèvement à nos frais",
-      "Aucune réparation à avancer"
+      "Virement instantané à la conclusion de la vente"
     ],
     "etat": [
       "panne"
@@ -2414,7 +2414,7 @@
       }
     ],
     "updated": "2026-12-06",
-    "reponse": "Oui, LUNICAR rachète les voitures en panne, dans l'état où elles sont, partout en France, avec paiement immédiat par virement instantané : l'argent arrive sur votre compte avant la signature. Décrivez la panne en ligne : un conseiller vous rappelle avec une fourchette de prix indicative. Si elle vous convient, un technicien Lunicar vient vérifier la voiture à votre adresse, sans frais, et vous remet une offre ferme, que vous restez libre de refuser. Le contrôle technique n'est pas exigé et l'enlèvement est à notre charge."
+    "reponse": "Une voiture en panne qui ne roule plus se vend à un professionnel, dans l'état où elle est. Décrivez la panne en ligne : un conseiller vous rappelle avec une fourchette de prix indicative. Si elle vous convient, un technicien Lunicar vient vérifier la voiture à votre adresse, sans frais, partout en France, et vous restez libre de refuser le prix définitif. Le contrôle technique n'est pas exigé, l'enlèvement est à notre charge et le virement arrive avant la signature."
   },
   {
     "slug": "rachat-voiture-accidentee",
