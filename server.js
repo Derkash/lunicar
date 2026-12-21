@@ -581,7 +581,8 @@ async function envoyerDemande(d, opts = {}) {
     const ref = d.id.substring(0, 8).toUpperCase();
     // La carte grise révèle un utilitaire que le nom saisi ne laissait pas voir (ou le confirme) : alerte dédiée.
     const utilTexte = utilitaire.detecter(d), utilFiche = apiBrut ? utilitaire.detecter({ ...d, fiche_api: apiBrut }) : utilTexte;
-    // Une seule notification par demande, avec l'estimation (règle du 22/11/2026) : l'alerte utilitaire est dans le titre.
+    // Une seule notification par demande, l'alerte utilitaire dans le titre. Depuis le 21/12/2026 elle part dès
+    // l'enregistrement (avant : elle attendait l'analyse du Mac mini, jusqu'à 45 min) ; le prix arrive dans l'admin.
     const notif = {
         titre: (opts.abandon ? '⚠️ Demande abandonnée' : d.type === 'rappel' ? '📞 Demande de rappel' : '🚗 Nouvelle demande' + (/^Google Ads/.test(origine(d)) ? ' [PUB]' : '')) + (utilFiche ? ' · ' + alerteUtilitaire(utilFiche) : ''),
         texte: [[d.vehicule || d.prenom || d.plaque, d.annee].filter(Boolean).join(' '), d.kilometrage ? `${Number(d.kilometrage).toLocaleString('fr-FR')} km` : '', [d.code_postal, d.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ') || d.telephone
@@ -593,6 +594,7 @@ async function envoyerDemande(d, opts = {}) {
     } catch (e) {
         console.error(`🚨 Demande ${ref} non enregistrée en base :`, e.message);
     }
+    notifDemande.maintenant(ref, notif).catch(e => console.error('Notif :', e.message));
     // Estimation automatique pour les véhicules de 10 ans et plus (décision du 2026-10-20), sauf si la même
     // plaque a déjà été reçue (sans plaque : même téléphone). Les autres s'estiment à la main depuis l'admin.
     // ESTIMATION_AUTO=1 sur Render la relance pour toutes les demandes.
@@ -616,9 +618,6 @@ async function envoyerDemande(d, opts = {}) {
             else opts = { ...opts, estimationEnAttente: true };
         }
     }
-    // Notification : rappel / abandon / sans plaque → maintenant (estimation IA faite) ; avec plaque → au relevé du Mac mini.
-    if (opts.abandon || d.type === 'rappel' || !d.plaque || !enregistree) notifDemande.maintenant(ref, notif).catch(() => {});
-    else notifDemande.attendre(ref, notif, d.plaque).catch(e => { console.error('Notif :', e.message); notifDemande.maintenant(ref, notif).catch(() => {}); });
     const prefixe = (opts.abandon ? '⚠️ Abandonnée' : d.type === 'rappel' ? '📞 Rappel' : '🚗 Estimation') + (/^Google Ads/.test(origine(d)) ? ' [PUB]' : '') + (utilFiche ? ' ' + alerteUtilitaire(utilFiche) : '');
     let emailed = false;
     try {
