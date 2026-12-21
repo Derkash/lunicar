@@ -1037,7 +1037,7 @@ app.post('/api/marche/alerte', corsLbc, (req, res) => {
     const t = String((req.body || {}).type || 'autre').slice(0, 40), texte = String((req.body || {}).texte || '').slice(0, 200);
     if (Date.now() - (alertesMarche.get(t) || 0) > 3 * 3600e3) {
         alertesMarche.set(t, Date.now());
-        push.notifier({ titre: t === 'deconnecte' ? '⚠️ Mac mini : reconnectez Leboncoin' : '⚠️ Mac mini · collecte Sonar', texte: texte || 'La collecte Sonar est arrêtée.', onglet: 'marche' }).catch(() => {});
+        push.notifier({ titre: t === 'deconnecte' ? '⚠️ Mac mini : reconnectez Leboncoin' : t === 'captcha' ? '⚠️ Mac mini : captcha Leboncoin à valider' : '⚠️ Mac mini · collecte Sonar', texte: texte || 'La collecte Sonar est arrêtée.', onglet: 'marche' }).catch(() => {});
     }
     res.json({ ok: true });
 });

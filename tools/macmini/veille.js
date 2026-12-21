@@ -81,6 +81,12 @@ async function tour() {
             href = await evaluer(s, 'location.href');
             if (!/leboncoin\.fr\/compte\/pro\/donnees-auto/.test(href)) { etatMac.lbc = 'deconnecte'; return alerte('deconnecte', 'Leboncoin a déconnecté le Mac mini : reconnectez le compte pro dans le Chrome « Sonar » du Mac mini.'); }
         }
+        // Captcha anti-robot de Leboncoin (DataDome) : rien ne passe tant qu'un humain ne l'a pas validé (21/12/2026 :
+        // 3 h bloquées sans alerte, le Mac mini se croyait connecté).
+        if (await evaluer(s, `!!document.querySelector('iframe[src*="captcha-delivery.com"]')`)) {
+            etatMac.lbc = 'captcha'; etatMac.collecte = 'bloquée : captcha Leboncoin';
+            return alerte('captcha', 'Leboncoin demande un captcha : validez-le dans le Chrome « Sonar » du Mac mini (page Données auto). Prix et analyses en pause.');
+        }
         // Script de collecte présent ? (il disparaît si la page a été rechargée)
         const charge = await evaluer(s, `!!(window.__collecte && window.__collecte.lancer && window.__collecte.lbcLancer && window.__CLE)`);
         if (!charge) {
