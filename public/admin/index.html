@@ -1737,6 +1737,7 @@ a.lbc-badge { text-decoration: none; }
                 </select></label>
                     <label class="f">Canal<select class="in" id="fCanal"><option value="">Tous les canaux</option><option value="pub">Publicité Google Ads</option><option value="pub_ia">Publicité ChatGPT</option><option value="google">Google (naturel)</option><option value="ia">ChatGPT et IA</option><option value="autres">Direct, liens, autres</option><option value="inconnu">Non renseigné</option></select></label>
                     <label class="f">État du véhicule<select class="in" id="fMeca"><option value="">Tous les états</option><option value="v">Roule bien</option><option value="o">Roule avec soucis</option><option value="r">En panne ou accidentée</option><option value="?">Non précisé</option></select></label>
+                    <label class="f">Revente<select class="in" id="fRevente"><option value="">Toutes</option><option value="vite">Se revend vite (75/100 et plus)</option><option value="moyen">Revente moyenne (50 à 74)</option><option value="difficile">Revente difficile (moins de 50)</option><option value="?">Pas encore notée</option></select></label>
                     <label class="f">Type de véhicule<select class="in" id="fVeh"><option value="">Tous les véhicules</option><option value="util">Utilitaires (certains et possibles)</option><option value="sur">Utilitaires certains</option><option value="vp">Hors utilitaires</option></select></label>
                     <label class="f">Type<select class="in" id="fType"><option value="">Estimations et rappels</option><option value="estimation">Estimations</option><option value="rappel">Rappels</option></select></label>
                     <label class="f">Archives<select class="in" id="fArchive"><option value="">Non archivées</option><option value="oui">Archivées</option><option value="tout">Toutes</option></select></label>
@@ -2647,7 +2648,7 @@ a.lbc-badge { text-decoration: none; }
         $('#kpis').innerHTML = k.map(([id, v, l, c]) => id ? `<button class="kpi ${c || ''}" data-kpi="${id}"><b class="num">${v}</b><span>${l}</span></button>` : `<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join('');
         $('#sousTitre').textContent = `${vivantes.length} en cours · ${demandes.length - vivantes.length} archivée${demandes.length - vivantes.length > 1 ? 's' : ''}`;
     }
-    const FILTRES = ['#fStatut', '#fCanal', '#fMeca', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fPeriode', '#fRegion', '#fDist'];
+    const FILTRES = ['#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fPeriode', '#fRegion', '#fDist'];
     function raz() { FILTRES.forEach(f => $(f).value = ''); $('#fPhotos').checked = $('#fSansEst').checked = false; }
     $('#kpis').addEventListener('click', e => {
         const b = e.target.closest('[data-kpi]'); if (!b) return;
@@ -2697,6 +2698,9 @@ a.lbc-badge { text-decoration: none; }
             if (ty && d.type !== ty) return false;
             if ($('#fCanal').value && d.canal !== $('#fCanal').value) return false;
             if ($('#fMeca').value && (etatMeca(x) || { c: '?' }).c !== $('#fMeca').value) return false;
+            // Revente : note Leboncoin /100 (mêmes seuils que les badges « Se revend vite » / « Revente difficile »).
+            const fr = $('#fRevente').value, sc = fr ? scoreDe(d) : null;
+            if (fr && (fr === '?' ? sc != null : sc == null || (fr === 'vite' ? sc < 75 : fr === 'moyen' ? (sc < 50 || sc >= 75) : sc >= 50))) return false;
             const fv = $('#fVeh').value, u = fv ? utilDe(x, d.suivi) : null;
             if ((fv === 'util' && !u) || (fv === 'sur' && !(u && u.sur)) || (fv === 'vp' && u)) return false;
             const g = geo(x.code_postal), reg = $('#fRegion').value, dist = Number($('#fDist').value), per = Number($('#fPeriode').value);
@@ -2734,6 +2738,7 @@ a.lbc-badge { text-decoration: none; }
         // Les rappels et le drapeau « À appeler » restent des signaux de couleur : ils ne changent pas l'ordre.
         const a = affichees = filtrees().sort((p, q) => groupe(p) - groupe(q) || parTri(p, q));
         $('#triRapide').innerHTML = [['interet', 'Les plus intéressantes'], ['recent', 'Les plus récentes']].map(([k, l]) => `<button type="button" class="seg${tri === k ? ' on' : ''}" data-tri="${k}">${l}</button>`).join('')
+            + `<button type="button" class="seg${$('#fRevente').value === 'vite' ? ' on' : ''}" id="btVite" title="Seulement les voitures notées 75/100 et plus à la revente">Se revendent vite</button>`
             + (nbFusion() ? `<button type="button" class="seg" id="btFusion" title="Même vendeur, même voiture : on garde la demande la plus renseignée, complétée par les autres">Fusionner ${nbFusion()} doublon${nbFusion() > 1 ? 's' : ''}</button>` : '');
         const titres = ['À traiter · jamais appelées', 'Déjà contactées', 'Sans suite'];
         const nbGroupe = [0, 1, 2].map(g => a.filter(d => groupe(d) === g).length);
@@ -2804,8 +2809,9 @@ a.lbc-badge { text-decoration: none; }
         try { const r = await api('/api/admin/doublons/fusionner', { method: 'POST' }); await charger(); toast(r.fusions.length ? `${r.fusions.reduce((n, f) => n + f.supprimees.length, 0)} doublon(s) fusionné(s)` : 'Aucun doublon à fusionner (les demandes de moins de 5 min attendent)'); }
         catch (er) { toast(er.message); }
     });
+    $('#triRapide').addEventListener('click', e => { if (!e.target.closest('#btVite')) return; $('#fRevente').value = $('#fRevente').value === 'vite' ? '' : 'vite'; liste(); });
     $('#triRapide').addEventListener('click', e => { const b = e.target.closest('[data-tri]'); if (!b) return; $('#fTri').value = b.dataset.tri; try { localStorage.setItem('lunicarTri', b.dataset.tri); } catch (er) {} liste(); });
-    ['#q', '#fStatut', '#fCanal', '#fMeca', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fTri', '#fPeriode', '#fRegion', '#fDist', '#fPhotos', '#fSansEst'].forEach(s => $(s).addEventListener('input', liste));
+    ['#q', '#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fTri', '#fPeriode', '#fRegion', '#fDist', '#fPhotos', '#fSansEst'].forEach(s => $(s).addEventListener('input', liste));
     $('#list').addEventListener('click', e => {
         if (e.target.id === 'toutCocher') { affichees.forEach(d => e.target.checked ? choisies.add(d.ref) : choisies.delete(d.ref)); liste(); return; }
         if (e.target.classList.contains('choix')) { e.target.checked ? choisies.add(e.target.dataset.ref) : choisies.delete(e.target.dataset.ref); e.target.closest('.row').classList.toggle('choisie', e.target.checked); barreLot(); return; }
