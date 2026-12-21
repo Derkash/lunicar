@@ -2739,9 +2739,10 @@ a.lbc-badge { text-decoration: none; }
         const nbGroupe = [0, 1, 2].map(g => a.filter(d => groupe(d) === g).length);
         let gPrec = -1, jPrec = '';
         // Tri par intérêt ou par date : un bloc par jour de réception (le plus récent en haut, « Les plus anciennes » à l'inverse),
-        // et dans chaque jour, à traiter → contactées → sans suite, puis le tri choisi.
+        // et dans chaque jour, à traiter → contactées → sans suite, puis le tri choisi. « Les plus récentes » / « anciennes » :
+        // l'heure seule dans le jour (21/12/2026 : une demande contactée passait sous des demandes plus anciennes).
         const parJour = ['interet', 'recent', 'ancien'].includes(tri);
-        if (parJour) a.sort((p, q) => { const jp = jourDe(p.created_at), jq = jourDe(q.created_at); return (jp === jq ? 0 : (jp < jq ? 1 : -1) * (tri === 'ancien' ? -1 : 1)) || groupe(p) - groupe(q) || parTri(p, q); });
+        if (parJour) a.sort((p, q) => { const jp = jourDe(p.created_at), jq = jourDe(q.created_at); return (jp === jq ? 0 : (jp < jq ? 1 : -1) * (tri === 'ancien' ? -1 : 1)) || (tri === 'interet' ? groupe(p) - groupe(q) : 0) || parTri(p, q); });
         const nbJour = {}; if (parJour) a.forEach(d => { const j = jourDe(d.created_at); nbJour[j] = (nbJour[j] || 0) + 1; });
         const head = '<div class="row head"><div class="sel"><input type="checkbox" id="toutCocher" title="Tout sélectionner (liste filtrée)"></div><div>Reçue</div><div>Vendeur</div><div>Véhicule</div><div class="ville">Ville</div><div style="text-align:right">Prix max</div><div>Statut</div><div class="ph" style="text-align:right">Photos</div></div>';
         segments();
