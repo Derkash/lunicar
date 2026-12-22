@@ -149,6 +149,19 @@ button.kpi:hover { border-color: #CFCAC0; }
 .bv-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bv-ic.bv-a { background: #E6EEFB; color: #2453A6; }
 .bv-ic.bv-m { background: #EEF0F3; color: #4A5464; }
+.contact-client h3 { margin: 0 0 10px; }
+.cc-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cc-t { border: 1px solid var(--line, #E6E3DC); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; background: #fff; min-width: 0; }
+.cc-t span { font-size: .74rem; color: var(--muted, #6B7280); font-weight: 600; }
+.cc-t b { font-size: 1.15rem; line-height: 1.2; }
+.cc-t small { font-size: .74rem; color: var(--muted, #6B7280); overflow-wrap: anywhere; }
+.cc-t.cc-offre { border: 2px solid #B8892E; background: #FBF5E8; }
+.cc-t.cc-offre b { color: #7A5A12; font-size: 1.3rem; }
+.cc-t.cc-rouge { border-color: #F1C4C4; background: #FDF1F1; } .cc-t.cc-rouge b { color: #B42318; }
+.cc-t.cc-vert { border-color: #BFE3CC; background: #F1FAF4; } .cc-t.cc-vert b { color: #1E7A44; }
+.cc-t.cc-vide b { color: var(--muted, #6B7280); font-weight: 600; font-size: 1rem; }
+@media (max-width: 760px) { .cc-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-t.cc-offre { grid-column: 1 / -1; } }
+.filtres-plus { margin-top: 10px; } .filtres-plus summary { cursor: pointer; font-weight: 600; color: var(--muted, #6B7280); padding: 6px 0; } .filtres-plus .filtres-grille { margin-top: 8px; }
 .bv-ic.bv-coul { background: #F3F1EC; color: #4A5464; }
 .bv-ic.bv-coul i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
 .bv-auto, .row .car span.bv-auto { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; background: #E6EEFB; color: #2453A6; }
@@ -1733,21 +1746,27 @@ a.lbc-badge { text-decoration: none; }
                 <div class="panneau-h"><b>Filtres</b><button class="close" type="button" id="fermerFiltres" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
                 <div class="filtres-grille">
                     <label class="f">Trier par<select class="in" id="fTri"><option value="interet">Les plus intéressantes d'abord</option><option value="recent">Plus récentes d'abord</option><option value="ancien">Plus anciennes d'abord</option><option value="distance">Plus proches de Paris</option><option value="prix">Prix max d'achat décroissant</option><option value="score">Meilleur score d'abord</option></select></label>
-                    <label class="f">Statut<select class="in" id="fStatut"><option value="">Tous les statuts</option></select></label>
-                    <label class="f">Relance<select class="in" id="fRelance"><option value="">Toutes les relances</option><option value="favoris">♥ Favoris</option><option value="appeler">Rappels arrivés + anciennes « À appeler »</option><option value="dues">Rappels arrivés (aujourd'hui et retard)</option><option value="semaine">À rappeler sous 7 jours</option><option value="jamais">Jamais appelées</option><option value="sans">Actives sans relance prévue</option></select></label>
-                    <label class="f">Période<select class="in" id="fPeriode"><option value="">Toute la période</option><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">3 derniers mois</option><option value="365">12 derniers mois</option></select></label>
-                    <label class="f">Région<select class="in" id="fRegion"><option value="">Toutes les régions</option></select></label>
+                    <label class="f">Boîte de vitesses<select class="in" id="fBoite"><option value="">Toutes les boîtes</option><option value="m">Manuelle</option><option value="a">Automatique</option><option value="?">Inconnue</option></select></label>
+                    <label class="f">Prix demandé<select class="in" id="fPrix"><option value="">Tous les prix</option><option value="0-3000">Moins de 3 000 €</option><option value="3000-6000">3 000 à 6 000 €</option><option value="6000-10000">6 000 à 10 000 €</option><option value="10000-15000">10 000 à 15 000 €</option><option value="15000-">Plus de 15 000 €</option><option value="?">Pas de prix demandé</option></select></label>
+                    <label class="f">Contact<select class="in" id="fContact"><option value="">Contactés ou pas</option><option value="non">Jamais contactés</option><option value="oui">Déjà contactés</option></select></label>
+                    <label class="f">Offre<select class="in" id="fOffre"><option value="">Avec ou sans offre</option><option value="oui">Offre faite</option><option value="non">Pas encore d'offre</option><option value="est">Estimation envoyée, sans offre</option></select></label>
+                    <label class="f">État du véhicule<select class="in" id="fMeca"><option value="">Tous les états</option><option value="v">Roule bien</option><option value="o">Roule avec soucis</option><option value="r">En panne ou accidentée</option><option value="?">Non précisé</option></select></label>
+                    <label class="f">Revente<select class="in" id="fRevente"><option value="">Toutes</option><option value="vite">Se revend vite (75/100 et plus)</option><option value="moyen">Revente moyenne (50 à 74)</option><option value="difficile">Revente difficile (moins de 50)</option><option value="?">Pas encore notée</option></select></label>
                     <label class="f">Distance de Paris<select class="in" id="fDist"><option value="">Toute distance</option><option value="30">≤ 30 km de Paris</option><option value="60">≤ 60 km</option><option value="120">≤ 120 km</option><option value="250">≤ 250 km (couloir)</option><option value="500">≤ 500 km</option></select></label>
+                    <label class="f">Période<select class="in" id="fPeriode"><option value="">Toute la période</option><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">3 derniers mois</option><option value="365">12 derniers mois</option></select></label>
+                    <label class="f">Relance<select class="in" id="fRelance"><option value="">Toutes les relances</option><option value="favoris">♥ Favoris</option><option value="appeler">Rappels arrivés + anciennes « À appeler »</option><option value="dues">Rappels arrivés (aujourd'hui et retard)</option><option value="semaine">À rappeler sous 7 jours</option><option value="jamais">Jamais appelées</option><option value="sans">Actives sans relance prévue</option></select></label>
+                    <label class="f">Statut<select class="in" id="fStatut"><option value="">Tous les statuts</option></select></label>
+                    <label class="f">Type de véhicule<select class="in" id="fVeh"><option value="">Tous les véhicules</option><option value="util">Utilitaires (certains et possibles)</option><option value="sur">Utilitaires certains</option><option value="vp">Hors utilitaires</option></select></label>
+                    <label class="f">Archives<select class="in" id="fArchive"><option value="">Non archivées</option><option value="oui">Archivées</option><option value="tout">Toutes</option></select></label>
+                </div>
+                <details class="filtres-plus"><summary>Plus de filtres (région, origine, canal)</summary><div class="filtres-grille">
+                    <label class="f">Région<select class="in" id="fRegion"><option value="">Toutes les régions</option></select></label>
                     <label class="f">Origine<select class="in" id="fOrigine">
                     <option value="">Toutes origines</option><option value="site">Formulaire</option><option value="abandon">Abandonnées</option><option value="gmail">Importées (Gmail)</option><option value="leboncoin">Leboncoin</option><option value="email">E-mail</option>
                 </select></label>
                     <label class="f">Canal<select class="in" id="fCanal"><option value="">Tous les canaux</option><option value="pub">Publicité Google Ads</option><option value="pub_ia">Publicité ChatGPT</option><option value="google">Google (naturel)</option><option value="ia">ChatGPT et IA</option><option value="autres">Direct, liens, autres</option><option value="inconnu">Non renseigné</option></select></label>
-                    <label class="f">État du véhicule<select class="in" id="fMeca"><option value="">Tous les états</option><option value="v">Roule bien</option><option value="o">Roule avec soucis</option><option value="r">En panne ou accidentée</option><option value="?">Non précisé</option></select></label>
-                    <label class="f">Revente<select class="in" id="fRevente"><option value="">Toutes</option><option value="vite">Se revend vite (75/100 et plus)</option><option value="moyen">Revente moyenne (50 à 74)</option><option value="difficile">Revente difficile (moins de 50)</option><option value="?">Pas encore notée</option></select></label>
-                    <label class="f">Type de véhicule<select class="in" id="fVeh"><option value="">Tous les véhicules</option><option value="util">Utilitaires (certains et possibles)</option><option value="sur">Utilitaires certains</option><option value="vp">Hors utilitaires</option></select></label>
                     <label class="f">Type<select class="in" id="fType"><option value="">Estimations et rappels</option><option value="estimation">Estimations</option><option value="rappel">Rappels</option></select></label>
-                    <label class="f">Archives<select class="in" id="fArchive"><option value="">Non archivées</option><option value="oui">Archivées</option><option value="tout">Toutes</option></select></label>
-                </div>
+                </div></details>
                 <div class="panneau-pied">
                     <label class="chk"><input type="checkbox" id="fPhotos"> Avec photos</label>
                     <label class="chk"><input type="checkbox" id="fSansEst"> Sans estimation</label>
@@ -2679,7 +2698,7 @@ a.lbc-badge { text-decoration: none; }
         $('#kpis').innerHTML = k.map(([id, v, l, c]) => id ? `<button class="kpi ${c || ''}" data-kpi="${id}"><b class="num">${v}</b><span>${l}</span></button>` : `<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join('');
         $('#sousTitre').textContent = `${vivantes.length} en cours · ${demandes.length - vivantes.length} archivée${demandes.length - vivantes.length > 1 ? 's' : ''}`;
     }
-    const FILTRES = ['#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fPeriode', '#fRegion', '#fDist'];
+    const FILTRES = ['#fBoite', '#fPrix', '#fContact', '#fOffre', '#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fPeriode', '#fRegion', '#fDist'];
     function raz() { FILTRES.forEach(f => $(f).value = ''); $('#fPhotos').checked = $('#fSansEst').checked = false; }
     $('#kpis').addEventListener('click', e => {
         const b = e.target.closest('[data-kpi]'); if (!b) return;
@@ -2748,6 +2767,13 @@ a.lbc-badge { text-decoration: none; }
             if (rl === 'semaine' && !(r && r <= new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10))) return false;
             if (rl === 'jamais' && !(d.statut === 'nouvelle' && !(d.suivi || {}).nb_appels)) return false;
             if (rl === 'sans' && !(ACTIFS.includes(d.statut) && !r)) return false;
+            // Filtres du 22/12/2026 : boîte, prix demandé, contact, offre.
+            const fb = $('#fBoite').value; if (fb && (boiteDe(d) || '?') !== fb) return false;
+            const fp = $('#fPrix').value;
+            if (fp) { const so = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0; if (fp === '?' ? so : (!so || (([lo, hi]) => so < (Number(lo) || 0) || (hi && so >= Number(hi)))(fp.split('-')))) return false; }
+            const fc = $('#fContact').value; if (fc && (fc === 'oui') !== contactee(d)) return false;
+            const fo = $('#fOffre').value, of = fo ? !!offreDe(d) : false;
+            if ((fo === 'oui' && !of) || (fo === 'non' && of) || (fo === 'est' && (of || !estEnvoyees(d).length))) return false;
             if ($('#fPhotos').checked && !(d.photos || []).length) return false;
             if ($('#fSansEst').checked && d.estimation) return false;
             if (!q) return true;
@@ -2841,7 +2867,7 @@ a.lbc-badge { text-decoration: none; }
     });
     $('#triRapide').addEventListener('click', e => { if (!e.target.closest('#btVite')) return; $('#fRevente').value = $('#fRevente').value === 'vite' ? '' : 'vite'; liste(); });
     $('#triRapide').addEventListener('click', e => { const b = e.target.closest('[data-tri]'); if (!b) return; $('#fTri').value = b.dataset.tri; try { localStorage.setItem('lunicarTri', b.dataset.tri); } catch (er) {} liste(); });
-    ['#q', '#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fTri', '#fPeriode', '#fRegion', '#fDist', '#fPhotos', '#fSansEst'].forEach(s => $(s).addEventListener('input', liste));
+    ['#q', '#fBoite', '#fPrix', '#fContact', '#fOffre', '#fStatut', '#fCanal', '#fMeca', '#fRevente', '#fVeh', '#fOrigine', '#fType', '#fArchive', '#fRelance', '#fTri', '#fPeriode', '#fRegion', '#fDist', '#fPhotos', '#fSansEst'].forEach(s => $(s).addEventListener('input', liste));
     $('#list').addEventListener('click', e => {
         if (e.target.id === 'toutCocher') { affichees.forEach(d => e.target.checked ? choisies.add(d.ref) : choisies.delete(d.ref)); liste(); return; }
         if (e.target.classList.contains('choix')) { e.target.checked ? choisies.add(e.target.dataset.ref) : choisies.delete(e.target.dataset.ref); e.target.closest('.row').classList.toggle('choisie', e.target.checked); barreLot(); return; }
@@ -3183,6 +3209,31 @@ a.lbc-badge { text-decoration: none; }
     const heureParis = t => Number(new Date(t).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', hour12: false }).slice(0, 2)) % 24;
     const pct = (a, b) => b ? Math.round(a / b * 100) + ' %' : '—';
     const contactee = d => d.statut !== 'nouvelle' || (d.suivi || {}).nb_appels > 0;
+    // Offre faite au vendeur (22/12/2026) : montant (ou fourchette), date et nombre d'offres, lus dans le suivi et l'historique.
+    function offreDe(d) {
+        const s = d.suivi || {}, max = Number(s.offre) || 0;
+        if (!max) return null;
+        const h = (s.historique || []).filter(e => /^Offre faite/.test(e.quoi || ''));
+        const ap = (s.appels || []).find(a => a.offre);
+        return { min: Number(s.offre_min) || max, max, date: (h[0] || ap || {}).date || '', nb: Math.max(h.length, 1) };
+    }
+    function blocContact(d) {
+        const x = d.data || {}, s = d.suivi || {}, o = offreDe(d), env = estEnvoyees(d)[0], der = (s.appels || [])[0];
+        const nbA = Math.max(Number(s.nb_appels) || 0, (s.appels || []).length), dj = t => t ? date(t, false) : '';
+        const tr = (a, b) => Number(a) === Number(b) ? eur(b) : `${eur(a)} – ${eur(b)}`;
+        const souh = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0;
+        const rv = rdvPrevu(d), r = rappel(d);
+        const contact = !contactee(d) ? `<div class="cc-t cc-rouge"><span>Contact</span><b>Jamais contacté</b><small>reçue le ${dj(d.created_at)}</small></div>`
+            : `<div class="cc-t"><span>Contact</span><b>${nbA ? nbA + ' appel' + (nbA > 1 ? 's' : '') : 'Contacté'}</b><small>${der ? `dernier le ${dj(der.date)} : ${esc(der.libelle || der.resultat || '')}` : esc(etat.statuts[d.statut] || d.statut)}</small></div>`;
+        const offre = o ? `<div class="cc-t cc-offre"><span>Offre faite</span><b class="num">${tr(o.min, o.max)}</b><small>${o.date ? 'le ' + dj(o.date) : ''}${o.nb > 1 ? ` · ${o.nb} offres` : ''}${souh ? ` · il demande ${eur(souh)}` : ''}</small></div>`
+            : `<div class="cc-t cc-vide"><span>Offre faite</span><b>Aucune offre</b><small>${souh ? `il demande ${eur(souh)}` : 'pas de prix demandé'}</small></div>`;
+        const est = env ? `<div class="cc-t"><span>Estimation envoyée</span><b class="num">${tr(env.min, env.max)}</b><small>le ${dj(env.date)}${(env.canaux || []).length ? ' · ' + esc(env.canaux.join(' + ')) : ''}</small></div>`
+            : `<div class="cc-t cc-vide"><span>Estimation envoyée</span><b>Pas envoyée</b><small>&nbsp;</small></div>`;
+        const suite = rv ? `<div class="cc-t cc-vert"><span>Prochaine étape</span><b>RDV ${dj(rv.date)}${rv.heure ? ' · ' + esc(rv.heure) : ''}</b><small>${esc(rv.lieu || '')}</small></div>`
+            : r ? `<div class="cc-t${r <= jourIso() ? ' cc-rouge' : ''}"><span>Prochaine étape</span><b>Rappel ${jj(r)}</b><small>${r < jourIso() ? 'en retard' : r === jourIso() ? 'aujourd\'hui' : '&nbsp;'}</small></div>`
+            : `<div class="cc-t cc-vide"><span>Prochaine étape</span><b>Rien de prévu</b><small>&nbsp;</small></div>`;
+        return `<section class="sec contact-client"><h3>Contact client</h3><div class="cc-grille">${offre}${contact}${est}${suite}</div></section>`;
+    }
     const hbars = (rows, max, total) => rows.length ? rows.map(([l, n, c]) => `<div class="hbar"><span title="${esc(l)}">${esc(l)}</span><div class="t"><i style="width:${max ? Math.max(2, n / max * 100) : 0}%${c ? ';background:' + c : ''}"></i></div><b>${n}${total ? `<small>${pct(n, total)}</small>` : ''}</b></div>`).join('') : '<div class="vide">Rien sur la période.</div>';
     function decompteTop(liste, cle, n = 8) {
         const m = new Map(); liste.forEach(d => { const k = cle(d); if (k) m.set(k, (m.get(k) || 0) + 1); });
@@ -6139,6 +6190,7 @@ a.lbc-badge { text-decoration: none; }
                 </div></div>
         </div>
         <div class="sh-body">
+            ${blocContact(d)}
             ${d.statut === 'achetee' || rdvPrevu(d) ? `<button class="btn btn-g" id="versVehicule" style="justify-self:start">${d.statut === 'achetee' ? 'Véhicule acheté' : 'RDV pris'} : frais et suivi dans Nos véhicules →</button>` : ''}
             ${(() => {
                 const ph = (d.photos || []).find(p => !/\.pdf$/i.test(p.name));
@@ -6183,11 +6235,9 @@ a.lbc-badge { text-decoration: none; }
                             <div><span class="ap-l">Notre fourchette</span><b class="num">${enCours ? '<span class="spin"></span>' : f ? `${eur(f.min)} – ${eur(f.max)}` : pm ? eur(pm) : '—'}</b><small>${f ? `prix max ${eur(pm)} · engagement ${eur(f.min)} si les infos sont exactes` : pm ? 'prix max d\'achat' : 'pas encore estimée'}</small></div>
                             <div><span class="ap-l">Il demande</span><b class="num">${souh ? eur(souh) : '—'}</b><small>${souh && pm ? (souh > pm ? `${eur(souh - pm)} au-dessus de notre max` : `dans notre fourchette`) : souh ? 'à comparer après estimation' : 'pas de prix en tête'}</small></div>
                         </div>
-                        ${(l => l.length ? `<p class="sub" style="margin:8px 0 0"><b>Envoyée au client</b> · ${l.slice(0, 3).map(a => `${date(a.date, false)} : ${Number(a.min) === Number(a.max) ? eur(a.min) : `${eur(a.min)} – ${eur(a.max)}`} (${esc((a.canaux || []).join(' + '))})`).join(' · ')}</p>` : '')(estEnvoyees(d))}
                         ${x.telephone || x.email ? `<button class="btn btn-s" type="button" data-sms-piece="estimation" style="margin-top:8px">${estEnvoyees(d).length ? 'Renvoyer une estimation' : 'Envoyer l\'estimation'}</button>` : ''}
                     </div>`}
                 </div>
-                ${dernier ? `<p class="ap-appel"><b>Dernier appel</b> · ${date(dernier.date)} · ${esc(dernier.libelle || dernier.resultat)}${dernier.texte ? ` — ${esc(dernier.texte)}` : ''}</p>` : ''}
             </section>`;
             })()}
             ${blocAnalyse(d)}
