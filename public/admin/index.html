@@ -2563,12 +2563,20 @@ a.lbc-badge { text-decoration: none; }
     // Boîte automatique (carte grise SIV, fiche API ou formulaire) : badge « Boîte auto » dans la liste.
     const boiteAuto = x => /auto|robot|cvt|dsg|edc|eat|bva|s.?tronic|tiptronic|^a$|^va$/i.test(String(x.boite_siv || x.boite || (x.fiche_api || {}).boite || '').trim());
     // Icône boîte dans la liste (22/12/2026) : manuelle (grille H) ou automatique (A) ; rien si la boîte est inconnue.
-    const boiteBrute = x => String(x.boite_siv || x.boite || (x.fiche_api || {}).boite || '').trim();
-    function icBoite(x) {
-        const b = boiteBrute(x);
-        if (!b) return '';
-        if (boiteAuto(x)) return '<span class="bv-ic bv-a" title="Boîte automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 17 12 7l3.5 10M9.7 13.6h4.6"/></svg>Auto</span>';
-        return '<span class="bv-ic bv-m" title="Boîte manuelle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>Manuelle</span>';
+    // Sources (22/12/2026) : carte grise SIV, fiche plaque (boite_vitesse « M » / « A »), formulaire, version Sonar (gearbox), fiche confirmée.
+    function boiteDe(d) {
+        const x = d.data || {}, api = x.fiche_api || {}, v = ((marcheA[d.ref] || {}).version) || {};
+        const courts = [x.boite_siv, x.boite, api.boite, api.boite_vitesse, v.gearbox].map(t => String(t || '').trim()).filter(Boolean);
+        const t = (courts.join(' ') + ' ' + String(x.fiche_confirmee || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        if (courts.some(c => /^(a|va|auto)$/i.test(c)) || /\bauto(matique|matic)?\b|robotis|\bbva\b|\bedc\b|\beat\d*\b|\bdsg\b|\bcvt\b|s.?tronic|tiptronic/.test(t)) return 'a';
+        if (courts.some(c => /^(m|bvm)$/i.test(c)) || /\bmanu(elle|al)?\b|\bbvm\d*\b/.test(t)) return 'm';
+        return '';
+    }
+    function icBoite(d) {
+        const b = boiteDe(d);
+        if (b === 'a') return '<span class="bv-ic bv-a" title="Boîte automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 17 12 7l3.5 10M9.7 13.6h4.6"/></svg>Auto</span>';
+        if (b === 'm') return '<span class="bv-ic bv-m" title="Boîte manuelle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>Manuelle</span>';
+        return '';
     }
     const SOUS_DEMANDE = 300;   // fiche demande : s'il demande moins que le bas « très bonne affaire », notre prix = son prix − 300 € (règle 91061e3, remise le 16/12/2026)
     const tbaBasDe = d => (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
@@ -2792,7 +2800,7 @@ a.lbc-badge { text-decoration: none; }
             return `${entete}<div class="swipe" data-ref="${esc(d.ref)}"><div class="swipe-bg"><span class="arc">${archivee ? 'Désarchiver' : 'Archiver'}</span><span class="sup">Supprimer</span></div><div class="row${choisies.has(d.ref) ? ' choisie' : ''}${estDu ? ' du' : estDrap ? ' drapeau' : ''}${clos ? ' clos' : ''}${em ? ' etat-' + em.c : ''}" data-ref="${esc(d.ref)}"><div class="sel"><input type="checkbox" class="choix" data-ref="${esc(d.ref)}" ${choisies.has(d.ref) ? 'checked' : ''} aria-label="Sélectionner"></div>
                 <div class="d"><b>${date(d.created_at, false)} · ${heure(d.created_at)}</b><span class="mono">${esc(d.ref)}</span></div>
                 <div class="who"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b><span class="num">${esc(x.telephone || x.email || '')}</span>${lieu ? `<span class="lieu" hidden>· ${esc(lieu)}</span>` : ''}</div>
-                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${icBoite(x) ? ' ' + icBoite(x) : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
+                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${icBoite(d) ? ' ' + icBoite(d) : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
                 <div class="price num">${badgeInteret(d)}${est}${tbaBas ? `<small>revente ${eur(tbaBas)}</small>` : ''}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
                 <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
