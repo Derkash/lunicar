@@ -145,6 +145,10 @@ button.kpi:hover { border-color: #CFCAC0; }
 .row .car .a-photos, .a-photos { display: inline-flex; align-items: center; gap: 3px; margin-right: 7px; vertical-align: 1px; font-size: .74rem; font-weight: 650; color: var(--marine); font-variant-numeric: tabular-nums; }
 .row .car .a-photos svg, .a-photos svg { width: 15px; height: 15px; }
 .row .quand-m, .row .m-strip, .row .m-tags, .row .m-pied { display: none; }
+.bv-ic, .row .car span.bv-ic { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px 0 6px; margin-left: 4px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+.bv-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bv-ic.bv-a { background: #E6EEFB; color: #2453A6; }
+.bv-ic.bv-m { background: #EEF0F3; color: #4A5464; }
 .bv-auto, .row .car span.bv-auto { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; background: #E6EEFB; color: #2453A6; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 600; padding: 3px 9px 3px 8px; border-radius: 99px; white-space: nowrap; background: #F1EFEA; color: var(--ink-7); }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
@@ -2558,6 +2562,14 @@ a.lbc-badge { text-decoration: none; }
     }
     // Boîte automatique (carte grise SIV, fiche API ou formulaire) : badge « Boîte auto » dans la liste.
     const boiteAuto = x => /auto|robot|cvt|dsg|edc|eat|bva|s.?tronic|tiptronic|^a$|^va$/i.test(String(x.boite_siv || x.boite || (x.fiche_api || {}).boite || '').trim());
+    // Icône boîte dans la liste (22/12/2026) : manuelle (grille H) ou automatique (A) ; rien si la boîte est inconnue.
+    const boiteBrute = x => String(x.boite_siv || x.boite || (x.fiche_api || {}).boite || '').trim();
+    function icBoite(x) {
+        const b = boiteBrute(x);
+        if (!b) return '';
+        if (boiteAuto(x)) return '<span class="bv-ic bv-a" title="Boîte automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 17 12 7l3.5 10M9.7 13.6h4.6"/></svg>Auto</span>';
+        return '<span class="bv-ic bv-m" title="Boîte manuelle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>Manuelle</span>';
+    }
     const SOUS_DEMANDE = 300;   // fiche demande : s'il demande moins que le bas « très bonne affaire », notre prix = son prix − 300 € (règle 91061e3, remise le 16/12/2026)
     const tbaBasDe = d => (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
     function notrePrix(d) {
@@ -2765,7 +2777,6 @@ a.lbc-badge { text-decoration: none; }
             // Revente estimée = bas de la tranche « Très bonne affaire » Leboncoin (décision du 16/12/2026).
             const souhC = Number(String(x.prix_souhaite || '').replace(/\D/g, '')) || 0, revC = tbaBas;
             const margeC = revC && souhC ? revC - souhC : null;   // marge seulement s'il a donné un prix
-            const autoC = boiteAuto(x);
             const est = (d.suivi || {}).estimation_statut === 'en_cours' ? '<span class="spin"></span>'
                 : (prixMax(d) ? `<span>${eur(prixMax(d))}</span><small>prix max</small>` : '—');
             const pub = (d.canal === 'pub' ? ' <span class="tag rappel">Pub</span>' : d.canal === 'pub_ia' ? ' <span class="tag rappel">Pub ChatGPT</span>' : d.canal === 'ia' ? ' <span class="tag rappel">IA</span>' : '')
@@ -2781,14 +2792,14 @@ a.lbc-badge { text-decoration: none; }
             return `${entete}<div class="swipe" data-ref="${esc(d.ref)}"><div class="swipe-bg"><span class="arc">${archivee ? 'Désarchiver' : 'Archiver'}</span><span class="sup">Supprimer</span></div><div class="row${choisies.has(d.ref) ? ' choisie' : ''}${estDu ? ' du' : estDrap ? ' drapeau' : ''}${clos ? ' clos' : ''}${em ? ' etat-' + em.c : ''}" data-ref="${esc(d.ref)}"><div class="sel"><input type="checkbox" class="choix" data-ref="${esc(d.ref)}" ${choisies.has(d.ref) ? 'checked' : ''} aria-label="Sélectionner"></div>
                 <div class="d"><b>${date(d.created_at, false)} · ${heure(d.created_at)}</b><span class="mono">${esc(d.ref)}</span></div>
                 <div class="who"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b><span class="num">${esc(x.telephone || x.email || '')}</span>${lieu ? `<span class="lieu" hidden>· ${esc(lieu)}</span>` : ''}</div>
-                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${autoC ? ' <span class="bv-auto">Boîte auto</span>' : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
+                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${icBoite(x) ? ' ' + icBoite(x) : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
                 <div class="price num">${badgeInteret(d)}${est}${tbaBas ? `<small>revente ${eur(tbaBas)}</small>` : ''}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
                 <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
                 <div class="ph num">${nPh || ''}</div>
                 <div class="quand-m">${date(d.created_at, false)} · ${heure(d.created_at)}</div>
                 <div class="m-strip"><div><span>Souhaité</span><b class="num">${souhC ? eur(souhC) : '—'}</b></div><div><span>Revente estimée</span><b class="num">${revC ? eur(revC) : '—'}</b></div><div class="m-marge${margeC == null ? ' vide' : margeC < 0 ? ' neg' : ''}"><span>Marge ≈</span><b class="num">${margeC == null ? '—' : (margeC >= 0 ? '+ ' : '− ') + eur(Math.abs(margeC))}</b></div></div>
-                <div class="m-tags">${badgeUtil(x, d.suivi)}${badgeMeca(x)}${autoC ? '<span class="bv-auto">Boîte auto</span>' : ''}${motifsInteret(d)}${tag}${pub}${badgeLbc(d.ref)}</div>
+                <div class="m-tags">${badgeUtil(x, d.suivi)}${badgeMeca(x)}${motifsInteret(d)}${tag}${pub}${badgeLbc(d.ref)}</div>
                 <div class="m-pied"><button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" aria-label="Favori"><svg><use href="#i-coeur"/></svg></button><span class="m-qui"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b>${lieu ? ' · ' + esc(lieu) : ''}</span><span class="m-quand">${date(d.created_at, false)} · ${heure(d.created_at)}</span></div>
             </div></div>`;
         }).join('') : '<div class="empty">Aucune demande ne correspond.</div>');
