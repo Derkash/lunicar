@@ -1082,6 +1082,7 @@ app.use(require('./lib/sync-yak')());   // échange avec l'admin yakservices (cl
 app.use(adminRouter(authAdmin));
 // Liens d'envoi du vendeur (carte grise, photos de la voiture) : pages publiques signées, une par demande.
 require('./lib/envoi-client').routes(app, { tooManySends, ipClient });
+require('./lib/partage').routes(app);   // lien public d'une demande, partagé comme une annonce (/v/<ref>/<jeton>)
 
 // Liste articles admin
 app.get('/api/admin/articles', authAdmin, (req, res) => {

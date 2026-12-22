@@ -6156,7 +6156,21 @@ a.lbc-badge { text-decoration: none; }
         </div>`;
     }
 
+    // ---------------- Partage public d'une demande (lien façon annonce Leboncoin, sans données du vendeur)
+    const partages = {};
+    const lienPartage = ref => partages[ref] || (partages[ref] = api('/api/admin/demandes/' + encodeURIComponent(ref) + '/partage').catch(e => { delete partages[ref]; throw e; }));
+    document.addEventListener('click', async e => {
+        const b = e.target.closest('[data-partager-public]'); if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        let p; try { p = await lienPartage(b.dataset.partagerPublic); } catch (er) { return toast(er.message); }
+        if (navigator.share) { try { await navigator.share({ title: p.texte, text: p.texte, url: p.url }); return; } catch (er) { if (er.name === 'AbortError') return; } }
+        const msg = p.texte + '\n' + p.url;
+        try { await navigator.clipboard.writeText(msg); toast('Lien copié : collez-le dans WhatsApp, SMS, Messenger…'); }
+        catch (er) { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+    }, true);
+
     function fiche() {
+        if (courant && courant.ref && !String(courant.ref).startsWith('LBC')) lienPartage(courant.ref).catch(() => {});   // lien prêt + photos floutées en avance
         const d = courant, x = d.data || {}, s = d.suivi || {}, e = d.estimation;
         const tel = x.telephone_intl || (x.telephone || '').replace(/\D/g, '').replace(/^0/, '33');
         const enCours = s.estimation_statut === 'en_cours';
@@ -6176,7 +6190,7 @@ a.lbc-badge { text-decoration: none; }
                 ${x.telephone ? `<button class="btn" type="button" data-sms-piece="carte_grise">SMS carte grise</button><button class="btn" type="button" data-sms-piece="photos">SMS photos</button><button class="btn" type="button" data-sms-piece="injoignable">SMS injoignable</button>` : ''}
                 ${x.telephone ? `<button class="btn" type="button" data-sms-piece="avis">Avis Google${avisDemandes(d).length ? ' ✓' : ''}</button>` : ''}
                 <button class="btn" type="button" data-meca>État mécanique</button>
-                <button class="btn" type="button" data-partager="${esc(BASE + '/demande/' + d.ref)}" data-partager-texte="${esc([nomVeh(x), x.kilometrage && Number(x.kilometrage).toLocaleString('fr-FR') + ' km', x.ville].filter(Boolean).join(' · '))}">Partager</button>
+                <button class="btn" type="button" data-partager-public="${esc(d.ref)}" title="Lien public façon annonce : véhicule, état et photos (plaques floutées), sans les coordonnées du vendeur">Partager</button>
             </div>
             <select class="in" id="stSel"${d.statut === 'achetee' ? ' disabled title="Véhicule acheté : le suivi continue dans Nos véhicules"' : ''}>${Object.entries(etat.statuts).map(([k, v]) => `<option value="${k}"${k === d.statut ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
         </div>
