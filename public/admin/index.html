@@ -33,6 +33,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 /* Pas de zoom au double-tap (outil de travail, pas une page à lire) */
 html, body, button, a, input, select, textarea, label, summary, .row, .vh, .pl-rdv, .dep, .kpi, .seg { touch-action: manipulation; }
+html, body { overflow-x: clip; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14.5px/1.5 var(--font); -webkit-font-smoothing: antialiased; font-feature-settings: 'ss01'; }
 a { color: var(--marine-6); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -801,7 +802,8 @@ ul.plain li { margin: 3px 0; }
 .motif.m-v { background: var(--green-1); color: var(--green); }
 .motif.m-o { background: var(--orange-1); color: var(--orange); }
 .motif.m-r { background: var(--red-1); color: var(--red); }
-.tri-rapide { display: flex; gap: 6px; margin: 0 0 10px; }
+.tri-rapide { display: flex; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.tri-rapide::-webkit-scrollbar { display: none; }
 
 /* ---------- Glisser une demande (archiver / supprimer) ---------- */
 .swipe { position: relative; overflow: hidden; }
