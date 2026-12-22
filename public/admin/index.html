@@ -149,6 +149,8 @@ button.kpi:hover { border-color: #CFCAC0; }
 .bv-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bv-ic.bv-a { background: #E6EEFB; color: #2453A6; }
 .bv-ic.bv-m { background: #EEF0F3; color: #4A5464; }
+.bv-ic.bv-coul { background: #F3F1EC; color: #4A5464; }
+.bv-ic.bv-coul i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
 .bv-auto, .row .car span.bv-auto { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; background: #E6EEFB; color: #2453A6; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 600; padding: 3px 9px 3px 8px; border-radius: 99px; white-space: nowrap; background: #F1EFEA; color: var(--ink-7); }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
@@ -2568,7 +2570,7 @@ a.lbc-badge { text-decoration: none; }
         const x = d.data || {}, api = x.fiche_api || {}, v = ((marcheA[d.ref] || {}).version) || {};
         const courts = [x.boite_siv, x.boite, api.boite, api.boite_vitesse, v.gearbox].map(t => String(t || '').trim()).filter(Boolean);
         const t = (courts.join(' ') + ' ' + String(x.fiche_confirmee || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-        if (courts.some(c => /^(a|va|auto)$/i.test(c)) || /\bauto(matique|matic)?\b|robotis|\bbva\b|\bedc\b|\beat\d*\b|\bdsg\b|\bcvt\b|s.?tronic|tiptronic/.test(t)) return 'a';
+        if (courts.some(c => /^(a|va|v|x|s|auto)$/i.test(c)) || /\bauto(matique|matic)?\b|robotis|\bbva\b|\bedc\b|\beat\d*\b|\bdsg\b|\bcvt\b|s.?tronic|tiptronic/.test(t)) return 'a';
         if (courts.some(c => /^(m|bvm)$/i.test(c)) || /\bmanu(elle|al)?\b|\bbvm\d*\b/.test(t)) return 'm';
         return '';
     }
@@ -2577,6 +2579,15 @@ a.lbc-badge { text-decoration: none; }
         if (b === 'a') return '<span class="bv-ic bv-a" title="Boîte automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 17 12 7l3.5 10M9.7 13.6h4.6"/></svg>Auto</span>';
         if (b === 'm') return '<span class="bv-ic bv-m" title="Boîte manuelle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>Manuelle</span>';
         return '';
+    }
+    // Couleur (22/12/2026) : champ « couleur » de l'API plaque, sinon couleur saisie. Pastille + nom dans la liste.
+    const COULEURS = [[/noir/, '#1d1d1f'], [/blanc|ivoire|creme/, '#ffffff'], [/gris|anthracite|titane|platine/, '#8a8f98'], [/argent|alu|metal/, '#c7cbd1'], [/bleu|marine/, '#2b5bb5'],
+        [/rouge|bordeaux|grenat/, '#c0262d'], [/vert|kaki/, '#2f7d4a'], [/jaune/, '#e6c02a'], [/orange|cuivre/, '#e07a1f'], [/marron|brun|chocolat/, '#6b4226'], [/beige|sable|champagne/, '#d8c3a0'], [/violet|mauve|prune/, '#6b3fa0'], [/rose/, '#e48aa8'], [/or\b|dore/, '#c9a227']];
+    function icCouleur(d) {
+        const x = d.data || {}, c = String((x.fiche_api || {}).couleur || x.couleur || '').trim();
+        if (!c) return '';
+        const n = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), hit = COULEURS.find(([r]) => r.test(n));
+        return `<span class="bv-ic bv-coul" title="Couleur (carte grise)"><i style="background:${hit ? hit[1] : 'linear-gradient(135deg,#e33,#3a3,#33e)'}"></i>${esc(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase())}</span>`;
     }
     const SOUS_DEMANDE = 300;   // fiche demande : s'il demande moins que le bas « très bonne affaire », notre prix = son prix − 300 € (règle 91061e3, remise le 16/12/2026)
     const tbaBasDe = d => (t => t ? Number(t[1]) || 0 : 0)(((marcheA[d.ref] || {}).tranches || []).find(t => /tr[eè]s bonne/i.test(t[0])));
@@ -2800,7 +2811,7 @@ a.lbc-badge { text-decoration: none; }
             return `${entete}<div class="swipe" data-ref="${esc(d.ref)}"><div class="swipe-bg"><span class="arc">${archivee ? 'Désarchiver' : 'Archiver'}</span><span class="sup">Supprimer</span></div><div class="row${choisies.has(d.ref) ? ' choisie' : ''}${estDu ? ' du' : estDrap ? ' drapeau' : ''}${clos ? ' clos' : ''}${em ? ' etat-' + em.c : ''}" data-ref="${esc(d.ref)}"><div class="sel"><input type="checkbox" class="choix" data-ref="${esc(d.ref)}" ${choisies.has(d.ref) ? 'checked' : ''} aria-label="Sélectionner"></div>
                 <div class="d"><b>${date(d.created_at, false)} · ${heure(d.created_at)}</b><span class="mono">${esc(d.ref)}</span></div>
                 <div class="who"><b>${esc([x.prenom, x.nom].filter(Boolean).join(' ') || 'Sans nom')}</b><span class="num">${esc(x.telephone || x.email || '')}</span>${lieu ? `<span class="lieu" hidden>· ${esc(lieu)}</span>` : ''}</div>
-                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${icBoite(d) ? ' ' + icBoite(d) : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
+                <div class="car"><b>${icPh}${badgeUtil(x, d.suivi)}${esc(nomVeh(x))}</b>${x.plaque ? `<span class="plaque-mini mono">${esc(x.plaque)}</span>` : ''}<span>${x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : ''}${badgeMeca(x) || (x.mecanique ? (x.kilometrage ? ' · ' : '') + esc(x.mecanique) : '')}${icBoite(d) ? ' ' + icBoite(d) : ''}${icCouleur(d) ? ' ' + icCouleur(d) : ''} ${tag}${pub}${badgeLbc(d.ref)}</span><span class="motifs">${motifsInteret(d)}</span></div>
                 <div class="ville"><span>${esc([x.code_postal, x.ville].filter(Boolean).join(' '))}</span>${g ? `<small>${g.region === 'IDF' ? 'Île-de-France' : esc(REG[g.region])}${g.km != null && g.km > 0 ? ` · ${g.km} km` : ''}</small>` : ''}</div>
                 <div class="price num">${badgeInteret(d)}${est}${tbaBas ? `<small>revente ${eur(tbaBas)}</small>` : ''}${x.prix_souhaite ? `<small>souhaite ${eur(x.prix_souhaite)}</small>` : ''}${lbcL ? `<small>${lbcL}</small>` : ''}</div>
                 <div class="st">${badgeRdv(d)}${estDu ? `<span class="badge-du">À rappeler${r < auj ? ' · retard ' + jj(r) : ''}</span>` : ''}${d.statut === 'nouvelle' ? '' : `<span class="pill st-${esc(d.statut)}">${esc(etat.statuts[d.statut] || d.statut)}</span>`}${r && !estDu ? `<small class="rappel">Rappel ${jj(r)}</small>` : ''}<button class="fav${estDrap ? ' on' : ''}" data-fav="${esc(d.ref)}" aria-pressed="${estDrap}" title="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="${estDrap ? 'Retirer des favoris' : 'Ajouter aux favoris'}"><svg><use href="#i-coeur"/></svg></button></div>
@@ -6138,7 +6149,7 @@ a.lbc-badge { text-decoration: none; }
                 const dernier = (s.appels || [])[0];
                 // 1. la voiture (modèle, km, problème) · 2. le client · 3. l'estimation
                 const km = x.kilometrage ? Number(x.kilometrage).toLocaleString('fr-FR') + ' km' : '';
-                const techn = [x.energie_siv, x.boite_siv, x.puissance_siv, x.controle_technique && 'CT ' + x.controle_technique.toLowerCase()].filter(Boolean);
+                const techn = [x.energie_siv, x.boite_siv, x.puissance_siv, (x.fiche_api || {}).couleur, x.controle_technique && 'CT ' + x.controle_technique.toLowerCase()].filter(Boolean);
                 const pb = [x.nature_panne && 'panne ' + x.nature_panne.toLowerCase(), x.organes_defaillants && 'organes : ' + x.organes_defaillants.toLowerCase(),
                     x.voyant === 'Oui' && 'voyant allumé', /^Non/.test(x.deplacable || '') && 'dépanneuse nécessaire', x.degats && 'dégâts : ' + String(x.degats).toLowerCase(),
                     x.carrosserie && 'carrosserie ' + x.carrosserie.toLowerCase()].filter(Boolean);
