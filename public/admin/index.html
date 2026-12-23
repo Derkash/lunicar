@@ -456,6 +456,46 @@ ul.plain li { margin: 3px 0; }
 .folder .lab span { font-size: .74rem; color: var(--ink-4); font-family: var(--mono); word-break: break-all; }
 
 /* ---------- Messages, réglages ---------- */
+/* ---------- Concurrents (veille) ---------- */
+.cc-etat { margin: 0 0 12px; }
+.cc-jour { font: 600 .74rem var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-5); margin: 18px 0 6px; }
+.cc-ev { border-bottom: 1px solid var(--line-2); }
+.cc-ev:last-child { border-bottom: 0; }
+.cc-evh { display: grid; grid-template-columns: 10px 1fr auto; gap: 12px; align-items: baseline; width: 100%; padding: 12px 18px; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.cc-pt { width: 8px; height: 8px; border-radius: 50%; background: var(--line); align-self: center; }
+.cc-pt.fort { background: var(--red); } .cc-pt.moyen { background: var(--gold-l); }
+.cc-evh b { font-weight: 600; color: var(--ink); }
+.cc-evh small { color: var(--ink-5); font-size: .78rem; white-space: nowrap; }
+.cc-evd { padding: 0 18px 14px 40px; font-size: .86rem; color: var(--ink-7); display: flex; flex-direction: column; gap: 6px; }
+.cc-evd a { color: var(--marine-6); word-break: break-all; }
+.cc-av { display: grid; gap: 4px; }
+.cc-av s { color: var(--ink-5); }
+.cc-site { border-bottom: 1px solid var(--line-2); }
+.cc-site:last-child { border-bottom: 0; }
+.cc-sh { display: grid; grid-template-columns: 26px 1fr 96px; gap: 12px; align-items: center; width: 100%; padding: 14px 18px; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.cc-sh.nous { background: var(--marine-1); }
+.cc-rang { font: 600 .9rem var(--mono); color: var(--ink-5); }
+.cc-nom { font-weight: 650; color: var(--ink); }
+.cc-l { font-size: .8rem; color: var(--ink-5); line-height: 1.45; }
+.cc-l .up { color: var(--green); font-weight: 600; } .cc-l .dn { color: var(--red); font-weight: 600; }
+.cc-fam { display: flex; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 6px; background: var(--line-2); }
+.cc-fam i { display: block; height: 100%; }
+.cc-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .74rem; color: var(--ink-5); margin: 0 0 10px; }
+.cc-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+.cc-sd { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 12px; font-size: .86rem; }
+.cc-sd h4 { margin: 6px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-5); font-weight: 600; }
+.cc-pg { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px dashed var(--line-2); }
+.cc-pg:last-child { border-bottom: 0; }
+.cc-pg em { font-style: normal; font-size: .74rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cc-tag { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 99px; background: var(--gold-1); color: #7A5A12; margin: 2px 4px 0 0; }
+.cc-tag.ferme { background: var(--red-1); color: var(--red); }
+.cc-syn h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--ink); }
+.cc-syn h3:first-child { margin-top: 0; }
+.cc-syn ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.cc-syn p { margin: 6px 0; }
+.cc-add { display: flex; gap: 8px; margin: 12px 0 0; }
+.cc-add .in { flex: 1; min-width: 0; }
+.cc-graph { width: 100%; height: 120px; }
 /* ---------- Forums (veille) ---------- */
 .count.discret { background: rgba(217,184,108,.35); color: inherit; }
 .vl-etat { margin: 0 0 12px; }
@@ -1676,6 +1716,7 @@ a.lbc-badge { text-decoration: none; }
     <symbol id="i-plus" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></symbol>
     <symbol id="i-coeur" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.3l-1.3-1.2C5.9 14.7 3 12.1 3 8.8 3 6.2 5 4.2 7.6 4.2c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2 2.6 0 4.6 2 4.6 4.6 0 3.3-2.9 5.9-7.7 10.3z"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4.5c3.5-1.8 6.5 1.8 12 0v8c-5.5 1.8-8.5-1.8-12 0"/></symbol>
+    <symbol id="i-veille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="3.5"/><circle cx="17" cy="15" r="3.5"/><path d="M10.5 15h3M3.5 15V8.5L6 5h2.5M20.5 15V8.5L18 5h-2.5"/></symbol>
     <symbol id="i-forum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5A1.5 1.5 0 0 1 5 4h9a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 14 13H8.5L5 16v-3a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M18.5 8.5h.5A1.5 1.5 0 0 1 20.5 10v6a1.5 1.5 0 0 1-1.5 1.5v3l-3.5-3H11a1.5 1.5 0 0 1-1.5-1.5v-.5"/><path d="M7 7.5h5M7 10h3"/></symbol>
     <symbol id="i-annonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15l1.3-3.7A1.8 1.8 0 0 1 6.5 10h6.2"/><path d="M3.5 15v2.5h11"/><circle cx="7" cy="17.5" r="1.4"/><path d="M14.5 4.5h5.5v5.5l-5 5-5.5-5.5z"/><circle cx="17.5" cy="7" r=".9" fill="currentColor"/></symbol>
     <symbol id="i-copie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.6"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
@@ -1721,6 +1762,7 @@ a.lbc-badge { text-decoration: none; }
             <button data-tab="photos"><svg><use href="#i-pho"/></svg>Photos</button>
             <button data-tab="boite"><svg><use href="#i-boite"/></svg>Boîte mail<span class="count" data-count="boite"></span></button>
             <button data-tab="forums"><svg><use href="#i-forum"/></svg>Forums<span class="count discret" data-count="veille"></span></button>
+            <button data-tab="concurrents"><svg><use href="#i-veille"/></svg>Concurrents<span class="count discret" data-count="concurrents"></span></button>
             <button data-tab="marche"><svg><use href="#i-stat"/></svg>Marché Leboncoin</button>
             <button data-tab="annonces"><svg><use href="#i-annonce"/></svg>Annonces<span class="count discret" data-count="annonces"></span></button>
             <button data-tab="avis"><svg><use href="#i-avis"/></svg>Google Business</button>
@@ -1933,6 +1975,13 @@ a.lbc-badge { text-decoration: none; }
             <div class="gb-bloc" id="gbInfos" hidden></div>
         </section>
 
+        <section data-view="concurrents" hidden>
+            <div class="page-h"><h1>Concurrents</h1><span>ce que font ceux qui sont devant, dès qu'ils le font</span></div>
+            <div class="toolbar"><div class="segs" id="ccVues" style="margin:0;flex:1"></div><button class="btn btn-p" id="ccReleve" type="button"><svg><use href="#i-cherche"/></svg>Relever</button></div>
+            <p class="sub cc-etat" id="ccEtat"></p>
+            <div id="ccCorps"></div>
+        </section>
+
         <section data-view="forums" hidden>
             <div class="page-h"><h1>Forums</h1><span>discussions où un particulier demande comment vendre sa voiture</span></div>
             <div id="vlAvis"></div>
@@ -2062,6 +2111,7 @@ a.lbc-badge { text-decoration: none; }
     <button data-tab="analyses"><svg><use href="#i-ana"/></svg>Analyses du site</button>
     <button data-tab="photos"><svg><use href="#i-pho"/></svg>Photos</button>
     <button data-tab="boite"><svg><use href="#i-boite"/></svg>Boîte mail<span class="count" data-count="boite"></span></button>
+    <button data-tab="concurrents"><svg><use href="#i-veille"/></svg>Veille concurrents<span class="count discret" data-count="concurrents"></span></button>
     <button data-tab="forums"><svg><use href="#i-forum"/></svg>Forums<span class="count discret" data-count="veille"></span></button>
     <button data-tab="marche"><svg><use href="#i-stat"/></svg>Marché Leboncoin</button>
     <button data-tab="annonces"><svg><use href="#i-annonce"/></svg>Annonces<span class="count discret" data-count="annonces"></span></button>
@@ -2269,7 +2319,7 @@ a.lbc-badge { text-decoration: none; }
     function allerOnglet(tab) {
         $('#plusSheet').hidden = true;
         if (!$('#sheet').hidden || !$('#vpage').hidden) { history.pushState({}, '', BASE); quitterFiche(); quitterVehicule(); }
-        const dansPlus = ['stats', 'analyses', 'photos', 'boite', 'marche', 'forums', 'annonces', 'reglages', 'avis'].includes(tab);
+        const dansPlus = ['stats', 'analyses', 'photos', 'boite', 'marche', 'forums', 'concurrents', 'annonces', 'reglages', 'avis'].includes(tab);
         document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
         document.querySelectorAll('#navbas button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab || (dansPlus && x.dataset.tab === 'plus')));
         document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== tab);
@@ -2282,6 +2332,7 @@ a.lbc-badge { text-decoration: none; }
         if (tab === 'analyses') vueAnalyses();
         if (tab === 'planning') vuePlanning();
         if (tab === 'forums') vueForums();
+        if (tab === 'concurrents') vueConcurrents();
         if (tab === 'annonces') vueAnnonces();
         if (tab === 'marche') vueMarche();
         if (tab === 'boite') vueBoite();
@@ -6768,6 +6819,183 @@ a.lbc-badge { text-decoration: none; }
     async function chargerMessages() {
         messages = await api('/api/admin/messages').catch(() => []);
     }
+
+    // ---------------- Veille concurrents (lib/concurrents.js) : fil des mouvements, classement, fiche site, analyse IA
+    let cc = null, ccVue = 'fil', ccNiveau = 'forts', ccSite = '', ccOuvert = null, ccDetail = {}, ccPoll = null;
+    const CC_VUES = { fil: 'Ce qui bouge', classement: 'Classement', synthese: 'Analyse' };
+    const CC_FAM = { villes: ['Villes', '#2F5A8F'], situations: ['Situations', '#A9822F'], marques: ['Marques / modèles', '#237A4B'], contenus: ['Articles', '#B5631A'], autres: ['Autres', '#B9B4AA'], annonces: ['Annonces', '#DCD8D0'], archives: ['Tags / archives', '#ECE9E3'] };
+    const ccNb = n => n == null ? '–' : Number(n).toLocaleString('fr-FR');
+    const ccSigne = n => n == null || n === 0 ? '' : `<span class="${n > 0 ? 'up' : 'dn'}">${n > 0 ? '+' : ''}${ccNb(n)}</span>`;
+    async function chargerCc() {
+        cc = await api('/api/admin/concurrents');
+        compter('concurrents', cc.evenements.filter(e => e.niveau === 'fort' && Date.now() - new Date(e.date) < 2 * 864e5 && e.domaine !== 'lunicar.fr').length);
+    }
+    async function vueConcurrents() {
+        try { await chargerCc(); } catch (e) { return toast(e.message); }
+        rendreCc(); suivreCc();
+    }
+    function suivreCc() {
+        clearTimeout(ccPoll);
+        if (!cc || !(cc.en_cours || cc.synthese_en_cours)) return;
+        ccPoll = setTimeout(async () => {
+            if ($('[data-view="concurrents"]').hidden) return;
+            const avant = cc.evenements.length;
+            try { await chargerCc(); } catch (e) { return; }
+            if (!cc.en_cours && !cc.synthese_en_cours) toast(cc.evenements.length > avant ? `${cc.evenements.length - avant} mouvement(s) relevé(s)` : 'Relevé terminé : rien de nouveau');
+            rendreCc(); suivreCc();
+        }, 10000);
+    }
+    function ccSpark(pts, w = 96, h = 30) {
+        const v = (pts || []).map(p => Number(p[1])).filter(n => n >= 0);
+        if (v.length < 2) return `<svg width="${w}" height="${h}"></svg>`;
+        const min = Math.min(...v), max = Math.max(...v), k = max - min || 1;
+        const xy = v.map((n, i) => `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (n - min) / k * (h - 6)).toFixed(1)}`);
+        const monte = v[v.length - 1] >= v[0];
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${xy.join(' ')}" fill="none" stroke="${monte ? 'var(--green)' : 'var(--red)'}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${xy[xy.length - 1].split(',')[0]}" cy="${xy[xy.length - 1].split(',')[1]}" r="2.2" fill="${monte ? 'var(--green)' : 'var(--red)'}"/></svg>`;
+    }
+    // Courbe « pages au sitemap » : historique Wayback (mensuel) + relevés quotidiens.
+    function ccGraphe(wb, serie) {
+        const pts = [...(wb || []).map(p => [p[0] + '-15', p[1]]), ...(serie || [])].sort((a, b) => a[0].localeCompare(b[0]));
+        if (pts.length < 2) return '<p class="sub">Historique en cours de reconstitution (Wayback Machine, un site à la fois).</p>';
+        const W = 600, H = 120, t0 = new Date(pts[0][0]).getTime(), t1 = new Date(pts[pts.length - 1][0]).getTime() || t0 + 1;
+        const max = Math.max(...pts.map(p => p[1])) || 1;
+        const xy = pts.map(p => [((new Date(p[0]).getTime() - t0) / (t1 - t0 || 1)) * (W - 60) + 50, H - 18 - p[1] / max * (H - 30)]);
+        const lab = d => new Date(d).toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' });
+        return `<svg class="cc-graph" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Pages au sitemap dans le temps">
+            <line x1="50" x2="${W - 10}" y1="${H - 18}" y2="${H - 18}" stroke="var(--line)"/>
+            <text x="44" y="16" text-anchor="end" font-size="11" fill="var(--ink-5)">${ccNb(max)}</text><text x="44" y="${H - 18}" text-anchor="end" font-size="11" fill="var(--ink-5)">0</text>
+            <polyline points="${xy.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--marine-6)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <text x="50" y="${H - 3}" font-size="11" fill="var(--ink-5)">${lab(pts[0][0])}</text><text x="${W - 10}" y="${H - 3}" text-anchor="end" font-size="11" fill="var(--ink-5)">${lab(pts[pts.length - 1][0])}</text>
+        </svg>`;
+    }
+    function ccFamilles(f) {
+        const tot = Object.values(f || {}).reduce((a, b) => a + b, 0);
+        if (!tot) return '';
+        return `<div class="cc-fam">${Object.keys(CC_FAM).filter(k => f[k]).map(k => `<i style="width:${(f[k] / tot * 100).toFixed(2)}%;background:${CC_FAM[k][1]}" title="${CC_FAM[k][0]} : ${ccNb(f[k])}"></i>`).join('')}</div>`;
+    }
+    const ccMd = t => esc(t || '').split('\n').reduce((o, l) => {
+        const b = l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+        if (/^#{2,3}\s/.test(l)) o.push(`<h3>${b.replace(/^#+\s/, '')}</h3>`);
+        else if (/^\s*[-*]\s/.test(l)) { if (!/<\/ul>$/.test(o[o.length - 1] || '')) o.push('<ul></ul>'); o[o.length - 1] = o[o.length - 1].replace(/<\/ul>$/, `<li>${b.replace(/^\s*[-*]\s/, '')}</li></ul>`); }
+        else if (l.trim()) o.push(`<p>${b}</p>`);
+        return o;
+    }, []).join('');
+    function rendreCc() {
+        const p = cc.passage;
+        $('#ccVues').innerHTML = Object.entries(CC_VUES).map(([k, v]) => `<button class="seg ${ccVue === k ? 'on' : ''}" data-ccv="${k}">${v}</button>`).join('');
+        $('#ccReleve').disabled = !!cc.en_cours;
+        $('#ccEtat').innerHTML = cc.en_cours ? '<span class="spin"></span> Relevé en cours : sitemaps et pages clés de chaque concurrent (10 à 20 min).'
+            : p ? `${cc.sites.filter(s => !s.attente).length} sites suivis · dernier relevé le ${date(p.date)}${p.erreurs && p.erreurs.length ? ` · ${p.erreurs.length} erreur(s)` : ''}. Relevé automatique toutes les 6 h, notification dès qu'un concurrent bouge.`
+            : 'Premier relevé pas encore fait : touchez « Relever » ou attendez le prochain créneau (2 h, 8 h, 14 h, 20 h).';
+        const corps = $('#ccCorps');
+        if (ccVue === 'fil') {
+            const sites = [...new Set(cc.evenements.map(e => e.domaine))].sort();
+            const evs = cc.evenements.filter(e => (ccNiveau === 'tout' || e.niveau === 'fort' || (ccNiveau === 'moyens' && e.niveau === 'moyen')) && (!ccSite || e.domaine === ccSite) && (ccSite === 'lunicar.fr' || e.domaine !== 'lunicar.fr' || e.type === 'citations'));
+            let jour = '';
+            corps.innerHTML = `<div class="toolbar"><div class="segs" style="margin:0;flex:1">${[['forts', 'Importants'], ['moyens', 'Importants et moyens'], ['tout', 'Tout']].map(([k, v]) => `<button class="seg ${ccNiveau === k ? 'on' : ''}" data-ccn="${k}">${v}</button>`).join('')}</div>
+                <select class="in" id="ccSiteF" style="max-width:190px"><option value="">Tous les sites</option>${sites.map(d => `<option ${d === ccSite ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>` +
+                (evs.length ? `<div class="card vl-card" style="padding:0">${evs.slice(0, 250).map(e => {
+                    const j = new Date(e.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+                    const tete = j !== jour ? `</div><p class="cc-jour">${j}</p><div class="card vl-card" style="padding:0">` : '';
+                    jour = j;
+                    const ouvert = ccOuvert === e.id, det = ccDetail[e.id];
+                    return `${tete}<article class="cc-ev"><button class="cc-evh" data-cce="${esc(e.id)}" ${e.a_detail ? '' : 'data-sans="1"'}><span class="cc-pt ${e.niveau}"></span><span><b>${esc(e.domaine)}</b> · ${esc(e.resume)}</span><small>${new Date(e.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</small></button>
+                        ${ouvert ? `<div class="cc-evd">${det ? ccDetailEv(det) : '<span class="spin"></span>'}</div>` : ''}</article>`;
+                }).join('')}</div>`.replace(/^<div class="card vl-card" style="padding:0"><\/div>/, '') : `<div class="empty">${cc.passage ? 'Aucun mouvement pour ce filtre. Les changements apparaissent ici dès le relevé suivant.' : 'Le premier relevé sert de point de départ : les mouvements apparaîtront aux relevés suivants.'}</div>`);
+        } else if (ccVue === 'classement') {
+            const ls = cc.sites.slice().sort((a, b) => (b.cit ?? -1) - (a.cit ?? -1) || (b.nb_utiles || 0) - (a.nb_utiles || 0));
+            corps.innerHTML = `<p class="sub">Classés par citations ChatGPT au dernier relevé importé, puis par nombre de pages (hors tags et annonces). Touchez un site pour sa fiche.</p>
+                <div class="cc-leg">${Object.values(CC_FAM).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
+                <div class="card vl-card" style="padding:0">${ls.map((s, i) => `<article class="cc-site"><button class="cc-sh ${s.nous ? 'nous' : ''}" data-ccs="${esc(s.domaine)}">
+                    <span class="cc-rang">${i + 1}</span>
+                    <span><span class="cc-nom">${esc(s.domaine)}</span>${s.ferme ? ' <span class="cc-tag ferme">fermé</span>' : ''}${s.evts_7j ? ` <span class="cc-tag">${s.evts_7j} mouvement${s.evts_7j > 1 ? 's' : ''} en 7 j</span>` : ''}
+                        <span class="cc-l" style="display:block">${s.attente ? 'en attente du premier relevé' : `${ccNb(s.nb_utiles)} pages ${ccSigne(s.d30)}${s.d30 ? ' en 30 j' : ''} · ${s.cit == null ? 'pas de relevé ChatGPT' : `cité ${s.cit}× par ChatGPT ${ccSigne(s.cit_avant == null ? null : s.cit - s.cit_avant)}`}${s.avis && s.avis.n ? ` · ${ccNb(s.avis.n)} avis${s.avis.note ? ' ' + s.avis.note : ''}` : ''}${s.erreur ? ` · <span class="dn">${esc(s.erreur)}</span>` : ''}`}</span>
+                        ${ccFamilles(s.familles)}</span>
+                    <span>${ccSpark(s.serie)}</span></button>
+                    ${ccOuvert === 's:' + s.domaine ? `<div class="cc-sd">${ccDetail['s:' + s.domaine] ? ccFiche(ccDetail['s:' + s.domaine], s) : '<span class="spin"></span>'}</div>` : ''}</article>`).join('')}</div>
+                <div class="cc-add"><input class="in" id="ccAjout" placeholder="Ajouter un site à surveiller (ex. reprise-auto.fr)" autocapitalize="off" autocorrect="off"><button class="btn" id="ccAjouter" type="button">Ajouter</button></div>
+                <p class="sub">Tout site marchand cité au moins 3 fois dans un relevé ChatGPT importé entre automatiquement dans la veille.</p>`;
+        } else {
+            const sy = cc.synthese;
+            corps.innerHTML = `<div class="card cc-syn">${cc.synthese_en_cours ? '<p><span class="spin"></span> Analyse en cours (1 à 2 min)…</p>' : sy ? `<p class="sub" style="margin-top:0">Analyse du ${date(sy.date)}</p>${ccMd(sy.texte)}` : '<p>Pas encore d\'analyse. Elle est faite chaque lundi après le relevé de 8 h, ou maintenant :</p>'}
+                <div class="vl-b" style="margin-top:14px"><button class="btn btn-p" id="ccAnalyser" type="button" ${cc.synthese_en_cours ? 'disabled' : ''}>Analyser maintenant</button>
+                <label class="btn" style="cursor:pointer">Importer un relevé ChatGPT (.json)<input type="file" id="ccImport" accept=".json,application/json" hidden></label></div>
+                <p class="sub">Relevé = fichier geo-suivi/AAAA-MM-JJ.json produit par tools/geo_suivi/suivi.js. Il alimente les citations du classement.</p></div>
+                <div class="card"><h4 style="margin:0 0 8px">Citations de LUNICAR par ChatGPT</h4>${cc.citations.length ? cc.citations.slice(-12).map(c => `<div class="cc-l">${esc(c.date)} : <b>${c.nous}</b>${c.questions ? ` sur ${c.questions} questions` : ''}</div>`).join('') : '<p class="sub">Aucun relevé importé.</p>'}</div>`;
+        }
+    }
+    function ccDetailEv(e) {
+        const d = e.detail || {}, out = [];
+        if (d.avant != null || d.apres != null) out.push(`<div class="cc-av"><s>${esc(d.avant || '—')}</s><b>${esc(d.apres || '—')}</b></div>`);
+        if (d.url) out.push(`<a href="https://${esc(e.domaine)}${esc(d.url)}" target="_blank" rel="noopener">${esc(e.domaine)}${esc(d.url)} ↗</a>`);
+        if ((d.ajouts || []).length) out.push('<b>Phrases ajoutées</b>' + d.ajouts.map(a => `<span>« ${esc(a)} »</span>`).join(''));
+        if ((d.echantillon || []).length) out.push('<b>Exemples de nouvelles pages</b>' + d.echantillon.map(p => `<a href="https://${esc(e.domaine)}${esc(p.url)}" target="_blank" rel="noopener">${esc(p.titre || p.url)}</a>${p.mots ? ` <small>${p.mots} mots · ${esc(p.famille)}</small>` : ''}`).join(''));
+        else if ((d.urls || []).length) out.push(d.urls.slice(0, 15).map(u => `<span>${esc(u)}</span>`).join(''));
+        return out.join('') || '<span class="sub">Pas de détail.</span>';
+    }
+    function ccFiche(d, s) {
+        const pages = Object.entries(d.pages || {}).map(([k, p]) => `<div class="cc-pg"><em>${esc(k)}</em><a href="${esc((d.base || 'https://' + d.domaine) + p.url)}" target="_blank" rel="noopener"><b>${esc(p.titre || p.url)}</b></a>
+            ${p.h1 ? `<span>H1 : ${esc(p.h1)}</span>` : ''}${p.debut ? `<span class="sub">${esc(p.debut.slice(0, 220))}…</span>` : ''}
+            <span>${(p.promesses_tete || []).map(x => `<span class="cc-tag">${esc(x)}</span>`).join('')}</span>
+            <span class="sub">${ccNb(p.mots)} mots${p.faq ? ` · FAQ ${p.faq} q.` : ''}${p.champs ? ` · formulaire ${p.champs} champs${p.plaque ? ' (plaque)' : ''}` : ''}${p.tel ? ' · tél.' : ''}${p.whatsapp ? ' · WhatsApp' : ''}${p.video ? ' · vidéo' : ''}${(p.schema || []).length ? ' · ' + esc(p.schema.join(', ')) : ''}</span></div>`).join('');
+        const sm = Object.entries(d.sitemaps || {}).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `<span class="cc-l" style="display:block">${esc(k)} : ${n < 0 ? 'illisible' : ccNb(n)}</span>`).join('');
+        const titres = d.wayback && d.wayback.titres && d.wayback.titres.length ? d.wayback.titres.filter((t, i, a) => !i || t[1] !== a[i - 1][1]).map(t => `<span class="cc-l" style="display:block">${esc(t[0])} : ${esc(t[1])}</span>`).join('') : '';
+        return `<h4>Pages au sitemap</h4>${ccGraphe(d.wayback && d.wayback.pages, d.serie)}
+            <span class="cc-l">${Object.entries(d.familles || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${(CC_FAM[k] || [k])[0]} ${ccNb(n)}`).join(' · ')}${d.maj_30j ? ` · ${ccNb(d.maj_30j)} pages mises à jour en 30 j` : ''}${d.llms ? ' · llms.txt' : ''}</span>
+            ${titres ? `<h4>Titre de l'accueil au fil des mois</h4>${titres}` : ''}
+            <h4>Pages clés</h4>${pages || '<p class="sub">Aucune page lue.</p>'}
+            ${sm ? `<h4>Sitemaps</h4>${sm}` : ''}
+            ${(d.evenements || []).length ? `<h4>Derniers mouvements</h4>${d.evenements.slice(0, 10).map(e => `<span class="cc-l" style="display:block">${date(e.date, false)} · ${esc(e.resume)}</span>`).join('')}` : ''}
+            ${s.nous ? '' : `<div><button class="btn btn-ghost btn-d" data-ccr="${esc(d.domaine)}" type="button">Ne plus surveiller</button></div>`}`;
+    }
+    $('[data-view="concurrents"]').addEventListener('click', async e => {
+        const v = e.target.closest('[data-ccv]'); if (v) { ccVue = v.dataset.ccv; ccOuvert = null; return rendreCc(); }
+        const n = e.target.closest('[data-ccn]'); if (n) { ccNiveau = n.dataset.ccn; return rendreCc(); }
+        const ev = e.target.closest('[data-cce]');
+        if (ev) {
+            const id = ev.dataset.cce; ccOuvert = ccOuvert === id ? null : id;
+            if (ccOuvert && !ccDetail[id] && !ev.dataset.sans) { rendreCc(); try { ccDetail[id] = await api('/api/admin/concurrents/evenement/' + encodeURIComponent(id)); } catch (x) { toast(x.message); } }
+            else if (ev.dataset.sans) ccDetail[id] = { detail: {} };
+            return rendreCc();
+        }
+        const st = e.target.closest('[data-ccs]');
+        if (st) {
+            const k = 's:' + st.dataset.ccs; ccOuvert = ccOuvert === k ? null : k;
+            if (ccOuvert) { rendreCc(); try { ccDetail[k] = await api('/api/admin/concurrents/site/' + encodeURIComponent(st.dataset.ccs)); } catch (x) { ccDetail[k] = { domaine: st.dataset.ccs, pages: {} }; toast(x.message); } }
+            return rendreCc();
+        }
+        const r = e.target.closest('[data-ccr]');
+        if (r) { try { await api('/api/admin/concurrents/sites/' + encodeURIComponent(r.dataset.ccr), { method: 'DELETE' }); ccOuvert = null; await chargerCc(); rendreCc(); toast('Site retiré de la veille'); } catch (x) { toast(x.message); } return; }
+        if (e.target.closest('#ccAjouter')) {
+            const d = $('#ccAjout').value.trim(); if (!d) return;
+            try { const x = await api('/api/admin/concurrents/sites', { method: 'POST', body: JSON.stringify({ domaine: d }) }); await chargerCc(); rendreCc(); toast(`${x.domaine} ajouté : relevé au prochain passage`); } catch (x) { toast(x.message); }
+            return;
+        }
+        if (e.target.closest('#ccAnalyser')) {
+            cc.synthese_en_cours = true; rendreCc();
+            try { cc.synthese = await api('/api/admin/concurrents/synthese', { method: 'POST' }); } catch (x) { toast(x.message); }
+            cc.synthese_en_cours = false; return rendreCc();
+        }
+    });
+    $('[data-view="concurrents"]').addEventListener('change', async e => {
+        if (e.target.id === 'ccSiteF') { ccSite = e.target.value; return rendreCc(); }
+        if (e.target.id === 'ccImport' && e.target.files[0]) {
+            try {
+                const j = JSON.parse(await e.target.files[0].text());
+                const date = j.date || (e.target.files[0].name.match(/\d{4}-\d{2}-\d{2}/) || [])[0];
+                const cites = {};
+                for (const x of j.resultats || []) for (const d of new Set(x.sites_cites || [])) cites[d] = (cites[d] || 0) + 1;
+                if (!Object.keys(cites).length) throw new Error('Relevé vide (aucun site cité) : rien importé');
+                const r = await api('/api/admin/concurrents/citations', { method: 'POST', body: JSON.stringify({ date, questions: (j.resultats || []).length, cites }) });
+                await chargerCc(); rendreCc();
+                toast(`Relevé du ${date} importé${r.ajoutes.length ? ` · ${r.ajoutes.length} site(s) ajouté(s) à la veille` : ''}`);
+            } catch (x) { toast(x.message); }
+            e.target.value = '';
+        }
+    });
+    $('#ccReleve').addEventListener('click', async () => {
+        try { await api('/api/admin/concurrents/passage', { method: 'POST' }); cc.en_cours = true; rendreCc(); suivreCc(); } catch (e) { toast(e.message); }
+    });
 
     // ---------------- Forums : veille des discussions, réponses proposées à poster à la main
     let veille = { suggestions: [], etat: {}, dernier: null }, vlFiltre = 'a_traiter', vlOuverte = null, vlPoll = null;

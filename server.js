@@ -1535,6 +1535,31 @@ app.get('/admino/articles', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admino-articles.html'));
 });
 
+// Veille concurrents : écran « Concurrents » de l'admin (lib/concurrents.js, planification plus haut).
+app.get('/api/admin/concurrents', authAdmin, (req, res) => { try { res.json(concurrents.resume()); } catch (e) { res.status(500).json({ error: e.message }); } });
+app.get('/api/admin/concurrents/site/:domaine', authAdmin, (req, res) => {
+    const d = concurrents.detailSite(req.params.domaine); d ? res.json(d) : res.status(404).json({ error: 'Site pas encore relevé' });
+});
+app.get('/api/admin/concurrents/evenement/:id', authAdmin, (req, res) => {
+    const e = concurrents.evenement(req.params.id); e ? res.json(e) : res.status(404).json({ error: 'Introuvable' });
+});
+app.post('/api/admin/concurrents/passage', authAdmin, (req, res) => {
+    concurrents.passage('manuel').then(() => concurrents.notifier(push)).catch(e => console.error('Veille concurrents :', e.message));
+    res.json({ ok: true });
+});
+app.post('/api/admin/concurrents/sites', authAdmin, express.json({ limit: '10kb' }), (req, res) => {
+    try { res.json({ ok: true, domaine: concurrents.ajouterSite((req.body || {}).domaine) }); } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.delete('/api/admin/concurrents/sites/:domaine', authAdmin, (req, res) => {
+    try { concurrents.retirerSite(req.params.domaine); res.json({ ok: true }); } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.post('/api/admin/concurrents/citations', authAdmin, express.json({ limit: '2mb' }), (req, res) => {
+    try { res.json({ ok: true, ...concurrents.importerCitations(req.body || {}) }); } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.post('/api/admin/concurrents/synthese', authAdmin, async (req, res) => {
+    try { res.json(await concurrents.synthese(await demandesParSemaine())); } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 // Tout le reste : vraie page 404
 app.use((req, res) => {
     if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Introuvable' });
@@ -1617,6 +1642,38 @@ setInterval(async () => {
     } catch (e) { console.error('Veille planifiée :', e.message); }
 }, 10 * 60 * 1000).unref();
 
+// Veille concurrents (lib/concurrents.js) : relevé toutes les 6 h (2 h, 8 h, 14 h, 20 h, heure de Paris ; CONCURRENTS_AUTO=0 pour couper),
+// notification des mouvements importants (jamais la nuit), synthèse Claude le lundi après le relevé de 8 h.
+const concurrents = require('./lib/concurrents');
+const demandesParSemaine = async () => {
+    const o = {};
+    const lim = Date.now() - 56 * 864e5;
+    for (const d of await store.listerDemandes()) {
+        const t = new Date(d.created_at); if (!(t > lim)) continue;
+        const lundi = new Date(t); lundi.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+        const k = lundi.toISOString().slice(0, 10);
+        o[k] = o[k] || {}; o[k][d.canal || 'inconnu'] = (o[k][d.canal || 'inconnu'] || 0) + 1;
+    }
+    return o;
+};
+setInterval(async () => {
+    try {
+        if (process.env.CONCURRENTS_AUTO === '0') return;
+        // Créneaux de 6 h commençant à 2 h, 8 h, 14 h et 20 h (heure de Paris) : un relevé par créneau.
+        const h = concurrents.heureParis(), creneau = `${concurrents.jourParis(new Date(Date.now() - 2 * 3600e3))}-${Math.floor(((h + 22) % 24) / 6)}`;
+        if ((await store.lireReglage('concurrents_creneau', '')) === creneau) return;
+        await store.ecrireReglage('concurrents_creneau', creneau);
+        await concurrents.passage('auto');
+        await concurrents.notifier(push);
+        const lundi = new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris', weekday: 'short' }) === 'Mon';
+        if (lundi && h >= 8 && process.env.ANTHROPIC_API_KEY && (await store.lireReglage('concurrents_synthese', '')) !== concurrents.jourParis()) {
+            await store.ecrireReglage('concurrents_synthese', concurrents.jourParis());
+            await concurrents.synthese(await demandesParSemaine());
+            push.notifier({ titre: '🔭 Veille concurrents : analyse de la semaine', texte: 'Ce qui a bougé, ce qui marche chez eux, quoi faire chez nous.', onglet: 'concurrents', fil: 'concurrents' }).catch(() => {});
+        }
+    } catch (e) { console.error('Veille concurrents :', e.message); }
+}, 10 * 60 * 1000).unref();
+setInterval(() => { concurrents.notifier(push).catch(() => {}); }, 30 * 60 * 1000).unref();
 // Annonces Leboncoin : la boîte des alertes e-mail est relue toutes les 30 min (ANNONCES_AUTO=0 pour couper).
 // Notification « 🚗 N annonce(s) intéressante(s) » pour les nouvelles annonces à score ≥ 70, jamais entre 22 h et 8 h
 // (heure de Paris) : ce qui arrive la nuit est regroupé dans la première notification du matin.
